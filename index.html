@@ -239,6 +239,11 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 @media (max-width:380px){.head h1.etic,[data-skin=banco] .head h1.etic{font-size:28px}}
 .head .hico{justify-content:center}
 .head .torna{flex:none;align-self:flex-end;min-height:44px;width:44px;padding:0;margin:0 -2px 0 0;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--yel);background:transparent;border:0;box-shadow:none}
+/* (12/12, Cesare) Fuori programma nella barra in basso, a sinistra del tasto grande; il riquadro si apre sopra la barra */
+.dRow{display:flex;gap:8px;align-items:stretch}.dRow button.gAv{flex:1;min-width:0;width:auto}
+.dock .fuori{flex:0 0 96px;position:static}
+.dock .fuori summary{position:static;height:100%;min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font-size:14px;line-height:1.15;padding:4px 6px;border:1px solid var(--amb,var(--yel));box-shadow:0 -4px 18px rgba(0,0,0,.7)}
+.dock .fBox{position:absolute;left:12px;right:12px;bottom:100%;max-width:696px;margin:0 auto 6px;background:#161b19;border-style:solid;max-height:60vh;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.8)}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -256,7 +261,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 <div class="lim" id="lim"></div>
 <p class="msg" id="msg"></p>
 <div class="guida" id="guida" hidden aria-live="polite">
-  <details class="fuori" id="fuori"><summary>Fuori programma ▾</summary>
+  <details class="fuori" id="fuori"><summary>Fuori<br>programma ▴</summary>
     <div class="fBox"><div class="fT">Inizia ora un'attività non prevista:</div><div class="qk" id="qk"></div>
     <div class="qa"><select id="qT" aria-label="Altro tipo di attività"></select><button class="sm go" id="bQ">Inizia ora</button></div>
     <button class="sm fX" type="button" id="bFx">Chiudi</button></div></details>
@@ -272,7 +277,8 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 </div>
 
 <div class="dock" id="dock" hidden><div class="dIn" id="dIn"></div></div>
-<script>(function(){ const d = document.getElementById("dIn"); d.append(document.getElementById("undo"), document.getElementById("bAv")); })();</script>
+<script>(function(){ const d = document.getElementById("dIn"), r = document.createElement("div"); r.className = "dRow"; // (12/12, Cesare) Fuori programma accanto ad Avanti
+  r.append(document.getElementById("fuori"), document.getElementById("bAv")); d.append(document.getElementById("undo"), r); })();</script>
 
 <section id="vT">
   <div class="modbar"><button id="bCal" class="sm" hidden>Vista calendario</button><button id="bOrig" class="sm" hidden>Turno originale</button><button id="bAnn" class="sm" hidden>Annulla</button><button id="bMod" class="sm">Modifica turno</button></div>
