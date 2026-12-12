@@ -238,6 +238,13 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .head h1.etic,[data-skin=banco] .head h1.etic{flex:none;align-self:flex-end;margin:0 0 4px;padding:2px 0 2px 12px;border-left:6px solid var(--yel);color:var(--yel);font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,196,0,.35)}
 @media (max-width:380px){.head h1.etic,[data-skin=banco] .head h1.etic{font-size:28px}}
 .head .hico{justify-content:center}
+.lim .rifEd{display:inline-flex;align-items:center;gap:4px}.lim .rifT{width:auto;min-height:34px;padding:0 6px;font:600 15px "Barlow",sans-serif;border-radius:8px;border:1px solid var(--amb,var(--yel));background:var(--panel);color:var(--ink)}
+.head .torna{flex:none;align-self:flex-end;min-height:44px;width:44px;padding:0;margin:0 -2px 0 0;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--yel);background:transparent;border:0;box-shadow:none}
+/* (12/12, Cesare) Fuori programma nella barra in basso, a sinistra del tasto grande; il riquadro si apre sopra la barra */
+.dRow{display:flex;gap:8px;align-items:stretch}.dRow button.gAv{flex:1;min-width:0;width:auto}
+.dock .fuori{flex:0 0 96px;position:static}
+.dock .fuori summary{position:static;height:100%;min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font-size:14px;line-height:1.15;padding:4px 6px;border:1px solid var(--amb,var(--yel));box-shadow:0 -4px 18px rgba(0,0,0,.7)}
+.dock .fBox{position:absolute;left:12px;right:12px;bottom:100%;max-width:696px;margin:0 auto 6px;background:#161b19;border-style:solid;max-height:60vh;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.8)}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -248,14 +255,14 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 </head>
 <body>
 <div class="wrap">
-<nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#attivita" id="tA"><span class="tl">Dashboard </span>attività</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
+<nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
-<div class="head"><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
+<div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
 <div class="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
 <p class="msg" id="msg"></p>
 <div class="guida" id="guida" hidden aria-live="polite">
-  <details class="fuori" id="fuori"><summary>Fuori programma ▾</summary>
+  <details class="fuori" id="fuori"><summary>Fuori<br>programma ▴</summary>
     <div class="fBox"><div class="fT">Inizia ora un'attività non prevista:</div><div class="qk" id="qk"></div>
     <div class="qa"><select id="qT" aria-label="Altro tipo di attività"></select><button class="sm go" id="bQ">Inizia ora</button></div>
     <button class="sm fX" type="button" id="bFx">Chiudi</button></div></details>
@@ -271,7 +278,8 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 </div>
 
 <div class="dock" id="dock" hidden><div class="dIn" id="dIn"></div></div>
-<script>(function(){ const d = document.getElementById("dIn"); d.append(document.getElementById("undo"), document.getElementById("bAv")); })();</script>
+<script>(function(){ const d = document.getElementById("dIn"), r = document.createElement("div"); r.className = "dRow"; // (12/12, Cesare) Fuori programma accanto ad Avanti
+  r.append(document.getElementById("fuori"), document.getElementById("bAv")); d.append(document.getElementById("undo"), r); })();</script>
 
 <section id="vT">
   <div class="modbar"><button id="bCal" class="sm" hidden>Vista calendario</button><button id="bOrig" class="sm" hidden>Turno originale</button><button id="bAnn" class="sm" hidden>Annulla</button><button id="bMod" class="sm">Modifica turno</button></div>
@@ -468,6 +476,15 @@ function finePrevista(now){
   return t;
 }
 
+// (12/12, Cesare) TURNO ORIGINARIO = riferimento per straordinario e limiti.
+// Campi "Inizio/Fine programmata" sempre presenti in Modifica turno (Cesare 12/12, "a prescindere"): S.rif {inizio, fine}.
+// Ordine: S.rif (corretto a mano, o fissato al primo Salva di un turno creato da zero) > programmato di Claude (PRG / turno.prog.<data>).
+function progPiano(seq){ let i0 = null, f0 = null;
+  for (const a of seq||[]) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (+a.dur||0)*60000); if (!i0 || i < i0) i0 = i; if (!f0 || f > f0) f0 = f; }
+  return i0 && f0 ? {inizio:i0.toISOString(), fine:f0.toISOString()} : null; }
+function rifDi(T){ if (T && T.rif && T.rif.inizio && T.rif.fine) return {inizio:T.rif.inizio, fine:T.rif.fine, da:"rif"}; // corretto a mano: vince
+  let P = T === S ? PRG : null; if (!P && T && T.data) { try { P = JSON.parse(localStorage.getItem(KEYP(T.data))||"null"); } catch(e) {} }
+  return P && P.inizio && P.fine ? {inizio:P.inizio, fine:P.fine, da:"programmato"} : null; }
 // modulo di equipaggio (CCNL 2.7.D): predefinito MEC3, MEC2 scelto da Cesare in "Modifica turno". Cambia D.1, D.4, D.6 e quindi la fine servizio massima.
 // (12/12, Cesare) i moduli e i loro limiti non sono più fissi nel codice: si aggiungono e modificano in Impostazioni (scheda Turno).
 // Tutti i valori in minuti. lavoro = D.1 a) durata massima del lavoro giornaliero; fine = D.6 "non oltre la N-esima ora" dall'inizio;
@@ -495,7 +512,8 @@ const equip = n => IMP.equipaggi.find(e=>e.nome===n) || IMP.equipaggi.find(e=>e.
 const mecDi = () => equip(S.mec || (PRG && PRG.mec)).nome; // un modulo cancellato o sconosciuto ricade sul predefinito
 function limiti(){ // dal programmato: fine max con avviso = primo tra inizio + ora D.6 e fine + 3 h; senza avviso (2.8.3) = inizio + min(D.1 + 2 h, D.6)
   let ini, fin, notte;
-  if (PRG && PRG.inizio && PRG.fine) { ini = D(PRG.inizio); fin = D(PRG.fine); notte = PRG.fascia==="notturno"; }
+  if (S.rif && S.rif.inizio && S.rif.fine && !(PRG && S.rif.inizio === PRG.inizio && S.rif.fine === PRG.fine)) { ini = D(S.rif.inizio); fin = D(S.rif.fine); notte = ini.getHours() < 5 || fin.toDateString() !== ini.toDateString() || fin.getHours() < 5; }
+  else if (PRG && PRG.inizio && PRG.fine) { ini = D(PRG.inizio); fin = D(PRG.fine); notte = PRG.fascia==="notturno"; }
   else { // senza programmato caricato da Claude: inizio e fine del turno come è ora (programmato inserito o corretto a mano, Cesare 10/12)
     const base = S.seq.filter(a=>a.p_ini);
     if (!base.length) return null;
@@ -553,11 +571,22 @@ function renderTesta(){
     sp.append(se); lim.append(sp);
   } else add("Equipaggio", mecDi());
   const LM = limiti();
-  if (PRG) add("Turno", (PRG.inizio||"").slice(11,16)+"-"+(PRG.fine||"").slice(11,16));
+
   if (LM) { add("Fine max", hm(LM.fine_max)); }
   const fp = S.seq.length ? finePrevista(now) : null;
   if (fp) { const fm = LM ? LM.fine_max : null; add(S.chiuso ? "Fine servizio" : "Fine prevista", hm(fp), fm ? (fp>fm?"bad":"good") : ""); }
-  if (!PRG) add("Programmato", "non caricato");
+  const RF = rifDi(S);
+  if (location.hash !== "#attivita" && location.hash !== "#indennita") { // (Cesare 12/12) inizio e fine programmati sempre qui nella scheda Turno, modificabili, anche per i turni caricati
+    const r = RF || progPiano(S.seq), sp = document.createElement("span"); sp.className = "rifEd"; sp.textContent = "Programmato ";
+    const mk = (v, lab) => { const x = document.createElement("input"); x.type = "time"; x.className = "rifT"; x.value = v ? hm(D(v)) : ""; x.setAttribute("aria-label", lab); return x; };
+    const xi = mk(r && r.inizio, "Inizio programmato del turno"), xf = mk(r && r.fine, "Fine programmata del turno");
+    const cambia = () => { if (!xi.value || !xf.value) return; const b0 = r && r.inizio ? D(r.inizio) : new Date(S.data + "T12:00");
+      const i = oraSu(b0, xi.value), f = oraSu(new Date(i.getTime() + 6*3600000), xf.value); if (f <= i) return;
+      S.rif = {inizio:i.toISOString(), fine:f.toISOString()}; salvaB(); renderTesta(); };
+    xi.addEventListener("change", cambia); xf.addEventListener("change", cambia);
+    sp.append(xi, document.createTextNode("–"), xf); lim.append(sp);
+  } else if (RF) add("Turno", hm(D(RF.inizio)) + "-" + hm(D(RF.fine)));
+  else add("Programmato", "non caricato");
 }
 
 // pressione prolungata (450 ms) su un'attività: si stacca e si trascina; al rilascio il nuovo ordine viene salvato
@@ -613,6 +642,24 @@ let vistaCal = true, selCal = null, calDrag = false;
 const LOCO = ''; // (12/12, Cesare) niente locomotiva BLS, nemmeno su claude.ai
 const PPM = 1.4; // pixel per minuto nel calendario
 const M = 60000, r5 = d => new Date(Math.round(d.getTime()/(5*M))*5*M);
+// (12/12, Cesare) EFFETTO DOMINO: se un'attività finisce più tardi, le programmate dopo slittano in avanti,
+// ma ogni spazio vuoto tra due attività assorbe il ritardo (lo spostamento cala di quanto è lo spazio) finché è tutto assorbito.
+// Il distacco di 0-1' tra attività attaccate resta com'era. Si ferma alla prima attività fatta o in corso.
+// seguenti: voci (ini, fin, fisso) in ordine di orario dopo quella cambiata; fo/fn: sua fine vecchia e nuova (ms). Ritorna [[voce, nuovo inizio]].
+function domino(seguenti, fo, fn){
+  const out = [];
+  for (const o of seguenti) { if (o.fisso || !o.ini || !o.fin) break; if (!(fn > fo)) break;
+    const ini = o.ini.getTime(), dur = o.fin.getTime() - ini, resta = Math.min(Math.max(ini - fo, 0), M), ni = Math.max(ini, fn + resta);
+    if (ni <= ini) break; out.push([o, new Date(ni)]); fo = ini + dur; fn = ni + dur; }
+  return out;
+}
+// lo stesso sui dati: da chiamare dopo aver cambiato durata o inizio programmato di a (fo = la sua fine prima della modifica)
+function dominoDopo(a, fo){
+  const V = voci().filter(v=>v.ini && v.fin).sort((p,q)=>p.ini-q.ini), v = V.find(x=>x.a===a); if (!v || !fo) return 0;
+  const sp = domino(V.slice(V.indexOf(v) + 1), fo.getTime(), v.fin.getTime());
+  sp.forEach(([o, ni])=>{ o.a.p_ini = ni.toISOString(); o.a.p_fine = new Date(ni.getTime() + (+o.a.dur||5)*M).toISOString(); });
+  return sp.length;
+}
 function voci(){ // orari di ogni attività per il calendario: quelle senza orario si mettono in fila dopo la precedente
   let prec = null;
   return S.seq.map((a,i)=>{ let ini = iniDi(a); if (!ini && prec) ini = new Date(prec.getTime() + M); const dur = +a.dur || 5;
@@ -647,10 +694,7 @@ function renderCal(){
   let finPrec = 0; const EL = {}; // per spostare insieme le attività agganciate
   const ordV = V.slice().sort((p,q)=>p.ini-q.ini);
   // verso il basso: le successive attaccate (al massimo 2' di distacco) scendono insieme; quelle staccate vengono spinte solo se verrebbero coperte
-  const spingi = (v, nuovaFine) => { const out = []; let k = ordV.indexOf(v), fOld = v.fin.getTime(), fNew = nuovaFine;
-    for (let j = k+1; j < ordV.length; j++) { const o = ordV[j]; if (o.fisso) break; const ini = o.ini.getTime(), dur = o.fin.getTime() - ini;
-      const attaccata = ini - fOld <= 2*M && ini >= fOld - M; let ni = attaccata ? ini + (fNew - fOld) : Math.max(ini, fNew + M);
-      if (ni <= ini) break; out.push([o, new Date(ni)]); fOld = ini + dur; fNew = ni + dur; } return out; };
+  const spingi = (v, nuovaFine) => domino(ordV.slice(ordV.indexOf(v) + 1), v.fin.getTime(), nuovaFine);
   V.forEach(v=>{
     const sov = v.ini.getTime() < finPrec; finPrec = Math.max(finPrec, v.fin.getTime()); // sovrapposta alla precedente: rientrata e segnata in rosso
     const a = v.a, b = document.createElement("div"); b.className = "blk" + (v.fisso ? " fis" : "") + (selCal===a.u ? " sel" : "") + (sov ? " sov" : ""); b.style.setProperty("--c", `var(${GR[gruppo(a.tipo)][1]})`);
@@ -779,7 +823,7 @@ function renderTurno(){
       const v = Math.round(+a.dur||0), opz = [...new Set([...Array.from({length:12},(_,k)=>(k+1)*5), ...(v>0?[v]:[])])].sort((x,y)=>x-y);
       selDur.innerHTML = opz.map(m=>`<option value="${m}"${m===v?" selected":""}>${m}'</option>`).join("");
       selDur.addEventListener("pointerdown", e=>e.stopPropagation());
-      selDur.addEventListener("change", ()=>{ a.dur = +selDur.value; salvaB(); renderTutto(); });
+      selDur.addEventListener("change", ()=>{ const fo = (voci().find(x=>x.a===a)||{}).fin; a.dur = +selDur.value; if (a.p_fine && a.p_ini) a.p_fine = new Date(D(a.p_ini).getTime() + a.dur*M).toISOString(); if (a.stato==="prog") dominoDopo(a, fo); salvaB(); renderTutto(); });
     }
     const bApri = document.createElement("button"); bApri.className="sm go"; bApri.textContent="Apri"; bApri.addEventListener("click", apri);
     const bDel = document.createElement("button"); bDel.className="x"; bDel.textContent="✕"; bDel.setAttribute("aria-label","Elimina "+a.tipo); bDel.title="Elimina";
@@ -903,7 +947,12 @@ function calcInd(T, soloEff){
     if (!f) continue; if (!ini || i < ini) ini = i; if (!fine || f > fine) fine = f;
   }
   if (!ini || !fine) return null;
-  for (const a of (T.orig || T.seq)) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (a.dur||0)*M); if (!pf || f > pf) pf = f; }
+  // (12/12, bug segnalato da Cesare) straordinario = solo lo sforo oltre la fine del turno ORIGINARIO programmato.
+  // Prima si usava S.orig, una fotografia presa alla prima "Modifica turno": se in quel momento il turno era ancora a metà
+  // (es. solo le prime attività), la fine "programmata" era presto e lo straordinario veniva quasi tutto il turno.
+  // Ora: fine del turno originario (rifDi: programmato di Claude o S.rif), altrimenti la fine programmata delle attività.
+  const R = rifDi(T); if (R) pf = D(R.fine);
+  else for (const a of T.seq) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (a.dur||0)*M); if (!pf || f > pf) pf = f; }
   let notM = 0, domM = 0; const g = new Date(ini); g.setHours(0,0,0,0); g.setDate(g.getDate()-1);
   for (; g < fine; g.setDate(g.getDate()+1)) {
     const n0 = new Date(g); n0.setHours(IND.notteDa,0,0,0); const n1 = new Date(g); n1.setDate(n1.getDate()+1); n1.setHours(IND.notteA,0,0,0);
@@ -1060,7 +1109,8 @@ function renderTutto(){
   document.querySelectorAll(".bmVelo").forEach(x=>x.remove());
   const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : "T";
   $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I";
-  $("tT").className = vista==="T" ? "on" : ""; $("tA").className = vista==="A" ? "on" : ""; $("tI").className = vista==="I" ? "on" : "";
+  $("tT").className = vista!=="I" ? "on" : ""; // (12/12, Cesare) niente tasto Attività: ci si arriva solo dal Turno, che resta acceso
+  $("bTorna").hidden = vista!=="A"; $("tI").className = vista==="I" ? "on" : "";
   if (vista==="I") { $("h1").textContent = "Indennità"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
   $("h1").textContent = vista==="T" ? "Turno" : "Attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
   renderTesta(); renderGuida(); if (vista==="T") renderTurno(); else renderAtt();
@@ -1129,7 +1179,7 @@ function regolaDa(e){
 $("bPrev").addEventListener("click", ()=>{ sel--; msg(""); renderTutto(); });
 $("bNext").addEventListener("click", ()=>{ sel++; msg(""); renderTutto(); });
 $("bSave").addEventListener("click", ()=>{
-  const a = S.seq[sel], g0 = gruppo(a.tipo);
+  const a = S.seq[sel], g0 = gruppo(a.tipo), fo = (voci().find(x=>x.a===a)||{}).fin; // fine prima della modifica, per l'effetto domino
   if ($("fPr").value) a.presa = $("fPr").value; else delete a.presa;
   a.tipo = $("fT").value; a.treno = $("fN").value.trim(); a.loco = $("fL").value.trim(); a.da = $("fDa").value.trim(); a.a = $("fA").value.trim(); a.note = $("fNo").value.trim();
   a.dur = +$("fD").value || 0;
@@ -1142,6 +1192,7 @@ $("bSave").addEventListener("click", ()=>{
   let avviso = "";
   if (S.seq.filter(x=>x.stato==="corso").length > 1) { const b = S.seq.find(x=>x!==a && x.stato==="corso"); avviso = `Solo un'attività alla volta può essere in corso: ${b.tipo}${b.treno?" "+b.treno:""} è ancora in corso. Terminala, o scrivi anche l'orario di fine di questa.`; a.stato = "prog"; a.inizio = null; a.fine = null; }
   const ir = +$("fR").value; if (gruppo(a.tipo)==="auto" && ir>=0) { a.da = L[T[ir][0]][2]; a.a = L[T[ir][1]][2]; if (!a.dur || g0!=="auto") a.dur = T[ir][2]; }
+  if (a.stato==="prog" && a.p_ini) { if (a.dur && !((gruppo(a.tipo)==="treno"||gruppo(a.tipo)==="vettura") && $("fAr").value)) a.p_fine = new Date(D(a.p_ini).getTime() + a.dur*M).toISOString(); dominoDopo(a, fo); }
   msg(avviso); salva(); document.activeElement.blur(); renderTutto(); $("save").textContent += avviso ? "" : " Modifiche salvate.";
 });
 $("fT").addEventListener("change", ()=>{ const g = gruppo($("fT").value); $("rTr").hidden = !(g==="treno"||g==="loco"||g==="vettura"); $("fN").parentElement.hidden = !(g==="treno"||g==="vettura"); $("fL").parentElement.hidden = g==="vettura"; $("rAu").hidden = g!=="auto"; campiTreno(g==="treno"||g==="vettura"); if (!$("fD").value) $("fD").value = durDef($("fT").value); });
@@ -1162,7 +1213,8 @@ function mostraBozza(){ const b = $("bozza"); b.hidden = !modifica; b.textConten
 const originale = () => S.orig ? JSON.parse(JSON.stringify(S.orig)) : null;
 $("bMod").addEventListener("click", ()=>{
   if (!modifica) { modifica = true; base = JSON.stringify(S.seq); sporco = false; if (!S.orig) S.orig = originale() || JSON.parse(JSON.stringify(S.seq)); }
-  else { modifica = false; selCal = null; base = null; sporco = false; S.svuotato = !S.seq.length; /* turno svuotato di proposito: non ricaricare il programmato */ salva(); msg("Modifiche salvate."); }
+  else { if (!PRG && !S.rif) { const r = progPiano(S.seq); if (r) S.rif = r; } // turno creato da zero: questo diventa il turno originario
+    modifica = false; selCal = null; base = null; sporco = false; S.svuotato = !S.seq.length; /* turno svuotato di proposito: non ricaricare il programmato */ salva(); msg("Modifiche salvate."); }
   renderTutto(); });
 $("bAnn").addEventListener("click", ()=>{ if (base) S.seq = JSON.parse(base); modifica = false; selCal = null; base = null; sporco = false; msg("Modifiche annullate."); renderTutto(); });
 $("bOrig").addEventListener("click", ()=>{ const b = $("bOrig");
@@ -1172,6 +1224,7 @@ $("bOrig").addEventListener("click", ()=>{ const b = $("bOrig");
   const tenute = S.seq.filter(a=>a.stato!=="prog"), usate = new Set(tenute.map(a=>a.u));
   S.seq = tenute.concat(o.filter(a=>!usate.has(a.u)).map(a=>Object.assign(a, {inizio:null, fine:null, fermo:0, fermoDa:null, eventi:[], stato:"prog"})));
   selCal = null; salvaB(); msg("Rimesso il turno originale: tocca Salva per confermarlo."); renderTutto(); });
+$("bTorna").addEventListener("click", ()=>{ location.hash = "turno"; });
 $("bCal").addEventListener("click", ()=>{ vistaCal = !vistaCal; selCal = null; renderTutto(); });
 
 $("bAdd").addEventListener("click", ()=>{ S.seq.push(nuova($("aT").value, S.seq.at(-1), "dopo")); salva(); renderTutto(); });
