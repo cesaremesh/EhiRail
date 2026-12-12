@@ -238,6 +238,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .head h1.etic,[data-skin=banco] .head h1.etic{flex:none;align-self:flex-end;margin:0 0 4px;padding:2px 0 2px 12px;border-left:6px solid var(--yel);color:var(--yel);font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,196,0,.35)}
 @media (max-width:380px){.head h1.etic,[data-skin=banco] .head h1.etic{font-size:28px}}
 .head .hico{justify-content:center}
+.lim .rifEd{display:inline-flex;align-items:center;gap:4px}.lim .rifT{width:auto;min-height:34px;padding:0 6px;font:600 15px "Barlow",sans-serif;border-radius:8px;border:1px solid var(--amb,var(--yel));background:var(--panel);color:var(--ink)}
 .head .torna{flex:none;align-self:flex-end;min-height:44px;width:44px;padding:0;margin:0 -2px 0 0;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--yel);background:transparent;border:0;box-shadow:none}
 /* (12/12, Cesare) Fuori programma nella barra in basso, a sinistra del tasto grande; il riquadro si apre sopra la barra */
 .dRow{display:flex;gap:8px;align-items:stretch}.dRow button.gAv{flex:1;min-width:0;width:auto}
@@ -475,6 +476,15 @@ function finePrevista(now){
   return t;
 }
 
+// (12/12, Cesare) TURNO ORIGINARIO = riferimento per straordinario e limiti.
+// Campi "Inizio/Fine programmata" sempre presenti in Modifica turno (Cesare 12/12, "a prescindere"): S.rif {inizio, fine}.
+// Ordine: S.rif (corretto a mano, o fissato al primo Salva di un turno creato da zero) > programmato di Claude (PRG / turno.prog.<data>).
+function progPiano(seq){ let i0 = null, f0 = null;
+  for (const a of seq||[]) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (+a.dur||0)*60000); if (!i0 || i < i0) i0 = i; if (!f0 || f > f0) f0 = f; }
+  return i0 && f0 ? {inizio:i0.toISOString(), fine:f0.toISOString()} : null; }
+function rifDi(T){ if (T && T.rif && T.rif.inizio && T.rif.fine) return {inizio:T.rif.inizio, fine:T.rif.fine, da:"rif"}; // corretto a mano: vince
+  let P = T === S ? PRG : null; if (!P && T && T.data) { try { P = JSON.parse(localStorage.getItem(KEYP(T.data))||"null"); } catch(e) {} }
+  return P && P.inizio && P.fine ? {inizio:P.inizio, fine:P.fine, da:"programmato"} : null; }
 // modulo di equipaggio (CCNL 2.7.D): predefinito MEC3, MEC2 scelto da Cesare in "Modifica turno". Cambia D.1, D.4, D.6 e quindi la fine servizio massima.
 // (12/12, Cesare) i moduli e i loro limiti non sono più fissi nel codice: si aggiungono e modificano in Impostazioni (scheda Turno).
 // Tutti i valori in minuti. lavoro = D.1 a) durata massima del lavoro giornaliero; fine = D.6 "non oltre la N-esima ora" dall'inizio;
@@ -502,7 +512,8 @@ const equip = n => IMP.equipaggi.find(e=>e.nome===n) || IMP.equipaggi.find(e=>e.
 const mecDi = () => equip(S.mec || (PRG && PRG.mec)).nome; // un modulo cancellato o sconosciuto ricade sul predefinito
 function limiti(){ // dal programmato: fine max con avviso = primo tra inizio + ora D.6 e fine + 3 h; senza avviso (2.8.3) = inizio + min(D.1 + 2 h, D.6)
   let ini, fin, notte;
-  if (PRG && PRG.inizio && PRG.fine) { ini = D(PRG.inizio); fin = D(PRG.fine); notte = PRG.fascia==="notturno"; }
+  if (S.rif && S.rif.inizio && S.rif.fine && !(PRG && S.rif.inizio === PRG.inizio && S.rif.fine === PRG.fine)) { ini = D(S.rif.inizio); fin = D(S.rif.fine); notte = ini.getHours() < 5 || fin.toDateString() !== ini.toDateString() || fin.getHours() < 5; }
+  else if (PRG && PRG.inizio && PRG.fine) { ini = D(PRG.inizio); fin = D(PRG.fine); notte = PRG.fascia==="notturno"; }
   else { // senza programmato caricato da Claude: inizio e fine del turno come è ora (programmato inserito o corretto a mano, Cesare 10/12)
     const base = S.seq.filter(a=>a.p_ini);
     if (!base.length) return null;
@@ -560,11 +571,22 @@ function renderTesta(){
     sp.append(se); lim.append(sp);
   } else add("Equipaggio", mecDi());
   const LM = limiti();
-  if (PRG) add("Turno", (PRG.inizio||"").slice(11,16)+"-"+(PRG.fine||"").slice(11,16));
+
   if (LM) { add("Fine max", hm(LM.fine_max)); }
   const fp = S.seq.length ? finePrevista(now) : null;
   if (fp) { const fm = LM ? LM.fine_max : null; add(S.chiuso ? "Fine servizio" : "Fine prevista", hm(fp), fm ? (fp>fm?"bad":"good") : ""); }
-  if (!PRG) add("Programmato", "non caricato");
+  const RF = rifDi(S);
+  if (location.hash !== "#attivita" && location.hash !== "#indennita") { // (Cesare 12/12) inizio e fine programmati sempre qui nella scheda Turno, modificabili, anche per i turni caricati
+    const r = RF || progPiano(S.seq), sp = document.createElement("span"); sp.className = "rifEd"; sp.textContent = "Programmato ";
+    const mk = (v, lab) => { const x = document.createElement("input"); x.type = "time"; x.className = "rifT"; x.value = v ? hm(D(v)) : ""; x.setAttribute("aria-label", lab); return x; };
+    const xi = mk(r && r.inizio, "Inizio programmato del turno"), xf = mk(r && r.fine, "Fine programmata del turno");
+    const cambia = () => { if (!xi.value || !xf.value) return; const b0 = r && r.inizio ? D(r.inizio) : new Date(S.data + "T12:00");
+      const i = oraSu(b0, xi.value), f = oraSu(new Date(i.getTime() + 6*3600000), xf.value); if (f <= i) return;
+      S.rif = {inizio:i.toISOString(), fine:f.toISOString()}; salvaB(); renderTesta(); };
+    xi.addEventListener("change", cambia); xf.addEventListener("change", cambia);
+    sp.append(xi, document.createTextNode("–"), xf); lim.append(sp);
+  } else if (RF) add("Turno", hm(D(RF.inizio)) + "-" + hm(D(RF.fine)));
+  else add("Programmato", "non caricato");
 }
 
 // pressione prolungata (450 ms) su un'attività: si stacca e si trascina; al rilascio il nuovo ordine viene salvato
@@ -925,7 +947,12 @@ function calcInd(T, soloEff){
     if (!f) continue; if (!ini || i < ini) ini = i; if (!fine || f > fine) fine = f;
   }
   if (!ini || !fine) return null;
-  for (const a of (T.orig || T.seq)) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (a.dur||0)*M); if (!pf || f > pf) pf = f; }
+  // (12/12, bug segnalato da Cesare) straordinario = solo lo sforo oltre la fine del turno ORIGINARIO programmato.
+  // Prima si usava S.orig, una fotografia presa alla prima "Modifica turno": se in quel momento il turno era ancora a metà
+  // (es. solo le prime attività), la fine "programmata" era presto e lo straordinario veniva quasi tutto il turno.
+  // Ora: fine del turno originario (rifDi: programmato di Claude o S.rif), altrimenti la fine programmata delle attività.
+  const R = rifDi(T); if (R) pf = D(R.fine);
+  else for (const a of T.seq) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (a.dur||0)*M); if (!pf || f > pf) pf = f; }
   let notM = 0, domM = 0; const g = new Date(ini); g.setHours(0,0,0,0); g.setDate(g.getDate()-1);
   for (; g < fine; g.setDate(g.getDate()+1)) {
     const n0 = new Date(g); n0.setHours(IND.notteDa,0,0,0); const n1 = new Date(g); n1.setDate(n1.getDate()+1); n1.setHours(IND.notteA,0,0,0);
@@ -1186,7 +1213,8 @@ function mostraBozza(){ const b = $("bozza"); b.hidden = !modifica; b.textConten
 const originale = () => S.orig ? JSON.parse(JSON.stringify(S.orig)) : null;
 $("bMod").addEventListener("click", ()=>{
   if (!modifica) { modifica = true; base = JSON.stringify(S.seq); sporco = false; if (!S.orig) S.orig = originale() || JSON.parse(JSON.stringify(S.seq)); }
-  else { modifica = false; selCal = null; base = null; sporco = false; S.svuotato = !S.seq.length; /* turno svuotato di proposito: non ricaricare il programmato */ salva(); msg("Modifiche salvate."); }
+  else { if (!PRG && !S.rif) { const r = progPiano(S.seq); if (r) S.rif = r; } // turno creato da zero: questo diventa il turno originario
+    modifica = false; selCal = null; base = null; sporco = false; S.svuotato = !S.seq.length; /* turno svuotato di proposito: non ricaricare il programmato */ salva(); msg("Modifiche salvate."); }
   renderTutto(); });
 $("bAnn").addEventListener("click", ()=>{ if (base) S.seq = JSON.parse(base); modifica = false; selCal = null; base = null; sporco = false; msg("Modifiche annullate."); renderTutto(); });
 $("bOrig").addEventListener("click", ()=>{ const b = $("bOrig");
