@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "it.ehirail.app"
+    namespace = "it.ferroregistro.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "it.ehirail.app"
+        applicationId "it.ferroregistro.app"
         minSdkVersion rootProject.ext.minSdkVersion
         // numero di versione dato dalla build su GitHub (EHIRAIL_CODICE / EHIRAIL_VERSIONE), 1 / "1.0.0" in locale
         versionCode Integer.parseInt(System.getenv("EHIRAIL_CODICE") ?: "1")

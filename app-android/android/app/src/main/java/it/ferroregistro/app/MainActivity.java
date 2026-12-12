@@ -1,4 +1,4 @@
-package it.ehirail.app;
+package it.ferroregistro.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

@@ -1,6 +1,6 @@
 {
-  "appId": "it.ehirail.app",
-  "appName": "EhiRail",
+  "appId": "it.ferroregistro.app",
+  "appName": "FerroRegistro",
   "webDir": "www",
   "backgroundColor": "#0d1626",
   "plugins": {

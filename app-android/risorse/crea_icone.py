@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Icone e schermata d'avvio dell'app Android da risorse/icona_base.png (la stessa della PWA EhiRail).
+"""Icone e schermata d'avvio dell'app Android da risorse/icona_base.png (la stessa della PWA FerroRegistro).
 Da rilanciare solo se cambia l'icona: python3 risorse/crea_icone.py"""
 import os, glob
 from PIL import Image, ImageDraw

@@ -1,5 +1,5 @@
-# Costruisce l'app Android di EhiRail (APK) dalla stessa pagina della PWA.
-# - ad ogni modifica della pagina o dell'app su main: nuova versione in Releases (EhiRail.apk), l'app la segnala da sola
+# Costruisce l'app Android di FerroRegistro (APK) dalla stessa pagina della PWA.
+# - ad ogni modifica della pagina o dell'app su main: nuova versione in Releases (FerroRegistro.apk), l'app la segnala da sola
 # - sugli altri rami: solo prova di costruzione (APK scaricabile dalla pagina dell'esecuzione)
 name: App Android
 
@@ -53,7 +53,7 @@ jobs:
             echo "$CHIAVE" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/ehirail.keystore"
             echo "EHIRAIL_CHIAVE_FILE=$RUNNER_TEMP/ehirail.keystore" >> "$GITHUB_ENV"
             echo "EHIRAIL_CHIAVE_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
-            echo "Firma con la chiave di EhiRail"
+            echo "Firma con la chiave di FerroRegistro"
           elif [ "$UFFICIALE" = "true" ]; then
             echo "::error::Mancano i segreti EHIRAIL_CHIAVE e EHIRAIL_CHIAVE_PASSWORD: senza la chiave l'app non si potrebbe aggiornare. Vedi app-android/README.md"
             exit 1
@@ -66,19 +66,19 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/EhiRail.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/FerroRegistro.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: EhiRail-${{ env.EHIRAIL_VERSIONE }}
-          path: EhiRail.apk
+          name: FerroRegistro-${{ env.EHIRAIL_VERSIONE }}
+          path: FerroRegistro.apk
 
       - name: Pubblicazione in Releases
         if: env.UFFICIALE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$EHIRAIL_VERSIONE" EhiRail.apk \
+          gh release create "v$EHIRAIL_VERSIONE" FerroRegistro.apk \
             --target "$GITHUB_SHA" --latest \
-            --title "EhiRail $EHIRAIL_VERSIONE" \
-            --notes "App Android di EhiRail, versione $EHIRAIL_VERSIONE. Per installarla o aggiornarla: apri questa pagina dal telefono, tocca EhiRail.apk e poi Installa."
+            --title "FerroRegistro $EHIRAIL_VERSIONE" \
+            --notes "App Android di FerroRegistro, versione $EHIRAIL_VERSIONE. Per installarla o aggiornarla: apri questa pagina dal telefono, tocca FerroRegistro.apk e poi Installa."

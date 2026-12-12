@@ -1,8 +1,8 @@
 {
-  "name": "ehirail-android",
+  "name": "ferroregistro-android",
   "version": "1.0.0",
   "private": true,
-  "description": "App Android di EhiRail: la stessa pagina della PWA impacchettata con Capacitor",
+  "description": "App Android di FerroRegistro: la stessa pagina della PWA impacchettata con Capacitor",
   "scripts": {
     "web": "node prepara_web.mjs",
     "sync": "node prepara_web.mjs && npx cap sync android"
