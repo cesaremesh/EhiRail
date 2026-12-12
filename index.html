@@ -234,6 +234,10 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .imp .eqB{display:flex;justify-content:flex-end;margin-top:6px}
 .imp .err{color:var(--red);font-weight:600;font-size:14px;margin:8px 0 0}
 .imp .presto{padding:30px 10px;text-align:center;color:var(--mut)}
+/* (12/12, Cesare) etichetta della scheda aperta, in alto a sinistra (le schede ora sono in basso) */
+.head h1.etic,[data-skin=banco] .head h1.etic{flex:none;align-self:flex-end;margin:0 0 4px;padding:2px 0 2px 12px;border-left:6px solid var(--yel);color:var(--yel);font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,196,0,.35)}
+@media (max-width:380px){.head h1.etic,[data-skin=banco] .head h1.etic{font-size:28px}}
+.head .hico{justify-content:center}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -246,7 +250,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 <div class="wrap">
 <nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#attivita" id="tA"><span class="tl">Dashboard </span>attività</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
-<div class="head"><h1 id="h1" class="vh">Vista turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
+<div class="head"><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
 <div class="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
 <p class="msg" id="msg"></p>
@@ -1049,7 +1053,7 @@ function renderTutto(){
   $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I";
   $("tT").className = vista==="T" ? "on" : ""; $("tA").className = vista==="A" ? "on" : ""; $("tI").className = vista==="I" ? "on" : "";
   if (vista==="I") { $("h1").textContent = "Indennità"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
-  $("h1").textContent = vista==="T" ? "Vista turno" : "Dashboard attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
+  $("h1").textContent = vista==="T" ? "Turno" : "Attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
   renderTesta(); renderGuida(); if (vista==="T") renderTurno(); else renderAtt();
 }
 
