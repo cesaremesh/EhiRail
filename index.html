@@ -204,6 +204,33 @@ body.conDock{padding-bottom:120px}
 .cal .lin.insMk{border-top:2px solid var(--amb,var(--yel));color:var(--amb,var(--yel));text-align:left;padding-left:4px}
 .slitta{position:sticky;top:0;z-index:6;background:#1c2220;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .slitta .sT{flex:1 1 100%;color:var(--mut)}.slitta .sT b{color:var(--amb,var(--yel))}.slitta button{min-height:38px;padding:0 9px;font-size:13px;flex:1}
+
+/* (12/12, Cesare) Impostazioni: tasto fisso a destra delle schede, il pannello dipende dalla scheda aperta */
+.tabs .set{flex:0 0 48px;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.tabs .set svg{width:24px;height:24px}
+[data-skin=banco] .tabs .set{background:linear-gradient(#2a312d,#1a1f1c);border:1px solid #3d4741;border-bottom:4px solid #2a312d;color:#cfd6cc}
+dialog.imp{width:min(640px,100vw);max-width:100vw;max-height:100dvh;margin:auto auto 0;padding:0;border:1px solid var(--line);border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink)}
+dialog.imp::backdrop{background:rgba(0,0,0,.6)}
+.imp .iTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.imp .iTop h2{flex:1;margin:0;font:700 22px "Barlow Condensed",sans-serif}
+.imp .iCorpo{padding:10px 14px 16px}
+.imp .iFoot{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+.imp .iFoot button{flex:1;min-height:52px}
+.imp .iNota{font-size:13px;color:var(--mut);margin:4px 0 10px}
+.imp .eq{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:12px;padding:10px;margin-top:10px}
+.imp .eqT{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.imp .eqT input[type=text]{flex:1 1 9em;font:700 20px "Barlow Condensed",sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.imp label.pd{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.imp label.pd input,.imp label.lc input{width:22px;height:22px;accent-color:var(--yel)}
+.imp table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.imp th{font-weight:600;color:var(--mut);text-align:center;padding:4px}.imp th:first-child{text-align:left}
+.imp td{padding:4px;border-top:1px solid var(--line);vertical-align:middle}.imp td small{display:block;color:var(--mut);font-size:12px}
+.imp td select{width:100%;min-height:42px;font:700 18px "Barlow Condensed",sans-serif;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 4px}
+.imp td select:disabled{opacity:.35}
+.imp label.lc{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
+.imp .eqB{display:flex;justify-content:flex-end;margin-top:6px}
+.imp .err{color:var(--red);font-weight:600;font-size:14px;margin:8px 0 0}
+.imp .presto{padding:30px 10px;text-align:center;color:var(--mut)}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -214,7 +241,8 @@ body.conDock{padding-bottom:120px}
 </head>
 <body>
 <div class="wrap">
-<nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#attivita" id="tA"><span class="tl">Dashboard </span>attività</a><a href="#indennita" id="tI">Indennità</a></nav>
+<nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#attivita" id="tA"><span class="tl">Dashboard </span>attività</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
+<dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
 <div class="head"><h1 id="h1" class="vh">Vista turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
 <div class="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
@@ -433,9 +461,31 @@ function finePrevista(now){
   return t;
 }
 
-// modulo di equipaggio (CCNL 2.7.D): MEC3 predefinito, MEC2 scelto da Cesare in "Modifica turno". Cambia D.1, D.6 e quindi la fine servizio massima
-const LIMM = {MEC2:{diurno:[600,11], notturno:[480,9]}, MEC3:{diurno:[510,10], notturno:[420,8]}, MEC4:{diurno:[510,10], notturno:[420,8]}};
-const mecDi = () => S.mec || (PRG && PRG.mec) || "MEC3";
+// modulo di equipaggio (CCNL 2.7.D): predefinito MEC3, MEC2 scelto da Cesare in "Modifica turno". Cambia D.1, D.4, D.6 e quindi la fine servizio massima.
+// (12/12, Cesare) i moduli e i loro limiti non sono più fissi nel codice: si aggiungono e modificano in Impostazioni (scheda Turno).
+// Tutti i valori in minuti. lavoro = D.1 a) durata massima del lavoro giornaliero; fine = D.6 "non oltre la N-esima ora" dall'inizio;
+// condotta = D.4 a) condotta effettiva massima (null = nessun limite, come MEC2). Diurno = fascia 5-24, notturno = tocca la fascia 0-5.
+const IMP_KEY = "turno.impostazioni";
+const IMP_BASE = () => ({versione:1, predefinito:"MEC3", equipaggi:[
+  {nome:"MEC3", diurno:{lavoro:510, fine:600, condotta:390}, notturno:{lavoro:420, fine:480, condotta:330}},
+  {nome:"MEC2", diurno:{lavoro:600, fine:660, condotta:null}, notturno:{lavoro:480, fine:540, condotta:null}}]});
+function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un file importato): null se non valido
+  if (!j || !Array.isArray(j.equipaggi) || !j.equipaggi.length) return null;
+  const ok = v => typeof v === "number" && isFinite(v) && v > 0 && v < 24*60, nomi = new Set(), eq = [];
+  for (const e of j.equipaggi) {
+    const nome = String(e && e.nome || "").trim(); if (!nome || nomi.has(nome.toUpperCase())) return null; nomi.add(nome.toUpperCase());
+    const f = {}; for (const fa of ["diurno","notturno"]) { const x = e[fa] || {};
+      if (!ok(x.lavoro) || !ok(x.fine)) return null; if (x.condotta != null && !ok(x.condotta)) return null;
+      f[fa] = {lavoro:Math.round(x.lavoro), fine:Math.round(x.fine), condotta: x.condotta == null ? null : Math.round(x.condotta)}; }
+    eq.push({nome, diurno:f.diurno, notturno:f.notturno});
+  }
+  const pd = eq.some(e=>e.nome===j.predefinito) ? j.predefinito : eq[0].nome;
+  return {versione:1, predefinito:pd, equipaggi:eq, aggiornato: j.aggiornato || null};
+}
+let IMP = (()=>{ try { return impNorm(JSON.parse(localStorage.getItem(IMP_KEY)||"null")) || IMP_BASE(); } catch(e) { return IMP_BASE(); } })();
+function impSalva(nuove){ IMP = nuove; IMP.aggiornato = new Date().toISOString(); try { localStorage.setItem(IMP_KEY, JSON.stringify(IMP)); } catch(e) {} }
+const equip = n => IMP.equipaggi.find(e=>e.nome===n) || IMP.equipaggi.find(e=>e.nome===IMP.predefinito) || IMP.equipaggi[0];
+const mecDi = () => equip(S.mec || (PRG && PRG.mec)).nome; // un modulo cancellato o sconosciuto ricade sul predefinito
 function limiti(){ // dal programmato: fine max con avviso = primo tra inizio + ora D.6 e fine + 3 h; senza avviso (2.8.3) = inizio + min(D.1 + 2 h, D.6)
   let ini, fin, notte;
   if (PRG && PRG.inizio && PRG.fine) { ini = D(PRG.inizio); fin = D(PRG.fine); notte = PRG.fascia==="notturno"; }
@@ -445,9 +495,9 @@ function limiti(){ // dal programmato: fine max con avviso = primo tra inizio + 
     ini = new Date(Math.min(...base.map(a=>D(a.p_ini).getTime()))); fin = new Date(Math.max(...base.map(a=>(fineProg(a)||D(a.p_ini)).getTime())));
     notte = ini.getHours() < 5 || fin.toDateString() !== ini.toDateString() || fin.getHours() < 5; // tocca la fascia 0-5
   }
-  const L = (LIMM[mecDi()]||LIMM.MEC3)[notte ? "notturno" : "diurno"];
-  return {d1: L[0], d6: L[1], fine_max: new Date(Math.min(ini.getTime() + L[1]*3600000, fin.getTime() + 3*3600000)),
-          senza_avviso: new Date(ini.getTime() + Math.min(L[0] + 120, L[1]*60)*60000), avviso: new Date(fin.getTime() - 2*3600000)};
+  const E = equip(mecDi()), L = E[notte ? "notturno" : "diurno"];
+  return {mec: E.nome, notte, d1: L.lavoro, d6: L.fine/60, condotta: L.condotta, fine_max: new Date(Math.min(ini.getTime() + L.fine*60000, fin.getTime() + 3*3600000)),
+          senza_avviso: new Date(ini.getTime() + Math.min(L.lavoro + 120, L.fine)*60000), avviso: new Date(fin.getTime() - 2*3600000)};
 }
 // DEADLINE dei treni (Cesare 10/12: solo deadline, l'M40 resta alla skill rimodula-turno). Stesse regole della skill:
 // stazioni di confine (Domo II, Chiasso, Luino) con accessorie brevi = treno IN ARRIVO: deadline sull'arrivo (inizio delle accessorie);
@@ -492,7 +542,7 @@ function renderTesta(){
   if (modifica && location.hash !== "#attivita") { // in modifica la scelta compare proprio qui, al posto del valore
     const sp = document.createElement("span"); sp.textContent = "Equipaggio ";
     const se = document.createElement("select"); se.className = "mecsel"; se.setAttribute("aria-label","Modulo di equipaggio");
-    se.innerHTML = "<option>MEC3</option><option>MEC2</option>"; se.value = mecDi(); se.addEventListener("change", ()=>cambiaMec(se.value));
+    IMP.equipaggi.forEach(e=>{ const o = document.createElement("option"); o.textContent = e.nome; se.append(o); }); se.value = mecDi(); se.addEventListener("change", ()=>cambiaMec(se.value));
     sp.append(se); lim.append(sp);
   } else add("Equipaggio", mecDi());
   const LM = limiti();
@@ -553,7 +603,7 @@ function varco(k){
   g.append(b); return g;
 }
 let vistaCal = true, selCal = null, calDrag = false;
-const LOCO = '';
+const LOCO = ''; // (12/12, Cesare) niente locomotiva BLS, nemmeno su claude.ai
 const PPM = 1.4; // pixel per minuto nel calendario
 const M = 60000, r5 = d => new Date(Math.round(d.getTime()/(5*M))*5*M);
 function voci(){ // orari di ogni attività per il calendario: quelle senza orario si mettono in fila dopo la precedente
@@ -630,13 +680,16 @@ function renderCal(){
   };
   function menuBlk(b, a, i, cx, cy){
     document.querySelectorAll(".bm,.bmVelo").forEach(x=>x.remove()); const m = document.createElement("div"); m.className = "bm";
+    // (12/12, bug segnalato da Cesare) il menu si apre al rilascio del dito, con Elimina proprio sotto: il "click" che il telefono manda subito dopo
+    // un tocco veloce finiva su Elimina e cancellava l'attività. I tasti del menu ignorano i click nei primi 400 ms.
+    const aperto = Date.now(), presto = () => Date.now() - aperto < 400;
     // velo trasparente su tutta la pagina: con il menu aperto niente si muove; un tocco ovunque fuori dal menu lo chiude senza cambiare nulla
     const velo = document.createElement("div"); velo.className = "bmVelo"; const chiudi = ev => { ev.preventDefault(); ev.stopPropagation(); m.remove(); velo.remove(); };
     velo.addEventListener("pointerdown", chiudi); velo.addEventListener("click", ev=>{ ev.preventDefault(); ev.stopPropagation(); }); velo.addEventListener("touchmove", ev=>ev.preventDefault(), {passive:false}); document.body.append(velo);
-    const ap = document.createElement("button"); ap.className = "sm go"; ap.textContent = "Apri"; ap.addEventListener("click", ev=>{ ev.stopPropagation(); sel = i; location.hash = "attivita"; });
+    const ap = document.createElement("button"); ap.className = "sm go"; ap.textContent = "Apri"; ap.addEventListener("click", ev=>{ ev.stopPropagation(); if (presto()) return; sel = i; location.hash = "attivita"; });
     const del = document.createElement("button"); del.className = "sm x"; del.textContent = "✕ Elimina"; del.disabled = a.stato==="corso";
     // il menu è la conferma: Elimina compare sotto il pollice, quindi due tocchi nello stesso punto eliminano l'attività (Cesare 10/12)
-    del.addEventListener("click", ev=>{ ev.stopPropagation(); S.seq.splice(i,1); salvaB(); renderTutto(); });
+    del.addEventListener("click", ev=>{ ev.stopPropagation(); if (presto()) return; S.seq.splice(i,1); salvaB(); renderTutto(); });
     const r = cal.getBoundingClientRect(), x = cx != null ? cx - r.left : r.width/2, sx = x < r.width/2; // Elimina centrato sotto il dito, Apri dalla parte libera
     if (sx) m.append(del, ap); else m.append(ap, del);
     const W = 6+84+6+124+6, offE = sx ? 6+62 : 6+84+6+62; m.style.left = Math.max(0, Math.min(r.width - W, x - offE)) + "px"; m.style.right = "auto"; m.style.width = W + "px";
@@ -904,11 +957,11 @@ function oltreLimiti(){
   if (PRG && PRG.attivita && PRG.attivita.length) { att = PRG.attivita.map(q=>({tipo:q.tipo, dur:+q.durata||0})); ini = D(PRG.inizio); fin = D(PRG.fine); }
   else { const base = S.seq.filter(a=>a.p_ini); if (!base.length) return out; att = base.map(a=>({tipo:a.tipo, dur:+a.dur||0}));
     ini = new Date(Math.min(...base.map(a=>D(a.p_ini).getTime()))); fin = new Date(Math.max(...base.map(a=>(fineProg(a)||D(a.p_ini)).getTime()))); }
-  const mec = mecDi(), notte = LM.d6 === (LIMM[mec]||LIMM.MEC3).notturno[1] && LM.d1 === (LIMM[mec]||LIMM.MEC3).notturno[0];
+  const mec = LM.mec, notte = LM.notte;
   let durata = Math.round((fin - ini)/M);
   if (att.some(a=>gruppo(a.tipo)==="aula")) durata -= att.filter(a=>a.tipo==="Pausa").reduce((x,a)=>x+a.dur,0); // scuola/ufficio: la pausa non è lavoro (Cesare 7/12)
   if (durata > LM.d1) out.push(["Superato limite " + mins(LM.d1) + " di lavoro giornaliero (programmato " + mins(durata) + ")", "CCNL 22/05/2025, 2.7.D.1 a) " + mec + (notte ? " notturno" : " diurno")]);
-  if (mec !== "MEC2") { const lim = notte ? 330 : 390, cond = PRG && typeof PRG.condotta_effettiva === "number" ? PRG.condotta_effettiva : att.filter(a=>{ const g = gruppo(a.tipo); return g==="treno" || g==="loco"; }).reduce((x,a)=>x+a.dur,0); // dal kit (bls_turni.py) quando c'è
+  if (LM.condotta) { const lim = LM.condotta, cond = PRG && typeof PRG.condotta_effettiva === "number" ? PRG.condotta_effettiva : att.filter(a=>{ const g = gruppo(a.tipo); return g==="treno" || g==="loco"; }).reduce((x,a)=>x+a.dur,0); // dal kit (bls_turni.py) quando c'è
     if (cond > lim) out.push(["Superato limite " + mins(lim) + " di condotta effettiva (programmata " + mins(cond) + ")", "CCNL 22/05/2025, 2.7.D.4 a) " + mec + (notte ? " fascia 0-5" : " fascia 5-24")]); }
   return out;
 }
@@ -1130,6 +1183,85 @@ function carica(d){
 $("dd").value = oggi();
 $("dd").addEventListener("change", ()=>{ if ($("dd").value) { msg(""); carica($("dd").value); } });
 window.addEventListener("hashchange", ()=>{ msg(""); renderTutto(); });
+// (12/12, Cesare) IMPOSTAZIONI: tasto sempre nello stesso posto (a destra delle schede); il pannello dipende dalla scheda aperta.
+// Turno: moduli di equipaggio e loro limiti diurni e notturni. Attività e Indennità: in arrivo.
+// Le modifiche restano una bozza finché non si preme Salva; salvate sul telefono (localStorage turno.impostazioni) e incluse in Esporta/Importa.
+const durOpz = (se, v) => { // durate da 1 h a 16 h ogni 15' (scelta col selettore del telefono, niente tastiera)
+  const vv = new Set(); for (let m = 60; m <= 960; m += 15) vv.add(m); if (v) vv.add(v);
+  [...vv].sort((a,b)=>a-b).forEach(m=>{ const o = document.createElement("option"); o.value = m; o.textContent = mins(m); se.append(o); }); se.value = v || 480; };
+let bozzaImp = null;
+const doppio = (b, t) => { // conferma col secondo tocco entro 4 s (niente finestre del browser, che in claude.ai non funzionano)
+  if (b.dataset.arm) return true; const t0 = b.textContent; b.dataset.arm = "1"; b.textContent = t;
+  setTimeout(()=>{ delete b.dataset.arm; b.textContent = t0; }, 4000); return false; };
+function apriSet(){
+  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : "T";
+  const C = $("dSetC"), F = $("dSetF"); C.innerHTML = ""; F.innerHTML = "";
+  $("dSetT").textContent = "Impostazioni " + (vista==="T" ? "turno" : vista==="A" ? "attività" : "indennità");
+  if (vista !== "T") { C.innerHTML = '<p class="presto">In arrivo: qui ci saranno le impostazioni di questa scheda.</p>'; }
+  else { bozzaImp = JSON.parse(JSON.stringify(IMP)); disegnaSetTurno();
+    const bS = document.createElement("button"); bS.className = "go"; bS.textContent = "Salva"; bS.addEventListener("click", salvaSetTurno);
+    const bA = document.createElement("button"); bA.textContent = "Annulla"; bA.addEventListener("click", ()=>$("dSet").close());
+    F.append(bA, bS); }
+  F.hidden = vista !== "T";
+  if ($("dSet").showModal) $("dSet").showModal(); else $("dSet").setAttribute("open", "");
+}
+function disegnaSetTurno(errore){
+  const C = $("dSetC"); C.innerHTML = "";
+  const n = document.createElement("p"); n.className = "iNota";
+  n.textContent = "Moduli di equipaggio e limiti del CCNL 2.7.D usati per fine servizio massima, deadline e avvisi. Diurno = fascia 5-24; notturno = turni che toccano la fascia 0-5. Il modulo del giorno si sceglie in Modifica turno; il predefinito vale per i giorni nuovi.";
+  C.append(n);
+  bozzaImp.equipaggi.forEach((e, i)=>{
+    const box = document.createElement("div"); box.className = "eq";
+    const t = document.createElement("div"); t.className = "eqT";
+    const nm = document.createElement("input"); nm.type = "text"; nm.value = e.nome; nm.maxLength = 16; nm.setAttribute("aria-label", "Nome del modulo"); nm.autocapitalize = "characters";
+    nm.addEventListener("input", ()=>{ const vecchio = e.nome; e.nome = nm.value.trim(); if (bozzaImp.predefinito === vecchio) bozzaImp.predefinito = e.nome; });
+    const pd = document.createElement("label"); pd.className = "pd"; const r = document.createElement("input"); r.type = "radio"; r.name = "impPd"; r.checked = bozzaImp.predefinito === e.nome;
+    r.addEventListener("change", ()=>{ bozzaImp.predefinito = e.nome; }); pd.append(r, document.createTextNode("Predefinito"));
+    t.append(nm, pd); box.append(t);
+    const tb = document.createElement("table");
+    tb.innerHTML = "<thead><tr><th></th><th>Diurno</th><th>Notturno</th></tr></thead>";
+    const body = document.createElement("tbody"), condIn = [];
+    [["lavoro","Lavoro massimo","D.1 a)"], ["fine","Fine servizio entro","D.6, dall'inizio"], ["condotta","Condotta effettiva","D.4 a)"]].forEach(([k, et, rif])=>{
+      const tr = document.createElement("tr"), th = document.createElement("td"); th.innerHTML = et + "<small>" + rif + "</small>"; tr.append(th);
+      ["diurno","notturno"].forEach(fa=>{ const td = document.createElement("td"), inp = document.createElement("select");
+        inp.setAttribute("aria-label", et + " " + fa + " " + e.nome);
+        const v = e[fa][k], v0 = v == null && k === "condotta" ? (fa==="diurno" ? 390 : 330) : v; durOpz(inp, v0);
+        inp.addEventListener("change", ()=>{ e[fa][k] = +inp.value; });
+        if (k === "condotta") { condIn.push([inp, fa]); inp.disabled = e[fa].condotta == null; }
+        td.append(inp); tr.append(td); });
+      body.append(tr); });
+    tb.append(body); box.append(tb);
+    const lc = document.createElement("label"); lc.className = "lc"; const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = e.diurno.condotta != null || e.notturno.condotta != null;
+    cb.addEventListener("change", ()=>{ condIn.forEach(([inp, fa])=>{ inp.disabled = !cb.checked; e[fa].condotta = cb.checked ? +inp.value : null; }); });
+    lc.append(cb, document.createTextNode("Ha un limite di condotta effettiva (MEC2 no)")); box.append(lc);
+    if (bozzaImp.equipaggi.length > 1) { const b = document.createElement("div"); b.className = "eqB"; const x = document.createElement("button"); x.className = "sm stop"; x.type = "button"; x.textContent = "Elimina " + (e.nome || "modulo");
+      x.addEventListener("click", ()=>{ if (!doppio(x, "Tocca ancora per eliminare")) return; bozzaImp.equipaggi.splice(i, 1); if (!bozzaImp.equipaggi.some(z=>z.nome===bozzaImp.predefinito)) bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; disegnaSetTurno(); });
+      b.append(x); box.append(b); }
+    C.append(box);
+  });
+  const az = document.createElement("div"); az.className = "btns";
+  const ag = document.createElement("button"); ag.type = "button"; ag.className = "sm go"; ag.textContent = "+ Aggiungi equipaggio";
+  ag.addEventListener("click", ()=>{ const m = JSON.parse(JSON.stringify(bozzaImp.equipaggi.find(z=>z.nome===bozzaImp.predefinito) || bozzaImp.equipaggi[0]));
+    let k = 1; while (bozzaImp.equipaggi.some(z=>z.nome==="NUOVO"+(k>1?k:""))) k++; m.nome = "NUOVO" + (k>1?k:""); bozzaImp.equipaggi.push(m); disegnaSetTurno();
+    const ul = $("dSetC").querySelectorAll(".eq input[type=text]"); const u = ul[ul.length-1]; if (u) { u.focus(); u.select(); } });
+  const rp = document.createElement("button"); rp.type = "button"; rp.className = "sm"; rp.textContent = "Valori del CCNL";
+  rp.addEventListener("click", ()=>{ if (!doppio(rp, "Tocca ancora: solo MEC3 e MEC2")) return; bozzaImp = IMP_BASE(); disegnaSetTurno(); });
+  az.append(ag, rp); C.append(az);
+  if (errore) { const p = document.createElement("p"); p.className = "err"; p.setAttribute("role", "alert"); p.textContent = errore; C.append(p); p.scrollIntoView({block:"nearest"}); }
+}
+function salvaSetTurno(){
+  const b = bozzaImp, nomi = b.equipaggi.map(e=>(e.nome||"").trim());
+  if (nomi.some(x=>!x)) return disegnaSetTurno("Ogni modulo deve avere un nome.");
+  if (new Set(nomi.map(x=>x.toUpperCase())).size !== nomi.length) return disegnaSetTurno("Due moduli hanno lo stesso nome.");
+  for (const e of b.equipaggi) for (const fa of ["diurno","notturno"]) { const x = e[fa];
+    if (!x.lavoro || !x.fine || (x.condotta !== null && !x.condotta)) return disegnaSetTurno("Manca un orario in " + e.nome + " (" + fa + ").");
+    if (x.lavoro > x.fine) return disegnaSetTurno(e.nome + " " + fa + ": il lavoro massimo supera l'ora di fine servizio."); }
+  const n = impNorm(b); if (!n) return disegnaSetTurno("Valori non validi.");
+  impSalva(n); $("dSet").close(); msg("Impostazioni salvate sul telefono."); if (S && S.data && !modifica) salva(); renderTutto(); // in Modifica turno il giorno resta bozza: si salva col suo Salva
+}
+$("bSet").addEventListener("click", apriSet);
+$("bSetX").addEventListener("click", ()=>$("dSet").close());
+
 carica($("dd").value);
 setInterval(()=>{ if (premuto || drag || regolando || calDrag) return; if (!$("vA").contains(document.activeElement) || document.activeElement.tagName==="BUTTON") renderTutto(); }, 30000);
 const to = setTimeout(()=>{ if (!db) $("save").textContent = "Salvataggio: solo su questo telefono (archivio non raggiungibile)."; }, 10000);
@@ -1144,12 +1276,14 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
       let att = null; try { att = JSON.parse(localStorage.getItem(KEY(d))||"null"); } catch(e) {}
       if (att && att.aggiornato && v.aggiornato && att.aggiornato > v.aggiornato) { saltati++; return; } // non sovrascrivo un giorno più recente
       ns++; localStorage.setItem(KEY(d), JSON.stringify(v)); if (!dest.locale) ops.push(dest.collection("servizi").doc(d).set(v)); });
-    if (!nt && !ns && !saltati) throw new Error("vuoto");
-    return Promise.all(ops).then(()=>{ msg("Importati: " + nt + " turni programmati, " + ns + " giorni effettivi" + (saltati ? " (" + saltati + " lasciati com'erano perché più recenti qui)" : "") + "."); meseCache.mese = null; carica($("dd").value); });
+    let ni = 0; const imp = impNorm(j.impostazioni); // (12/12) impostazioni: si prende il file solo se è più recente di quelle del telefono
+    if (imp) { if (!IMP.aggiornato || (imp.aggiornato && imp.aggiornato > IMP.aggiornato)) { impSalva(imp); IMP.aggiornato = imp.aggiornato; try { localStorage.setItem(IMP_KEY, JSON.stringify(IMP)); } catch(e) {} ni = 1; } else saltati++; }
+    if (!nt && !ns && !ni && !saltati) throw new Error("vuoto");
+    return Promise.all(ops).then(()=>{ msg("Importati: " + nt + " turni programmati, " + ns + " giorni effettivi" + (ni ? ", impostazioni" : "") + (saltati ? " (" + saltati + " lasciati com'erano perché più recenti qui)" : "") + "."); meseCache.mese = null; carica($("dd").value); });
   }).catch(()=>msg("File non valido: serve il file dei turni preparato da Claude o un file esportato da qui."));
 });
 // (10/12) Esporta: tutti i giorni salvati sul telefono (effettivo e programmato) in un file da mandare a Claude
-$("bEsp").addEventListener("click", ()=>{ const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{}, turni:{}};
+$("bEsp").addEventListener("click", ()=>{ const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{}, turni:{}, impostazioni:IMP};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); let v; try { v = JSON.parse(localStorage.getItem(k)); } catch(e) { continue; }
     if (k.startsWith("turno.v2.")) out.servizi[k.slice(9)] = v; else if (k.startsWith("turno.prog.")) out.turni[k.slice(11)] = v; }
   const nome = "dashboard_" + oggi() + ".json", blob = new Blob([JSON.stringify(out)], {type:"application/json"});
