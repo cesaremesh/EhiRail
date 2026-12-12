@@ -1,6 +1,6 @@
 {
- "name": "EhiRail",
- "short_name": "EhiRail",
+ "name": "FerroRegistro",
+ "short_name": "FerroRegistro",
  "lang": "it",
  "start_url": "./#turno",
  "scope": "./",
