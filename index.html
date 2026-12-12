@@ -603,7 +603,7 @@ function varco(k){
   g.append(b); return g;
 }
 let vistaCal = true, selCal = null, calDrag = false;
-const LOCO = '';
+const LOCO = ''; // (12/12, Cesare) niente locomotiva BLS, nemmeno su claude.ai
 const PPM = 1.4; // pixel per minuto nel calendario
 const M = 60000, r5 = d => new Date(Math.round(d.getTime()/(5*M))*5*M);
 function voci(){ // orari di ogni attività per il calendario: quelle senza orario si mettono in fila dopo la precedente
@@ -680,13 +680,16 @@ function renderCal(){
   };
   function menuBlk(b, a, i, cx, cy){
     document.querySelectorAll(".bm,.bmVelo").forEach(x=>x.remove()); const m = document.createElement("div"); m.className = "bm";
+    // (12/12, bug segnalato da Cesare) il menu si apre al rilascio del dito, con Elimina proprio sotto: il "click" che il telefono manda subito dopo
+    // un tocco veloce finiva su Elimina e cancellava l'attività. I tasti del menu ignorano i click nei primi 400 ms.
+    const aperto = Date.now(), presto = () => Date.now() - aperto < 400;
     // velo trasparente su tutta la pagina: con il menu aperto niente si muove; un tocco ovunque fuori dal menu lo chiude senza cambiare nulla
     const velo = document.createElement("div"); velo.className = "bmVelo"; const chiudi = ev => { ev.preventDefault(); ev.stopPropagation(); m.remove(); velo.remove(); };
     velo.addEventListener("pointerdown", chiudi); velo.addEventListener("click", ev=>{ ev.preventDefault(); ev.stopPropagation(); }); velo.addEventListener("touchmove", ev=>ev.preventDefault(), {passive:false}); document.body.append(velo);
-    const ap = document.createElement("button"); ap.className = "sm go"; ap.textContent = "Apri"; ap.addEventListener("click", ev=>{ ev.stopPropagation(); sel = i; location.hash = "attivita"; });
+    const ap = document.createElement("button"); ap.className = "sm go"; ap.textContent = "Apri"; ap.addEventListener("click", ev=>{ ev.stopPropagation(); if (presto()) return; sel = i; location.hash = "attivita"; });
     const del = document.createElement("button"); del.className = "sm x"; del.textContent = "✕ Elimina"; del.disabled = a.stato==="corso";
     // il menu è la conferma: Elimina compare sotto il pollice, quindi due tocchi nello stesso punto eliminano l'attività (Cesare 10/12)
-    del.addEventListener("click", ev=>{ ev.stopPropagation(); S.seq.splice(i,1); salvaB(); renderTutto(); });
+    del.addEventListener("click", ev=>{ ev.stopPropagation(); if (presto()) return; S.seq.splice(i,1); salvaB(); renderTutto(); });
     const r = cal.getBoundingClientRect(), x = cx != null ? cx - r.left : r.width/2, sx = x < r.width/2; // Elimina centrato sotto il dito, Apri dalla parte libera
     if (sx) m.append(del, ap); else m.append(ap, del);
     const W = 6+84+6+124+6, offE = sx ? 6+62 : 6+84+6+62; m.style.left = Math.max(0, Math.min(r.width - W, x - offE)) + "px"; m.style.right = "auto"; m.style.width = W + "px";
