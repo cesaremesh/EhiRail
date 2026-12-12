@@ -122,6 +122,16 @@
   if (App) App.addListener("appStateChange", s => { if (s.isActive) { ultimiAvvisi = ""; dopoSalvataggio(); } else { aggiornaAvvisi(); copiaSicurezza(); } });
   setInterval(aggiornaAvvisi, 60000);
 
+  // 4b) tasto Indietro di Android (Cesare 12/12: prima non usciva mai dall'app).
+  //     Chiude la finestra aperta (Impostazioni ecc.), poi dalle schede Attività/Indennità torna a Turno, poi va alla schermata Home
+  //     (l'app resta aperta in sottofondo, come col tasto Home: nessun dato si perde).
+  if (App) App.addListener("backButton", () => {
+    const aperta = [...document.querySelectorAll("dialog[open]")].pop();
+    if (aperta) { if (aperta.close) aperta.close(); else aperta.removeAttribute("open"); return; }
+    if (location.hash === "#attivita" || location.hash === "#indennita") { location.replace(location.pathname + location.search + "#turno"); return; }
+    App.minimizeApp().catch(() => App.exitApp());
+  });
+
   // 5) nuova versione dell'app su GitHub: un avviso in basso con il tasto per scaricarla
   async function controllaVersione() {
     const mia = window.EHIRAIL_APK; if (!mia || mia === "sviluppo") return;
