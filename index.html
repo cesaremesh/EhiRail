@@ -238,6 +238,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .head h1.etic,[data-skin=banco] .head h1.etic{flex:none;align-self:flex-end;margin:0 0 4px;padding:2px 0 2px 12px;border-left:6px solid var(--yel);color:var(--yel);font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,196,0,.35)}
 @media (max-width:380px){.head h1.etic,[data-skin=banco] .head h1.etic{font-size:28px}}
 .head .hico{justify-content:center}
+.head .torna{flex:none;align-self:flex-end;min-height:44px;width:44px;padding:0;margin:0 -2px 0 0;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--yel);background:transparent;border:0;box-shadow:none}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -248,9 +249,9 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 </head>
 <body>
 <div class="wrap">
-<nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#attivita" id="tA"><span class="tl">Dashboard </span>attività</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
+<nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
-<div class="head"><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
+<div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
 <div class="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
 <p class="msg" id="msg"></p>
@@ -1075,7 +1076,8 @@ function renderTutto(){
   document.querySelectorAll(".bmVelo").forEach(x=>x.remove());
   const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : "T";
   $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I";
-  $("tT").className = vista==="T" ? "on" : ""; $("tA").className = vista==="A" ? "on" : ""; $("tI").className = vista==="I" ? "on" : "";
+  $("tT").className = vista!=="I" ? "on" : ""; // (12/12, Cesare) niente tasto Attività: ci si arriva solo dal Turno, che resta acceso
+  $("bTorna").hidden = vista!=="A"; $("tI").className = vista==="I" ? "on" : "";
   if (vista==="I") { $("h1").textContent = "Indennità"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
   $("h1").textContent = vista==="T" ? "Turno" : "Attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
   renderTesta(); renderGuida(); if (vista==="T") renderTurno(); else renderAtt();
@@ -1188,6 +1190,7 @@ $("bOrig").addEventListener("click", ()=>{ const b = $("bOrig");
   const tenute = S.seq.filter(a=>a.stato!=="prog"), usate = new Set(tenute.map(a=>a.u));
   S.seq = tenute.concat(o.filter(a=>!usate.has(a.u)).map(a=>Object.assign(a, {inizio:null, fine:null, fermo:0, fermoDa:null, eventi:[], stato:"prog"})));
   selCal = null; salvaB(); msg("Rimesso il turno originale: tocca Salva per confermarlo."); renderTutto(); });
+$("bTorna").addEventListener("click", ()=>{ location.hash = "turno"; });
 $("bCal").addEventListener("click", ()=>{ vistaCal = !vistaCal; selCal = null; renderTutto(); });
 
 $("bAdd").addEventListener("click", ()=>{ S.seq.push(nuova($("aT").value, S.seq.at(-1), "dopo")); salva(); renderTutto(); });
