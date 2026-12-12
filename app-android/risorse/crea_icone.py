@@ -6,6 +6,8 @@ from PIL import Image, ImageDraw
 QUI = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(QUI, "..", "android", "app", "src", "main", "res")
 NAVY = (13, 22, 38, 255)
 base = Image.open(os.path.join(QUI, "icona_base.png")).convert("RGBA")
+# versione per l'icona adattiva di Android (targa più piccola e più in alto, si usa a tutto campo)
+mask = Image.open(os.path.join(QUI, "icona_maskable.png")).convert("RGBA")
 DENS = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 def maschera(n, tondo):
     m = Image.new("L", (n, n), 0); d = ImageDraw.Draw(m)
@@ -15,8 +17,9 @@ for nome, k in DENS.items():
     n = round(48 * k)  # icona classica (Android vecchi)
     for tondo, f in ((False, "ic_launcher.png"), (True, "ic_launcher_round.png")):
         im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); im.paste(base.resize((n, n), Image.LANCZOS), (0, 0), maschera(n, tondo)); im.save(os.path.join(cart, f))
-    n = round(108 * k)  # icona adattiva: la parte visibile è il quadrato centrale di 72 su 108
-    fg = Image.new("RGBA", (n, n), (0, 0, 0, 0)); q = round(n * 74 / 108); fg.alpha_composite(base.resize((q, q), Image.LANCZOS), ((n - q) // 2, (n - q) // 2))
+    n = round(108 * k)  # icona adattiva: la parte visibile è il quadrato centrale di 72 su 108, icona_maskable è fatta apposta
+    # la targa è in basso: icona a 84 su 108 alzata di 6, così targa intera anche nel cerchio e bordi visibili sempre coperti
+    fg = Image.new("RGBA", (n, n), (0, 0, 0, 0)); q = round(n * 84 / 108); fg.alpha_composite(mask.resize((q, q), Image.LANCZOS), ((n - q) // 2, (n - q) // 2 - round(n * 6 / 108)))
     fg.save(os.path.join(cart, "ic_launcher_foreground.png"))
 # schermata d'avvio (Android < 12): fondo blu notte con l'icona al centro
 for p in glob.glob(os.path.join(RES, "drawable*", "splash.png")):
