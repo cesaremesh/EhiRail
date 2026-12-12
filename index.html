@@ -625,7 +625,16 @@ function renderCal(){
   const lm = limiti(), fineUlt = Math.max(...V.map(v=>v.fin.getTime()));
   const t0 = new Date(Math.min(...V.map(v=>v.ini.getTime())) - 30*M); t0.setMinutes(0,0,0);
   const t1 = new Date(Math.max(fineUlt + 3*3600000, lm ? lm.fine_max.getTime() + 30*M : 0)); t1.setMinutes(60,0,0); // oltre la fine: margine per lo straordinario
-  const y = d => (d - t0)/M*PPM; cal.style.height = y(t1) + "px"; cal.dataset.t0 = t0.getTime(); cal.dataset.t1 = t1.getTime();
+  // (12/12, bug segnalato da Cesare) le attività brevi (5', 20') a 1,4 px/min sarebbero alte pochi pixel: con l'altezza minima sbordavano sulla successiva.
+  // Ora la scala è "elastica": ogni attività ha almeno MINH px e il tempo intorno si allarga solo lì; ore, linee e trascinamento usano la stessa scala.
+  const MINH = 46, tt = [...new Set([t0.getTime(), t1.getTime(), ...V.flatMap(v=>[v.ini.getTime(), v.fin.getTime()])])].filter(t=>t>=t0.getTime() && t<=t1.getTime()).sort((p,q)=>p-q);
+  const hh = tt.slice(1).map((t,k)=>(t - tt[k])/M*PPM);
+  V.forEach(v=>{ const a = tt.indexOf(v.ini.getTime()), z = tt.indexOf(v.fin.getTime()); if (a<0 || z<=a) return; let sh = 0; for (let k=a; k<z; k++) sh += hh[k];
+    if (sh > 0 && sh < MINH) for (let k=a; k<z; k++) hh[k] *= MINH/sh; });
+  const yy = [0]; hh.forEach((h,k)=>yy.push(yy[k] + h));
+  const y = d => { const t = +d; if (t <= tt[0]) return (t - tt[0])/M*PPM; for (let k=1; k<tt.length; k++) if (t <= tt[k]) return yy[k-1] + (t - tt[k-1])/(tt[k] - tt[k-1])*hh[k-1]; return yy.at(-1) + (t - tt.at(-1))/M*PPM; };
+  const yInv = px => { if (px <= 0) return new Date(tt[0] + px/PPM*M); for (let k=1; k<yy.length; k++) if (px <= yy[k]) return new Date(tt[k-1] + (hh[k-1] ? (px - yy[k-1])/hh[k-1] : 0)*(tt[k] - tt[k-1])); return new Date(tt.at(-1) + (px - yy.at(-1))/PPM*M); };
+  cal.style.height = y(t1) + "px"; cal.dataset.t0 = t0.getTime(); cal.dataset.t1 = t1.getTime();
   for (let h = new Date(t0); h < t1; h = new Date(h.getTime() + 3600000)) { const r = document.createElement("div"); r.className = "hr"; r.style.top = y(h) + "px"; r.textContent = hm(h); cal.append(r); }
   const linea = (d, cl, tx) => { if (!d || d < t0 || d > t1) return; const l = document.createElement("div"); l.className = "lin " + cl; l.style.top = y(d) + "px"; l.textContent = tx; cal.append(l); };
   // linee dei limiti: si ridisegnano anche durante il trascinamento (deadline in tempo reale, Cesare 10/12)
@@ -645,7 +654,7 @@ function renderCal(){
   V.forEach(v=>{
     const sov = v.ini.getTime() < finPrec; finPrec = Math.max(finPrec, v.fin.getTime()); // sovrapposta alla precedente: rientrata e segnata in rosso
     const a = v.a, b = document.createElement("div"); b.className = "blk" + (v.fisso ? " fis" : "") + (selCal===a.u ? " sel" : "") + (sov ? " sov" : ""); b.style.setProperty("--c", `var(${GR[gruppo(a.tipo)][1]})`);
-    const dur = (v.fin - v.ini)/M, pos = (ini, d) => { b.style.top = y(ini) + "px"; b.style.height = Math.max(d*PPM, 40) + "px"; sm.textContent = hm(ini) + "–" + hm(new Date(ini.getTime() + d*M)) + " · " + Math.round(d) + "'"; };
+    const dur = (v.fin - v.ini)/M, pos = (ini, d) => { b.style.top = y(ini) + "px"; b.style.height = Math.max(y(new Date(ini.getTime() + d*M)) - y(ini), MINH) + "px"; sm.textContent = hm(ini) + "–" + hm(new Date(ini.getTime() + d*M)) + " · " + Math.round(d) + "'"; };
     const ic = document.createElement("span"); ic.className = "ico"; ic.innerHTML = iconaDi(a); const bt = document.createElement("span"); bt.className = "bt"; const nb = document.createElement("b"); nb.textContent = nomeDi(a); const sm = document.createElement("small"); bt.append(nb, sm);
     const rs = document.createElement("span"); rs.className = "rs"; rs.setAttribute("aria-hidden","true"); b.append(ic, bt, rs); pos(v.ini, dur); cal.append(b); EL[a.u] = {pos, dur};
     b.setAttribute("aria-label", nomeDi(a) + " " + sm.textContent);
@@ -654,12 +663,12 @@ function renderCal(){
     const trascina = (e, modo) => {
       e.preventDefault(); e.stopPropagation(); calDrag = true; try { b.setPointerCapture(e.pointerId); } catch(_) {}
       const y0 = e.clientY; let mosso = false, nIni = v.ini, nDur = dur;
-      const muovi = ev => { const dm = (ev.clientY - y0)/PPM; if (Math.abs(ev.clientY - y0) > 5) { mosso = true; b.classList.add("drag"); } if (!mosso) return;
-        if (modo === "sposta") { nIni = r5(new Date(v.ini.getTime() + dm*M));
+      const muovi = ev => { const dy = ev.clientY - y0; if (Math.abs(ev.clientY - y0) > 5) { mosso = true; b.classList.add("drag"); } if (!mosso) return;
+        if (modo === "sposta") { nIni = r5(yInv(y(v.ini) + dy));
           for (const o of altri) { const dopo = o.fin.getTime() + M, prima = o.ini.getTime() - M - nDur*M; // aggancio alla vicina (come nei calendari)
             if (Math.abs(nIni - dopo) <= 4*M) { nIni = new Date(dopo); break; } if (Math.abs(nIni - prima) <= 4*M) { nIni = new Date(prima); break; } }
           const min = Math.max(+cal.dataset.t0, ultFisso ? ultFisso + M : 0), max = +cal.dataset.t1 - nDur*M; nIni = new Date(Math.min(max, Math.max(min, nIni.getTime()))); }
-        else { nDur = Math.max(5, Math.round((dur + dm)/5)*5); const fine = v.ini.getTime() + nDur*M;
+        else { nDur = Math.max(5, Math.round((yInv(y(v.fin) + dy) - v.ini)/M/5)*5); const fine = v.ini.getTime() + nDur*M;
           for (const o of altri) { const lim = o.ini.getTime() - M; if (o.ini > v.ini && Math.abs(fine - lim) <= 4*M) { nDur = Math.max(1, (lim - v.ini.getTime())/M); break; } } }
         pos(nIni, nDur);
         cat.forEach(([o])=>EL[o.a.u].pos(o.ini, EL[o.a.u].dur));
@@ -680,7 +689,7 @@ function renderCal(){
   cal.onpointerdown = e => {
     if (e.target.closest(".blk") || e.target.closest(".ins") || e.target.closest(".bm")) return;
     const x0 = e.clientX, y0 = e.clientY, r = cal.getBoundingClientRect();
-    const tm = setTimeout(()=>{ pulisci(); apriIns(r5(new Date(t0.getTime() + (y0 - r.top)/PPM*M)), y0 - r.top); }, 550);
+    const tm = setTimeout(()=>{ pulisci(); apriIns(r5(yInv(y0 - r.top)), y0 - r.top); }, 550);
     const mv = ev => { if (Math.hypot(ev.clientX-x0, ev.clientY-y0) > 10) pulisci(); };
     const pulisci = () => { clearTimeout(tm); cal.removeEventListener("pointermove", mv); cal.removeEventListener("pointerup", pulisci); cal.removeEventListener("pointercancel", pulisci); };
     cal.addEventListener("pointermove", mv); cal.addEventListener("pointerup", pulisci); cal.addEventListener("pointercancel", pulisci);
