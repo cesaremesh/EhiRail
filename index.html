@@ -613,6 +613,24 @@ let vistaCal = true, selCal = null, calDrag = false;
 const LOCO = ''; // (12/12, Cesare) niente locomotiva BLS, nemmeno su claude.ai
 const PPM = 1.4; // pixel per minuto nel calendario
 const M = 60000, r5 = d => new Date(Math.round(d.getTime()/(5*M))*5*M);
+// (12/12, Cesare) EFFETTO DOMINO: se un'attività finisce più tardi, le programmate dopo slittano in avanti,
+// ma ogni spazio vuoto tra due attività assorbe il ritardo (lo spostamento cala di quanto è lo spazio) finché è tutto assorbito.
+// Il distacco di 0-1' tra attività attaccate resta com'era. Si ferma alla prima attività fatta o in corso.
+// seguenti: voci (ini, fin, fisso) in ordine di orario dopo quella cambiata; fo/fn: sua fine vecchia e nuova (ms). Ritorna [[voce, nuovo inizio]].
+function domino(seguenti, fo, fn){
+  const out = [];
+  for (const o of seguenti) { if (o.fisso || !o.ini || !o.fin) break; if (!(fn > fo)) break;
+    const ini = o.ini.getTime(), dur = o.fin.getTime() - ini, resta = Math.min(Math.max(ini - fo, 0), M), ni = Math.max(ini, fn + resta);
+    if (ni <= ini) break; out.push([o, new Date(ni)]); fo = ini + dur; fn = ni + dur; }
+  return out;
+}
+// lo stesso sui dati: da chiamare dopo aver cambiato durata o inizio programmato di a (fo = la sua fine prima della modifica)
+function dominoDopo(a, fo){
+  const V = voci().filter(v=>v.ini && v.fin).sort((p,q)=>p.ini-q.ini), v = V.find(x=>x.a===a); if (!v || !fo) return 0;
+  const sp = domino(V.slice(V.indexOf(v) + 1), fo.getTime(), v.fin.getTime());
+  sp.forEach(([o, ni])=>{ o.a.p_ini = ni.toISOString(); o.a.p_fine = new Date(ni.getTime() + (+o.a.dur||5)*M).toISOString(); });
+  return sp.length;
+}
 function voci(){ // orari di ogni attività per il calendario: quelle senza orario si mettono in fila dopo la precedente
   let prec = null;
   return S.seq.map((a,i)=>{ let ini = iniDi(a); if (!ini && prec) ini = new Date(prec.getTime() + M); const dur = +a.dur || 5;
@@ -647,10 +665,7 @@ function renderCal(){
   let finPrec = 0; const EL = {}; // per spostare insieme le attività agganciate
   const ordV = V.slice().sort((p,q)=>p.ini-q.ini);
   // verso il basso: le successive attaccate (al massimo 2' di distacco) scendono insieme; quelle staccate vengono spinte solo se verrebbero coperte
-  const spingi = (v, nuovaFine) => { const out = []; let k = ordV.indexOf(v), fOld = v.fin.getTime(), fNew = nuovaFine;
-    for (let j = k+1; j < ordV.length; j++) { const o = ordV[j]; if (o.fisso) break; const ini = o.ini.getTime(), dur = o.fin.getTime() - ini;
-      const attaccata = ini - fOld <= 2*M && ini >= fOld - M; let ni = attaccata ? ini + (fNew - fOld) : Math.max(ini, fNew + M);
-      if (ni <= ini) break; out.push([o, new Date(ni)]); fOld = ini + dur; fNew = ni + dur; } return out; };
+  const spingi = (v, nuovaFine) => domino(ordV.slice(ordV.indexOf(v) + 1), v.fin.getTime(), nuovaFine);
   V.forEach(v=>{
     const sov = v.ini.getTime() < finPrec; finPrec = Math.max(finPrec, v.fin.getTime()); // sovrapposta alla precedente: rientrata e segnata in rosso
     const a = v.a, b = document.createElement("div"); b.className = "blk" + (v.fisso ? " fis" : "") + (selCal===a.u ? " sel" : "") + (sov ? " sov" : ""); b.style.setProperty("--c", `var(${GR[gruppo(a.tipo)][1]})`);
@@ -779,7 +794,7 @@ function renderTurno(){
       const v = Math.round(+a.dur||0), opz = [...new Set([...Array.from({length:12},(_,k)=>(k+1)*5), ...(v>0?[v]:[])])].sort((x,y)=>x-y);
       selDur.innerHTML = opz.map(m=>`<option value="${m}"${m===v?" selected":""}>${m}'</option>`).join("");
       selDur.addEventListener("pointerdown", e=>e.stopPropagation());
-      selDur.addEventListener("change", ()=>{ a.dur = +selDur.value; salvaB(); renderTutto(); });
+      selDur.addEventListener("change", ()=>{ const fo = (voci().find(x=>x.a===a)||{}).fin; a.dur = +selDur.value; if (a.p_fine && a.p_ini) a.p_fine = new Date(D(a.p_ini).getTime() + a.dur*M).toISOString(); if (a.stato==="prog") dominoDopo(a, fo); salvaB(); renderTutto(); });
     }
     const bApri = document.createElement("button"); bApri.className="sm go"; bApri.textContent="Apri"; bApri.addEventListener("click", apri);
     const bDel = document.createElement("button"); bDel.className="x"; bDel.textContent="✕"; bDel.setAttribute("aria-label","Elimina "+a.tipo); bDel.title="Elimina";
@@ -1129,7 +1144,7 @@ function regolaDa(e){
 $("bPrev").addEventListener("click", ()=>{ sel--; msg(""); renderTutto(); });
 $("bNext").addEventListener("click", ()=>{ sel++; msg(""); renderTutto(); });
 $("bSave").addEventListener("click", ()=>{
-  const a = S.seq[sel], g0 = gruppo(a.tipo);
+  const a = S.seq[sel], g0 = gruppo(a.tipo), fo = (voci().find(x=>x.a===a)||{}).fin; // fine prima della modifica, per l'effetto domino
   if ($("fPr").value) a.presa = $("fPr").value; else delete a.presa;
   a.tipo = $("fT").value; a.treno = $("fN").value.trim(); a.loco = $("fL").value.trim(); a.da = $("fDa").value.trim(); a.a = $("fA").value.trim(); a.note = $("fNo").value.trim();
   a.dur = +$("fD").value || 0;
@@ -1142,6 +1157,7 @@ $("bSave").addEventListener("click", ()=>{
   let avviso = "";
   if (S.seq.filter(x=>x.stato==="corso").length > 1) { const b = S.seq.find(x=>x!==a && x.stato==="corso"); avviso = `Solo un'attività alla volta può essere in corso: ${b.tipo}${b.treno?" "+b.treno:""} è ancora in corso. Terminala, o scrivi anche l'orario di fine di questa.`; a.stato = "prog"; a.inizio = null; a.fine = null; }
   const ir = +$("fR").value; if (gruppo(a.tipo)==="auto" && ir>=0) { a.da = L[T[ir][0]][2]; a.a = L[T[ir][1]][2]; if (!a.dur || g0!=="auto") a.dur = T[ir][2]; }
+  if (a.stato==="prog" && a.p_ini) { if (a.dur && !((gruppo(a.tipo)==="treno"||gruppo(a.tipo)==="vettura") && $("fAr").value)) a.p_fine = new Date(D(a.p_ini).getTime() + a.dur*M).toISOString(); dominoDopo(a, fo); }
   msg(avviso); salva(); document.activeElement.blur(); renderTutto(); $("save").textContent += avviso ? "" : " Modifiche salvate.";
 });
 $("fT").addEventListener("change", ()=>{ const g = gruppo($("fT").value); $("rTr").hidden = !(g==="treno"||g==="loco"||g==="vettura"); $("fN").parentElement.hidden = !(g==="treno"||g==="vettura"); $("fL").parentElement.hidden = g==="vettura"; $("rAu").hidden = g!=="auto"; campiTreno(g==="treno"||g==="vettura"); if (!$("fD").value) $("fD").value = durDef($("fT").value); });
