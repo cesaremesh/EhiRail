@@ -16,7 +16,10 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:660px;margin:0 auto;padding:12px max(4vw,14px) 40px}
-.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+/* (12/12, Cesare) schede in basso, a portata di pollice; la barra Avanti (#dock) sta subito sopra */
+:root{--navH:62px}
+.tabs{display:flex;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);padding:6px max(4vw,14px,(100% - 632px)/2) calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+body{padding-bottom:calc(var(--navH) + env(safe-area-inset-bottom))}
 .tabs a{flex:1;text-align:center;padding:10px;border-radius:10px;font:700 18px "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--line)}
 .tabs a.on{background:var(--yel);color:#0d1626;border-color:var(--yel)}
 .head{display:flex;gap:10px;align-items:end;margin-top:8px}
@@ -91,7 +94,7 @@ button[disabled]{opacity:.45;cursor:default}
 /* tema "Banco di guida" (scelta di Cesare): banco di cabina antracite, display ambra, lampade e pulsanti nei colori del segnalamento */
 :root[data-skin=banco]{color-scheme:dark;--bg:#111413;--panel:#1c2220;--ink:#e8ece4;--mut:#93a097;--line:#36403b;--yel:#ffc400;--red:#e2231a;--grn:#00a651;--amb:#ffb000}
 [data-skin=banco] body{background:radial-gradient(120% 60% at 50% 0,#1d2421,#0c0f0e 70%) fixed}
-[data-skin=banco] .tabs{background:#0c0f0e;border-bottom:1px solid #2a322e}
+[data-skin=banco] .tabs{background:#0c0f0e;border-top:1px solid #2a322e}
 [data-skin=banco] .tabs a{background:linear-gradient(#2a312d,#1a1f1c);border:1px solid #3d4741;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);border-bottom:4px solid #2a312d;color:#cfd6cc;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
 [data-skin=banco] .tabs a.on{background:linear-gradient(#2a312d,#1a1f1c);color:var(--yel);border-color:#3d4741;border-bottom-color:var(--yel);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px -4px rgba(255,196,0,.55)}
 [data-skin=banco] .head h1{text-transform:uppercase;letter-spacing:.03em;color:#dfe5da}
@@ -176,10 +179,10 @@ button.gInd{margin-top:8px;min-height:36px;font-size:14px;padding:0 12px}#bOrig.
 .iTk{font-size:13px;color:#8f998f;margin-top:10px}.iNo{font-size:12px;color:#6b756c;margin-top:22px}
 @media (max-width:480px){.tabs .tl{display:none}}
 /* (Cesare 10/12) uso con una mano: "Avanti" e la correzione dell'orario stanno in una barra fissa in basso, sempre sotto il pollice */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(12,15,14,.0),#0c0f0e 18px);}
+.dock{position:fixed;left:0;right:0;bottom:calc(var(--navH) + env(safe-area-inset-bottom));z-index:20;padding:10px 12px 8px;background:linear-gradient(rgba(12,15,14,.0),#0c0f0e 18px);}
 .dock .dIn{max-width:720px;margin:0 auto}.dock .undo{margin:0 0 8px;background:#161b19;border:1px solid #36403b;border-radius:10px;padding:6px 8px}
 .dock button.gAv{min-height:72px;font-size:21px;box-shadow:0 0 14px rgba(0,166,81,.5),0 -4px 18px rgba(0,0,0,.7)}
-body.conDock{padding-bottom:120px}
+body.conDock{padding-bottom:calc(var(--navH) + 120px + env(safe-area-inset-bottom))}
 .gMP{margin-top:6px;font-size:14px;color:#fff;background:var(--red);border-radius:6px;padding:4px 8px;font-weight:700}.gMP:empty{display:none}.gMP div+div{margin-top:4px}.gMP small{font-weight:500;opacity:.9}
 .gCo{margin-top:6px;font-size:13px;color:var(--amb,var(--yel));font-weight:600}.gCo:empty{display:none}.gCo.poco{color:#ffb74d}.gCo.sup{color:#fff;background:var(--red);border-radius:6px;padding:4px 8px}.gCo.pau{color:#9fd39a}
 .gDl{margin-top:8px;font-size:13px;color:var(--yel);font-weight:600}.gDl:empty{display:none}.gDl.sup{color:#fff;background:var(--red);border-radius:6px;padding:4px 8px}
