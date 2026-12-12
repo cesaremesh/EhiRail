@@ -16,7 +16,10 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:660px;margin:0 auto;padding:12px max(4vw,14px) 40px}
-.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+/* (12/12, Cesare) schede in basso, a portata di pollice; la barra Avanti (#dock) sta subito sopra */
+:root{--navH:62px}
+.tabs{display:flex;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);padding:6px max(4vw,14px,(100% - 632px)/2) calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+body{padding-bottom:calc(var(--navH) + env(safe-area-inset-bottom))}
 .tabs a{flex:1;text-align:center;padding:10px;border-radius:10px;font:700 18px "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--line)}
 .tabs a.on{background:var(--yel);color:#0d1626;border-color:var(--yel)}
 .head{display:flex;gap:10px;align-items:end;margin-top:8px}
@@ -91,7 +94,7 @@ button[disabled]{opacity:.45;cursor:default}
 /* tema "Banco di guida" (scelta di Cesare): banco di cabina antracite, display ambra, lampade e pulsanti nei colori del segnalamento */
 :root[data-skin=banco]{color-scheme:dark;--bg:#111413;--panel:#1c2220;--ink:#e8ece4;--mut:#93a097;--line:#36403b;--yel:#ffc400;--red:#e2231a;--grn:#00a651;--amb:#ffb000}
 [data-skin=banco] body{background:radial-gradient(120% 60% at 50% 0,#1d2421,#0c0f0e 70%) fixed}
-[data-skin=banco] .tabs{background:#0c0f0e;border-bottom:1px solid #2a322e}
+[data-skin=banco] .tabs{background:#0c0f0e;border-top:1px solid #2a322e}
 [data-skin=banco] .tabs a{background:linear-gradient(#2a312d,#1a1f1c);border:1px solid #3d4741;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);border-bottom:4px solid #2a312d;color:#cfd6cc;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
 [data-skin=banco] .tabs a.on{background:linear-gradient(#2a312d,#1a1f1c);color:var(--yel);border-color:#3d4741;border-bottom-color:var(--yel);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px -4px rgba(255,196,0,.55)}
 [data-skin=banco] .head h1{text-transform:uppercase;letter-spacing:.03em;color:#dfe5da}
@@ -176,10 +179,10 @@ button.gInd{margin-top:8px;min-height:36px;font-size:14px;padding:0 12px}#bOrig.
 .iTk{font-size:13px;color:#8f998f;margin-top:10px}.iNo{font-size:12px;color:#6b756c;margin-top:22px}
 @media (max-width:480px){.tabs .tl{display:none}}
 /* (Cesare 10/12) uso con una mano: "Avanti" e la correzione dell'orario stanno in una barra fissa in basso, sempre sotto il pollice */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(12,15,14,.0),#0c0f0e 18px);}
+.dock{position:fixed;left:0;right:0;bottom:calc(var(--navH) + env(safe-area-inset-bottom));z-index:20;padding:10px 12px 8px;background:linear-gradient(rgba(12,15,14,.0),#0c0f0e 18px);}
 .dock .dIn{max-width:720px;margin:0 auto}.dock .undo{margin:0 0 8px;background:#161b19;border:1px solid #36403b;border-radius:10px;padding:6px 8px}
 .dock button.gAv{min-height:72px;font-size:21px;box-shadow:0 0 14px rgba(0,166,81,.5),0 -4px 18px rgba(0,0,0,.7)}
-body.conDock{padding-bottom:120px}
+body.conDock{padding-bottom:calc(var(--navH) + 120px + env(safe-area-inset-bottom))}
 .gMP{margin-top:6px;font-size:14px;color:#fff;background:var(--red);border-radius:6px;padding:4px 8px;font-weight:700}.gMP:empty{display:none}.gMP div+div{margin-top:4px}.gMP small{font-weight:500;opacity:.9}
 .gCo{margin-top:6px;font-size:13px;color:var(--amb,var(--yel));font-weight:600}.gCo:empty{display:none}.gCo.poco{color:#ffb74d}.gCo.sup{color:#fff;background:var(--red);border-radius:6px;padding:4px 8px}.gCo.pau{color:#9fd39a}
 .gDl{margin-top:8px;font-size:13px;color:var(--yel);font-weight:600}.gDl:empty{display:none}.gDl.sup{color:#fff;background:var(--red);border-radius:6px;padding:4px 8px}
@@ -200,7 +203,7 @@ body.conDock{padding-bottom:120px}
 .cal .ins{position:absolute;left:52px;right:6px;z-index:8;background:#1c2220;border:1px solid var(--amb,var(--yel));border-radius:10px;padding:10px;box-shadow:0 8px 20px rgba(0,0,0,.7)}
 .cal .insT{font-size:13px;color:var(--amb,var(--yel));margin-bottom:6px;font-weight:600}.cal .ins select{width:100%}.cal .insB{display:flex;gap:6px;margin-top:8px}.cal .insB button{flex:1;min-height:40px}
 .bmVelo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.25);touch-action:none}
-.cal .bm{position:absolute;left:52px;right:6px;box-sizing:border-box;z-index:51;display:flex;gap:6px;background:#1c2220;border:1px solid var(--amb,var(--yel));border-radius:10px;padding:6px;box-shadow:0 8px 20px rgba(0,0,0,.7)}.cal .bm button{flex:0 0 84px;min-height:44px;font-size:13px;padding:0 4px}.cal .bm button.x{flex-basis:124px}.cal .bm button.x{background:var(--red);color:#fff;border-color:var(--red);width:auto;height:auto;border-radius:8px}
+.cal .bm{position:absolute;left:52px;right:6px;box-sizing:border-box;z-index:51;display:flex;gap:6px;background:#1c2220;border:1px solid var(--amb,var(--yel));border-radius:10px;padding:6px;box-shadow:0 8px 20px rgba(0,0,0,.7)}.cal .bm button{flex:0 0 84px;min-height:44px;font-size:13px;padding:0 4px}.cal .bm button.go{flex-basis:124px}.cal .bm button.x{background:var(--red);color:#fff;border-color:var(--red);width:auto;height:auto;border-radius:8px}
 .cal .lin.insMk{border-top:2px solid var(--amb,var(--yel));color:var(--amb,var(--yel));text-align:left;padding-left:4px}
 .slitta{position:sticky;top:0;z-index:6;background:#1c2220;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .slitta .sT{flex:1 1 100%;color:var(--mut)}.slitta .sT b{color:var(--amb,var(--yel))}.slitta button{min-height:38px;padding:0 9px;font-size:13px;flex:1}
@@ -231,6 +234,10 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .imp .eqB{display:flex;justify-content:flex-end;margin-top:6px}
 .imp .err{color:var(--red);font-weight:600;font-size:14px;margin:8px 0 0}
 .imp .presto{padding:30px 10px;text-align:center;color:var(--mut)}
+/* (12/12, Cesare) etichetta della scheda aperta, in alto a sinistra (le schede ora sono in basso) */
+.head h1.etic,[data-skin=banco] .head h1.etic{flex:none;align-self:flex-end;margin:0 0 4px;padding:2px 0 2px 12px;border-left:6px solid var(--yel);color:var(--yel);font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,196,0,.35)}
+@media (max-width:380px){.head h1.etic,[data-skin=banco] .head h1.etic{font-size:28px}}
+.head .hico{justify-content:center}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -243,7 +250,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 <div class="wrap">
 <nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#attivita" id="tA"><span class="tl">Dashboard </span>attività</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
-<div class="head"><h1 id="h1" class="vh">Vista turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
+<div class="head"><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
 <div class="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
 <p class="msg" id="msg"></p>
@@ -688,10 +695,10 @@ function renderCal(){
     velo.addEventListener("pointerdown", chiudi); velo.addEventListener("click", ev=>{ ev.preventDefault(); ev.stopPropagation(); }); velo.addEventListener("touchmove", ev=>ev.preventDefault(), {passive:false}); document.body.append(velo);
     const ap = document.createElement("button"); ap.className = "sm go"; ap.textContent = "Apri"; ap.addEventListener("click", ev=>{ ev.stopPropagation(); if (presto()) return; sel = i; location.hash = "attivita"; });
     const del = document.createElement("button"); del.className = "sm x"; del.textContent = "✕ Elimina"; del.disabled = a.stato==="corso";
-    // il menu è la conferma: Elimina compare sotto il pollice, quindi due tocchi nello stesso punto eliminano l'attività (Cesare 10/12)
+    // (12/12, Cesare) due tocchi nello stesso punto aprono l'attività; per eliminare si tocca Elimina, che sta di lato
     del.addEventListener("click", ev=>{ ev.stopPropagation(); if (presto()) return; S.seq.splice(i,1); salvaB(); renderTutto(); });
-    const r = cal.getBoundingClientRect(), x = cx != null ? cx - r.left : r.width/2, sx = x < r.width/2; // Elimina centrato sotto il dito, Apri dalla parte libera
-    if (sx) m.append(del, ap); else m.append(ap, del);
+    const r = cal.getBoundingClientRect(), x = cx != null ? cx - r.left : r.width/2, sx = x < r.width/2; // Apri centrato sotto il dito, Elimina dalla parte libera
+    if (sx) m.append(ap, del); else m.append(del, ap); // (12/12, Cesare) sotto il pollice c'è Apri, non Elimina: più sicuro
     const W = 6+84+6+124+6, offE = sx ? 6+62 : 6+84+6+62; m.style.left = Math.max(0, Math.min(r.width - W, x - offE)) + "px"; m.style.right = "auto"; m.style.width = W + "px";
     const top = cy != null ? cy - r.top - 24 : parseFloat(b.style.top);
     m.style.top = Math.max(0, Math.min(top, parseFloat(cal.style.height) - 52)) + "px"; m.addEventListener("pointerdown", ev=>ev.stopPropagation()); cal.append(m);
@@ -1046,7 +1053,7 @@ function renderTutto(){
   $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I";
   $("tT").className = vista==="T" ? "on" : ""; $("tA").className = vista==="A" ? "on" : ""; $("tI").className = vista==="I" ? "on" : "";
   if (vista==="I") { $("h1").textContent = "Indennità"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
-  $("h1").textContent = vista==="T" ? "Vista turno" : "Dashboard attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
+  $("h1").textContent = vista==="T" ? "Turno" : "Attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
   renderTesta(); renderGuida(); if (vista==="T") renderTurno(); else renderAtt();
 }
 
