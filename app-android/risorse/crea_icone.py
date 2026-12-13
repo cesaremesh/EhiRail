@@ -6,8 +6,9 @@ from PIL import Image, ImageDraw
 QUI = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(QUI, "..", "android", "app", "src", "main", "res")
 NAVY = (13, 22, 38, 255)
 base = Image.open(os.path.join(QUI, "icona_base.png")).convert("RGBA")
-# versione per l'icona adattiva di Android (targa più piccola e più in alto, si usa a tutto campo)
-mask = Image.open(os.path.join(QUI, "icona_maskable.png")).convert("RGBA")
+# (13/12 sera, Cesare) icona FR: monogramma bianco su blu. icona_adattiva.png = fondo blu pieno con le lettere centrate
+# (diagonale delle lettere 56% del lato): nell'icona adattiva si vede il quadrato centrale di 72 su 108, il cerchio sicuro è 66.
+ada = Image.open(os.path.join(QUI, "icona_adattiva.png")).convert("RGBA")
 DENS = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 def maschera(n, tondo):
     m = Image.new("L", (n, n), 0); d = ImageDraw.Draw(m)
@@ -16,11 +17,9 @@ for nome, k in DENS.items():
     cart = os.path.join(RES, f"mipmap-{nome}"); os.makedirs(cart, exist_ok=True)
     n = round(48 * k)  # icona classica (Android vecchi)
     for tondo, f in ((False, "ic_launcher.png"), (True, "ic_launcher_round.png")):
-        im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); im.paste(base.resize((n, n), Image.LANCZOS), (0, 0), maschera(n, tondo)); im.save(os.path.join(cart, f))
-    n = round(108 * k)  # icona adattiva: la parte visibile è il quadrato centrale di 72 su 108, icona_maskable è fatta apposta
-    # la targa è in basso: icona a 84 su 108 alzata di 6, così targa intera anche nel cerchio e bordi visibili sempre coperti
-    fg = Image.new("RGBA", (n, n), (0, 0, 0, 0)); q = round(n * 84 / 108); fg.alpha_composite(mask.resize((q, q), Image.LANCZOS), ((n - q) // 2, (n - q) // 2 - round(n * 6 / 108)))
-    fg.save(os.path.join(cart, "ic_launcher_foreground.png"))
+        im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); im.paste((ada if tondo else base).resize((n, n), Image.LANCZOS), (0, 0), maschera(n, tondo))  # nel tondo: lettere più piccole; im.save(os.path.join(cart, f))
+    n = round(108 * k)  # icona adattiva: primo piano a tutto campo (fondo blu + lettere nel cerchio sicuro)
+    ada.resize((n, n), Image.LANCZOS).save(os.path.join(cart, "ic_launcher_foreground.png"))
 # schermata d'avvio (Android < 12): fondo blu notte con l'icona al centro
 for p in glob.glob(os.path.join(RES, "drawable*", "splash.png")):
     w, h = Image.open(p).size; im = Image.new("RGBA", (w, h), NAVY); q = round(min(w, h) * 0.34)

@@ -285,7 +285,6 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .sI .r input{min-height:42px;padding:0 8px;text-align:right;font:600 17px "Barlow",sans-serif}.sI .r .u{font-size:13px;color:var(--mut)}
 .sI .r.tx{grid-template-columns:minmax(0,1fr)}.sI .r.tx input{text-align:left;font-size:15px}
 .sI .r.tx select{min-height:42px;font:600 15px "Barlow",sans-serif;width:100%}
-.sI .r.si{grid-template-columns:28px minmax(0,1fr)}.sI .r.si input{width:22px;height:22px;min-height:0;accent-color:var(--yel)}
 .prof{margin-bottom:6px}.iNota.benv{color:var(--ink);font-size:15px;border-left:3px solid var(--yel);padding-left:8px}
 .iFs{display:block;margin:4px 0 14px;padding:10px 12px;border:1px solid #36403b;border-radius:10px;background:#0b0f0d}
 .iFs span{display:block;font-size:13px;color:#8f998f;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}.iFs select{width:100%;min-height:46px;font-size:16px}
@@ -563,13 +562,18 @@ const SEZ = {
   SP1: {nome:"Passeggeri a mercato, AV (SP1)", rif:"A", dopo:120, lav:"A.1 a)", cond:"A.4 a)", fine:"A.6"},
   SP2: {nome:"Passeggeri regionali e locali (SP2)", rif:"B", dopo:120, lav:"B.1 a)", cond:"B.4 a)", fine:"B.6"},
   SP3: {nome:"Passeggeri media-lunga percorrenza (SP3)", rif:"C", dopo:120, lav:"C.1 a)", cond:"C.4 a)", fine:"C.6"}};
-const RUOLI = {PDM:"Macchinista", PDB:"Capotreno"};
+const RUOLI = {PDM:"Macchinista", PDB:"Capotreno", PPT:"Tecnico polifunzionale treno (PPT)"};
+// (13/12 sera, Cesare) ruoli per sezione: nel merci macchinista o PPT (modulo MEC3: limiti di lavoro e fine servizio del modulo, niente condotta);
+// nel passeggeri macchinista o capotreno. PDB e PPT fanno scorta, non condotta: niente limiti di condotta.
+const ruoliDi = sez => sez === "SM" ? ["PDM", "PPT"] : ["PDM", "PDB"];
+const senzaCond = r => r === "PDB" || r === "PPT";
 const sezDi = () => SEZ[IMP.sezione] || SEZ.SM;
 const citaCCNL = k => "CCNL 22/05/2025, 2.7." + sezDi()[k];
 const modulo = (nome, lav, fine, cond, cont) => ({nome, diurno:{lavoro:lav[0], fine:fine[0], condotta:cond[0], continua:cont[0]}, notturno:{lavoro:lav[1], fine:fine[1], condotta:cond[1], continua:cont[1]}});
 const modSP = (nome, lav, cond, cont) => modulo(nome, lav, [lav[0]+60, lav[1]+60], cond, cont);
 const NN = [null, null];
 function moduliSez(sez, ruolo){ // minuti; [diurno 5-24, notturno 0-5]
+  if (sez === "SM" && ruolo === "PPT") return [modulo("MEC3", [510,420], [600,480], NN, NN)];
   if (sez === "SM") return [modulo("MEC3", [510,420], [600,480], [390,330], NN), modulo("MEC4", [510,420], [600,480], [390,330], NN), modulo("MEC2", [600,480], [660,540], NN, NN)];
   if (ruolo === "PDB") { const l = sez === "SP2" ? [540,480] : [600,480]; return [modSP("MEB1", l, NN, NN), modSP("MEB2", l, NN, NN)]; }
   if (sez === "SP1") return [modSP("MEC1", [510,420], [420,420], [330,330]), modSP("MEC2", [600,480], NN, [360,360])];
@@ -591,7 +595,7 @@ function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un 
     eq.push({nome, diurno:f.diurno, notturno:f.notturno});
   }
   const pd = eq.some(e=>e.nome===j.predefinito) ? j.predefinito : eq[0].nome;
-  const sezione = SEZ[j.sezione] ? j.sezione : "SM", ruolo = RUOLI[j.ruolo] && sezione !== "SM" ? j.ruolo : "PDM"; // impostazioni vecchie (senza profilo) = merci, macchinista
+  const sezione = SEZ[j.sezione] ? j.sezione : "SM", ruolo = ruoliDi(sezione).includes(j.ruolo) ? j.ruolo : "PDM"; // impostazioni vecchie (senza profilo) = merci, macchinista
   return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40), confine: typeof j.confine === "string" ? j.confine.slice(0,200) : CONFINE_BASE,
           predefinito:pd, equipaggi:eq, aggiornato: j.aggiornato || null};
 }
@@ -1030,17 +1034,18 @@ function renderGuida(){
 // (13/12 sera, Cesare) L: importi e soglie impostabili (Impostazioni della scheda Indennità), predefiniti dal CCNL 22/05/2025 (art. 74-77, 81).
 // Salvati sul telefono in localStorage turno.indennita, inclusi in Esporta/Importa. Ore e soglie in ore, importi in €, maggiorazioni in %.
 const INDS_KEY = "turno.indennita";
-const INDS_BASE = () => ({versione:1, accordo:"CCNL", retribMensile:0, superminimo:0, strConSuper:0, divOra:160, divGiorno:26, strFerDiu:18, strFerNot:35, strFesDiu:35, strFesNot:50, notteDa:22, notteA:6,
+const INDS_BASE = () => ({versione:1, accordo:"CCNL", retribMensile:0, divOra:160, divGiorno:26, strFerDiu:18, strFerNot:35, strFesDiu:35, strFesNot:50, notteDa:22, notteA:6,
   notturno:2.50, pernott:2.80, domenicale:23.50, sogliaDom:2, pasqua:65, festivoPct:35,
   festivi:["01/01","06/01","Pasquetta","25/04","01/05","02/06","29/06","15/08","01/11","08/12","25/12","26/12"],
   turno:2.45, ticket:10, trasferta:42.50, sogliaTrasf:12, forfait:16, sogliaForf:4, pasto:15,
   arSenza:1.60, arCon:2.60, arNotte:1.00, sogliaAR:3, arConfSenza:2.00, arConfCon:3.20, arConfNotte:1.60, oreAssenza:7.6});
 // (13/12 sera, Cesare) ACCORDI AZIENDALI: il CCNL è la base; un accordo cambia solo alcuni importi o regole e si scambia tra colleghi come file.
-// Applicare un accordo non tocca le voci personali (retribuzione e superminimo). BLS: quanto paga oggi da cedolino (Cesare 13/12).
-const PERSONALI = ["retribMensile", "superminimo"];
+// Applicare un accordo non tocca la retribuzione (voce personale). BLS: quanto paga oggi da cedolino (Cesare 13/12).
+// La base per straordinario e festivo è una sola per tutti: chi la scrive sa cosa metterci (Cesare 13/12 sera, niente opzione superminimo).
+const PERSONALI = ["retribMensile"];
 const ACCORDI = {
   CCNL: {nome:"CCNL nazionale (nessun accordo)", v:{}},
-  BLS:  {nome:"BLS Cargo", v:{domenicale:25, trasferta:42.50, sogliaTrasf:0, strConSuper:1}} // domenicale 25 €; trasferta 42,50 € per ogni giorno fuori sede; straordinario con superminimo
+  BLS:  {nome:"BLS Cargo", v:{domenicale:25, trasferta:42.50, sogliaTrasf:0}} // domenicale 25 €; trasferta 42,50 € per ogni giorno fuori sede
 };
 function conAccordo(base, nome, v){ const o = INDS_BASE(); Object.assign(o, v||{}); PERSONALI.forEach(k=>{ o[k] = base[k] || 0; }); o.accordo = nome; return o; }
 function indsNorm(j){ if (!j || typeof j !== "object") return null; const o = INDS_BASE();
@@ -1091,11 +1096,10 @@ function calcInd(T, soloEff){
   notM = Math.round(notM); domM = Math.round(domM); pasM = Math.round(pasM); fesM = Math.round(fesM);
   const sD = P.sogliaDom*60, mezza = (m, imp) => m <= 0 ? 0 : m > sD ? imp : imp/2; // art. 76: oltre 2 h intera, fino a 2 h metà
   const domGG = (domM > 0 ? (domM > sD ? 1 : 0.5) : 0) + (pasM > 0 ? (pasM > sD ? 1 : 0.5) : 0);
-  const oraB = P.divOra ? P.retribMensile / P.divOra : 0; // retribuzione oraria per il festivo (art. 76) e, nel CCNL, per lo straordinario (art. 74)
-  const oraS = P.divOra ? (P.retribMensile + (P.strConSuper ? P.superminimo : 0)) / P.divOra : 0; // (13/12 sera) accordo BLS: straordinario anche sul superminimo
+  const oraB = P.divOra ? P.retribMensile / P.divOra : 0; // retribuzione oraria per straordinario e festivo (art. 74 e 76)
   let strM = pf ? Math.round((fine - pf)/M) : 0; if (strM < 0 || strM > 720) strM = 0;
   let strV = 0; for (let k = 0; k < strM; k++) { const t = new Date(pf.getTime() + k*M), d0 = new Date(t); d0.setHours(0,0,0,0);
-    const fes = t.getDay() === 0 || eFestivo(d0), n = inNotte(t); strV += oraS * (1 + (fes ? (n ? P.strFesNot : P.strFesDiu) : (n ? P.strFerNot : P.strFerDiu))/100) / 60; }
+    const fes = t.getDay() === 0 || eFestivo(d0), n = inNotte(t); strV += oraB * (1 + (fes ? (n ? P.strFesNot : P.strFesDiu) : (n ? P.strFerNot : P.strFerDiu))/100) / 60; }
   // (13/12 sera, Cesare) N: trattamento fuori sede, una sola scelta (non cumulabili, art. 77 p.4)
   const fs = fsDi(T), dur = Math.round((fine - ini)/M);
   const trV = fs === "trasferta" ? (dur > P.sogliaTrasf*60 ? P.trasferta : dur > P.sogliaForf*60 ? P.forfait : 0) : 0;
@@ -1448,23 +1452,23 @@ function disegnaSetTurno(errore){
   const riga = (et, el, nota) => { const r = document.createElement("div"); r.className = "r tx"; const l = document.createElement("label"); l.textContent = et; el.id = "sP_" + et.replace(/\W+/g, ""); l.htmlFor = el.id;
     if (nota) { const sm = document.createElement("small"); sm.textContent = nota; l.append(sm); } r.append(l, el); pf.append(r); };
   const sz = document.createElement("select"); Object.entries(SEZ).forEach(([k, z])=>{ const o = document.createElement("option"); o.value = k; o.textContent = z.nome; sz.append(o); }); sz.value = bozzaImp.sezione || "SM";
-  const ru = document.createElement("select"); Object.entries(RUOLI).forEach(([k, t])=>{ const o = document.createElement("option"); o.value = k; o.textContent = t; ru.append(o); }); ru.value = bozzaImp.ruolo || "PDM";
-  ru.disabled = sz.value === "SM";
+  const ru = document.createElement("select"); ruoliDi(sz.value).forEach(k=>{ const o = document.createElement("option"); o.value = k; o.textContent = RUOLI[k]; ru.append(o); });
+  ru.value = ruoliDi(sz.value).includes(bozzaImp.ruolo) ? bozzaImp.ruolo : "PDM";
   const ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; };
-  sz.addEventListener("change", ()=>{ bozzaImp.sezione = sz.value; if (sz.value === "SM") bozzaImp.ruolo = "PDM"; if (sz.value !== "SM" && bozzaImp.confine === CONFINE_BASE) bozzaImp.confine = "";
+  sz.addEventListener("change", ()=>{ bozzaImp.sezione = sz.value; if (!ruoliDi(sz.value).includes(bozzaImp.ruolo)) bozzaImp.ruolo = "PDM"; if (sz.value !== "SM" && bozzaImp.confine === CONFINE_BASE) bozzaImp.confine = "";
     ricarica(); disegnaSetTurno(); });
   ru.addEventListener("change", ()=>{ bozzaImp.ruolo = ru.value; ricarica(); disegnaSetTurno(); });
   const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. BLS Cargo, Trenord";
   im.addEventListener("input", ()=>{ bozzaImp.impresa = im.value; });
   const cf = document.createElement("input"); cf.type = "text"; cf.maxLength = 200; cf.value = bozzaImp.confine || ""; cf.placeholder = "nessuna";
   cf.addEventListener("input", ()=>{ bozzaImp.confine = cf.value; });
-  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli qui sotto tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci solo macchinista" : ""); riga("Impresa", im);
+  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli qui sotto tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
   riga("Stazioni di confine", cf, "Separate da virgola. Lì un treno con accessorie brevi è in arrivo: la deadline va sull'arrivo");
   C.append(pf);
   const n = document.createElement("p"); n.className = "iNota";
   n.textContent = "Moduli di equipaggio e limiti (" + Z.nome + ") usati per fine servizio massima, deadline e avvisi. Diurno = fascia 5-24; notturno = turni che toccano la fascia 0-5. Il modulo del giorno si sceglie in Modifica turno; il predefinito vale per i giorni nuovi.";
   C.append(n);
-  const merci = Z === SEZ.SM, pdb = bozzaImp.ruolo === "PDB";
+  const merci = Z === SEZ.SM, pdb = senzaCond(bozzaImp.ruolo);
   bozzaImp.equipaggi.forEach((e, i)=>{
     const box = document.createElement("div"); box.className = "eq";
     const t = document.createElement("div"); t.className = "eqT";
@@ -1520,7 +1524,7 @@ function salvaSetTurno(){
 // (13/12 sera, Cesare) L: Impostazioni indennità. Elenco approvato da Cesare; i valori di partenza sono quelli del CCNL 22/05/2025.
 let bozzaInd = null;
 const SET_IND = [
-  ["Base per straordinario e festivo", [["retribMensile","Retribuzione base mensile","€","Minimo + scatti + ad personam + assegni pers. pensionabili + salario professionale (art. 74 e 76), dal cedolino. Si divide per il divisore orario. Con 0 straordinario e festivo valgono 0 €."], ["superminimo","Superminimo mensile","€","Dal cedolino. Conta solo se l'accordo lo mette nella base dello straordinario"], ["strConSuper","Straordinario calcolato anche sul superminimo","si","Non è nel CCNL: lo prevede l'accordo aziendale (es. BLS)"], ["divOra","Divisore orario","","CCNL art. 68: 160"], ["divGiorno","Divisore giornaliero","","26"]]],
+  ["Base per straordinario e festivo", [["retribMensile","Retrib. mensile per calcolo maggiorazioni","€","Importo mensile totale, lo scrivi tu (si divide per il divisore orario). Con 0 straordinario e festivo valgono 0 €."], ["divOra","Divisore orario","","CCNL art. 68: 160"], ["divGiorno","Divisore giornaliero","","26"]]],
   ["Straordinario (art. 74)", [["strFerDiu","Feriale diurno","%"], ["strFerNot","Feriale notturno","%"], ["strFesDiu","Festivo o domenica, diurno","%"], ["strFesNot","Festivo o domenica, notturno","%"], ["notteDa","Fascia notte: dalle ore","h","Vale per straordinario e notturno"], ["notteA","Fascia notte: alle ore","h"]]],
   ["Notturno (art. 75)", [["notturno","Notturno","€/h","Ore nella fascia notte, sommate nel mese; oltre 30' = ora intera"], ["pernott","Pernottazione","€/g","Con assenza dalla residenza di notte, non con la trasferta"]]],
   ["Domenica e festivi (art. 76)", [["domenicale","Domenicale","€","Intero oltre la soglia, metà fino alla soglia"], ["sogliaDom","Soglia domenicale","h"], ["pasqua","Domenica di Pasqua","€"], ["festivoPct","Festivo orario","%","Della retribuzione oraria, per ogni ora nel festivo; si somma al domenicale"], ["festivi","Giorni festivi","testo","gg/mm separati da virgola; Pasquetta = lunedì dopo Pasqua"]]],
@@ -1535,7 +1539,7 @@ function disegnaSetInd(errore){
   // (13/12 sera) accordo aziendale: scelta, nome, esporta per i colleghi (si importa col tasto Importa file in fondo alla pagina)
   const ha = document.createElement("h3"); ha.textContent = "Accordo aziendale"; box.append(ha);
   const ra = document.createElement("div"); ra.className = "r tx"; const la = document.createElement("label"); la.htmlFor = "sI_acc"; la.textContent = "Importi di partenza";
-  const sa = document.createElement("small"); sa.textContent = "Carica il CCNL o un accordo: retribuzione e superminimo restano i tuoi"; la.append(sa);
+  const sa = document.createElement("small"); sa.textContent = "Carica il CCNL o un accordo: la retribuzione resta la tua"; la.append(sa);
   const se = document.createElement("select"); se.id = "sI_acc"; const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Attuale: " + (bozzaInd.accordo || "CCNL"); se.append(o0);
   Object.entries(ACCORDI).forEach(([k, x])=>{ const o = document.createElement("option"); o.value = k; o.textContent = "Carica " + x.nome; se.append(o); });
   se.addEventListener("change", ()=>{ const x = ACCORDI[se.value]; if (!x) return; bozzaInd = conAccordo(bozzaInd, se.value, x.v); disegnaSetInd(); });
@@ -1550,7 +1554,6 @@ function disegnaSetInd(errore){
       const l = document.createElement("label"); l.htmlFor = id; l.textContent = et; if (nota) { const s = document.createElement("small"); s.textContent = nota; l.append(s); }
       const i = document.createElement("input"); i.id = id; i.dataset.k = k;
       if (u === "testo") { i.type = "text"; i.value = bozzaInd.festivi.join(", "); i.addEventListener("input", ()=>{ bozzaInd._festivi = i.value; }); r.append(l, i); }
-      else if (u === "si") { r.className = "r si"; i.type = "checkbox"; i.checked = !!bozzaInd[k]; i.addEventListener("change", ()=>{ bozzaInd["_" + k] = i.checked ? "1" : "0"; }); r.append(i, l); }
       else { i.type = "text"; i.inputMode = "decimal"; i.value = numIt(bozzaInd[k]); i.addEventListener("input", ()=>{ bozzaInd["_" + k] = i.value; });
         const sp = document.createElement("span"); sp.className = "u"; sp.textContent = u; r.append(l, i, sp); }
       box.append(r); }); });
@@ -1575,7 +1578,7 @@ function salvaSetInd(){
     fv.push(pad(+mm[1]) + "/" + pad(+mm[2])); }
   o.festivi = fv; o.accordo = String(b._accordo != null ? b._accordo : b.accordo || "").trim().slice(0,40) || "Personalizzato"; indsSalva(o); $("dSet").close(); msg("Impostazioni indennità salvate sul telefono."); renderTutto();
 }
-function esportaAccordo(){ // solo importi e regole: niente retribuzione né superminimo
+function esportaAccordo(){ // solo importi e regole: niente retribuzione
   const v = {}; Object.entries(INDS).forEach(([k, x])=>{ if (!PERSONALI.includes(k) && !["versione","aggiornato","accordo"].includes(k)) v[k] = x; });
   const nome = INDS.accordo || "accordo", f = "accordo_" + nome.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".json";
   condividi(f, new Blob([JSON.stringify({app:"ferroregistro-accordo", versione:1, nome, valori:v}, null, 1)], {type:"application/json"}), "application/json");
@@ -1734,7 +1737,7 @@ if (!IN_CLAUDE) { clearTimeout(to); db = LOCALE; $("save").textContent = "Archiv
 $("bImp").addEventListener("click", ()=>$("fImp").click());
 $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp").value = ""; if (!f) return;
   f.text().then(t=>{ const j = JSON.parse(t), dest = db || LOCALE, ops = []; let nt = 0, ns = 0, saltati = 0;
-    if (j && j.app === "ferroregistro-accordo" && j.valori) { // (13/12 sera) accordo di un collega: sostituisce importi e regole, non retribuzione e superminimo
+    if (j && j.app === "ferroregistro-accordo" && j.valori) { // (13/12 sera) accordo di un collega: sostituisce importi e regole, non la retribuzione
       const v = {}; Object.entries(j.valori).forEach(([k, x])=>{ if (!PERSONALI.includes(k)) v[k] = x; });
       const n = indsNorm(conAccordo(INDS, String(j.nome||"Accordo importato"), v)); if (!n) throw new Error("accordo");
       indsSalva(n); renderTutto(); msg("Accordo \"" + n.accordo + "\" caricato nelle impostazioni indennità."); return; }
