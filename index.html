@@ -260,9 +260,10 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mG .n{font:700 17px/1 "Barlow Condensed",sans-serif;color:var(--mut)}.mG.dom .n{color:var(--red)}
 .mG.lav{background:#1f2a26;border-color:#3d4a44}[data-skin=banco] .mG.lav{background:linear-gradient(#24302b,#1b2420);border-color:#3f4d46}
 .mG.lav .n{color:var(--ink)}.mG.lav.dom .n{color:#ff8a7e}
-.mG .o{font:600 13px/1.1 "Barlow Condensed",sans-serif;color:var(--amb,var(--yel));white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.mG .o{font:700 16px/1.1 "Barlow Condensed",sans-serif;color:var(--amb,var(--yel));white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
 .mG .o.f{color:#cfd6cc}
 .mG .ms{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:auto;background:#050706}.mG .ms i{display:block;height:100%}
+.mG.smo{border:1px dashed #6f6a99;background:#1c1a2a}.mG .sm{font:600 12px/1.05 "Barlow Condensed",sans-serif;color:#b9b4e8;text-transform:uppercase;letter-spacing:.02em}
 .mG .pt{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%}
 .mG .pt.svolto{background:#3ee08a;box-shadow:0 0 6px rgba(62,224,138,.8)}.mG .pt.corso{background:var(--yel);box-shadow:0 0 6px rgba(255,196,0,.8)}
 .mG.oggi .n{background:var(--yel);color:#111;border-radius:4px;padding:1px 4px;align-self:flex-start}
@@ -271,7 +272,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mRiep{margin:10px 0 0;font-size:15px;color:var(--mut)}.mRiep b{color:var(--ink)}
 .mLeg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:8px}.mLeg span{display:inline-flex;align-items:center;gap:5px}
 .mLeg i{display:inline-block;width:14px;height:8px;border-radius:2px}.mLeg i.pt{width:9px;height:9px;border-radius:50%}
-@media (max-width:420px){.mG{min-height:70px;padding:3px 2px 4px}.mG .o{font-size:12px}.mGr{gap:3px}}
+@media (max-width:420px){.mG{min-height:70px;padding:3px 2px 4px}.mG .o{font-size:14px}.mG .sm{font-size:10.5px}.mGr{gap:3px}}
 /* (13/12, Cesare) B: Esporta chiede il formato */
 .espL{display:grid;gap:8px;margin-top:6px}.espL button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6px 14px}
 .espL button small{font-weight:400;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0}
@@ -319,7 +320,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
   <p class="mRiep" id="mRiep"></p>
   <div class="mLeg" id="mLeg"></div>
   <div class="btns"><button type="button" class="sm" id="mOggi">Questo mese</button></div>
-  <p class="hint">Tocca un giorno per aprire il suo turno. I giorni con un turno sono più chiari, con orario di inizio e fine e la striscia delle attività. Ferie e malattia arriveranno quando ci saranno le loro attività.</p>
+  <p class="hint">Tocca un giorno per aprire il suo turno. Ogni turno sta nel giorno in cui inizia, con inizio e fine programmati; se finisce dopo mezzanotte, il giorno dopo è segnato "Smonto notte". Ferie e malattia arriveranno quando ci saranno le loro attività.</p>
 </section>
 
 <section id="vT">
@@ -1573,12 +1574,11 @@ function giornoInfo(k){ // null = nessun turno; altrimenti orari, stato e segmen
   let seq = s && s.seq && s.seq.length ? s.seq : null;
   if (!seq && !(s && s.svuotato) && p && p.attivita && p.attivita.length) seq = p.attivita.map(daProg);
   if (!seq) return null;
-  let ini = null, fin = null;
-  const segs = seq.map(a=>{ const i = D(a.inizio) || D(a.p_ini); const f = a.stato==="fatta" && a.fine ? D(a.fine) : (fineProg(a) || (i ? new Date(i.getTime() + (+a.dur||5)*M) : null));
-    if (i && (!ini || i < ini)) ini = i; if (f && (!fin || f > fin)) fin = f;
-    return {g: gruppo(a.tipo), m: i && f && f > i ? (f - i)/M : Math.max(1, +a.dur||5)}; });
+  // (13/12, Cesare) nel mese contano inizio e fine PROGRAMMATI: corretti a mano (rif) > programmato di Claude > orari programmati delle attività
+  const r = s && s.rif && s.rif.inizio && s.rif.fine ? s.rif : p && p.inizio && p.fine ? p : progPiano(seq);
+  const ini = r ? D(r.inizio) : null, fin = r ? D(r.fine) : null;
   const svolto = s && (s.chiuso || (s.seq && s.seq.length && s.seq.every(a=>a.stato==="fatta"))), corso = s && s.seq && s.seq.some(a=>a.stato==="corso" || a.stato==="fatta") && !svolto;
-  return {ini, fin, segs, stato: svolto ? "svolto" : corso ? "corso" : "prog", codice: p && p.codice || ""};
+  return {ini, fin, stato: svolto ? "svolto" : corso ? "corso" : "prog", codice: p && p.codice || ""};
 }
 function caricaMeseDb(mese){ // solo su claude.ai: i giorni stanno nell'archivio dell'artifact
   if (!db || db.locale || meseCar.has(mese)) return; meseCar.add(mese);
@@ -1599,26 +1599,26 @@ function renderMese(){
   let nLav = 0, nSv = 0, minTot = 0; const td = oggi();
   for (let g = 1; g <= n; g++) {
     const k = meseV + "-" + pad(g), info = giornoInfo(k), dow = (primo + g - 1) % 7;
-    const b = document.createElement("button"); b.type = "button"; b.className = "mG" + (dow===6 ? " dom" : "") + (info ? " lav" : "") + (k===td ? " oggi" : "") + (S && k===S.data ? " sel" : "");
+    // (13/12, Cesare) il turno sta nel giorno in cui inizia; se finisce il giorno dopo, quel giorno è "Smonto notte" (a meno che non inizi un altro turno)
+    const ieri = new Date(y, m-1, g-1), kI = ieri.getFullYear() + "-" + pad(ieri.getMonth()+1) + "-" + pad(ieri.getDate()), iI = info ? null : giornoInfo(kI);
+    const smonto = iI && iI.fin && iI.fin.getDate() === g && iI.fin.getMonth() === m-1 && iI.fin > new Date(y, m-1, g);
+    const b = document.createElement("button"); b.type = "button"; b.className = "mG" + (dow===6 ? " dom" : "") + (info ? " lav" : smonto ? " smo" : "") + (k===td ? " oggi" : "") + (S && k===S.data ? " sel" : "");
     const nn = document.createElement("span"); nn.className = "n"; nn.textContent = g; b.append(nn);
     let et = g + " " + MESI[m-1];
     if (info) { nLav++; if (info.stato==="svolto") nSv++;
       if (info.ini && info.fin) { minTot += (info.fin - info.ini)/M;
         const a = document.createElement("span"); a.className = "o"; a.textContent = hm(info.ini); const z = document.createElement("span"); z.className = "o f"; z.textContent = hm(info.fin); b.append(a, z);
         et += ": turno " + hm(info.ini) + "-" + hm(info.fin); } else et += ": turno";
-      const tot = info.segs.reduce((x,s)=>x+s.m, 0) || 1, ms = document.createElement("span"); ms.className = "ms";
-      ms.innerHTML = info.segs.map(s=>`<i style="width:${(100*s.m/tot).toFixed(2)}%;background:var(${GR[s.g][1]})"></i>`).join(""); b.append(ms);
       if (info.stato !== "prog") { const pt = document.createElement("span"); pt.className = "pt " + info.stato; b.append(pt); et += info.stato==="svolto" ? ", svolto" : ", in corso"; }
       if (info.codice) b.title = info.codice;
-    } else et += ": nessun turno";
+    } else if (smonto) { const t = document.createElement("span"); t.className = "sm"; t.textContent = "Smonto notte"; const o = document.createElement("span"); o.className = "o f"; o.textContent = hm(iI.fin); b.append(t, o); et += ": smonto notte fino alle " + hm(iI.fin); }
+    else et += ": nessun turno";
     b.setAttribute("aria-label", et);
     b.addEventListener("click", ()=>{ $("dd").value = k; msg(""); location.hash = "turno"; carica(k); });
     gr.append(b);
   }
-  $("mRiep").innerHTML = nLav ? `<b>${nLav}</b> ${nLav===1 ? "giorno" : "giorni"} con turno · <b>${nSv}</b> ${nSv===1 ? "svolto" : "svolti"} · <b>${oreMin(Math.round(minTot))}</b> h di servizio in tutto` : "Nessun turno in questo mese: caricali con Importa file.";
-  const gruppiUsati = [["treno","Treno"],["loco","Accessorie"],["auto","Auto/vettura"],["pausa","Pausa"],["attesa","Attese e altro"]];
-  $("mLeg").innerHTML = gruppiUsati.map(([g,t])=>`<span><i style="background:var(${GR[g][1]})"></i>${t}</span>`).join("") +
-    '<span><i class="pt" style="background:#3ee08a"></i>svolto</span><span><i class="pt" style="background:var(--yel)"></i>in corso</span>';
+  $("mRiep").innerHTML = nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} nel mese · <b>${nSv}</b> ${nSv===1 ? "svolto" : "svolti"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.";
+  $("mLeg").innerHTML = '<span><i style="background:#2c3a33;border:1px solid #4a5a52"></i>turno: inizio e fine programmati</span><span><i style="background:#26233a;border:1px dashed #8f8ac0"></i>smonto notte</span><span><i class="pt" style="background:#3ee08a"></i>svolto</span><span><i class="pt" style="background:var(--yel)"></i>in corso</span>';
 }
 const cambiaMese = d => { const [y, m] = (meseV || oggi().slice(0,7)).split("-").map(Number), x = new Date(y, m-1+d, 1); meseV = x.getFullYear() + "-" + pad(x.getMonth()+1); renderMese(); };
 $("mPrev").addEventListener("click", ()=>cambiaMese(-1)); $("mNext").addEventListener("click", ()=>cambiaMese(1));
