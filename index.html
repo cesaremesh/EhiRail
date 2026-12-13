@@ -1812,9 +1812,36 @@ function pdfTurno(){
   const testa = ["Equipaggio " + Q.mec, Q.RF ? "Programmato " + hm(D(Q.RF.inizio)) + "-" + hm(D(Q.RF.fine)) : "Programmato non caricato", Q.LM ? "Fine max " + hm(Q.LM.fine_max) : "", Q.fp ? (S.chiuso ? "Fine servizio " : "Fine prevista ") + hm(Q.fp) : ""].filter(Boolean);
   T(X0, y, testa.join("   \xb7   "), 10); y -= 14;
   if (S.chiuso) { T(X0, y, "Servizio chiuso", 9, true, "#1d7f45"); y -= 12; }
-  // striscia delle attività, stessi colori dell'app
-  y -= 4; const tot = RW.reduce((s,r)=>s + Math.max(1, r.dm||5), 0) || 1; let x = X0;
-  RW.forEach(r=>{ const w = XW * Math.max(1, r.dm||5) / tot; R(x, y - 12, Math.max(0.5, w - 0.6), 12, r.col); x += w; }); y -= 30;
+  // (13/12 sera, Cesare) TIMELINE su scala oraria: tacche ogni 15' (ore scritte), attività al loro orario (effettivo, se no programmato)
+  // con il numero della riga dell'elenco sotto; sotto la barra gli orari di inizio e fine servizio e di partenza/arrivo dei treni.
+  const TL = RW.map(r=>{ const i = r.ei || r.pi; if (!i) return null; let f = r.ei ? (r.ef || new Date(i.getTime() + Math.max(1, r.dm||0)*M)) : (r.pf || new Date(i.getTime() + Math.max(1, r.dm||0)*M));
+    if (f <= i) f = new Date(i.getTime() + M); return {r, i, f}; }).filter(Boolean);
+  if (TL.length) {
+    const q15 = 15*M, tA = new Date(Math.floor(Math.min(...TL.map(z=>z.i.getTime()))/q15)*q15), tB = new Date(Math.ceil(Math.max(...TL.map(z=>z.f.getTime()))/q15)*q15);
+    const sp = Math.max(q15, tB - tA), xt = t => X0 + XW * (t - tA) / sp, L = (x1, y1, x2, y2, col, w) => { c += `${rgb(col)} RG ${w||0.5} w ${x1.toFixed(1)} ${y1.toFixed(1)} m ${x2.toFixed(1)} ${y2.toFixed(1)} l S\n`; };
+    const TR = (x, yy, t, sz, bold, col) => { c += `BT /${bold ? "F2" : "F1"} ${sz} Tf ${col ? rgb(col) : "0 0 0"} rg 0 1 -1 0 ${x.toFixed(1)} ${yy.toFixed(1)} Tm (${pdfT(t)}) Tj ET\n`; }; // testo verticale, dal basso in alto
+    y -= 4; const yB = y - 22, hB = 16; // barra da yB a yB + hB
+    for (let t = tA.getTime(); t <= tB.getTime(); t += q15) { const x = xt(t), ora = new Date(t).getMinutes() === 0;
+      L(x, yB + hB, x, yB + hB + (ora ? 7 : 4), ora ? "#555555" : "#999999", ora ? 0.7 : 0.4);
+      if (ora) T(x - 6.5, yB + hB + 9, hm(new Date(t)), 7, false, "#444444"); }
+    L(X0, yB + hB, X0 + XW, yB + hB, "#999999", 0.4);
+    TL.forEach(({r, i, f})=>{ const x1 = xt(i), w = Math.max(0.8, xt(f) - x1); R(x1, yB, w, hB, r.col);
+      const nt = String(r.n), lw = nt.length * 4; if (w >= lw + 2) T(x1 + (w - lw)/2, yB + 5, nt, 7, true, "#ffffff"); });
+    // numeri delle attività troppo strette per la barra: sotto gli orari verticali, sfalsati su due righe, con un filo fino alla barra
+    let liv = 0, ultX = -99, stretti = 0; TL.forEach(({r, i, f})=>{ const x1 = xt(i), w = xt(f) - x1, nt = String(r.n), lw = nt.length * 4; if (w >= lw + 2) return;
+      const xc = x1 + w/2; liv = xc - ultX < 9 ? (liv + 1) % 2 : 0; ultX = xc; stretti = 14; const yn = yB - 34 - liv*7;
+      L(xc, yB, xc, yn + 7, "#cccccc", 0.3); T(xc - lw/2, yn, nt, 6.5, true, "#333333"); });
+    // orari sotto: inizio/fine servizio (rossi, grassetto) e partenza/arrivo di ogni treno (grassetto)
+    const OR = [{t:new Date(Math.min(...TL.map(z=>z.i.getTime()))), k:"s"}, {t:new Date(Math.max(...TL.map(z=>z.f.getTime()))), k:"s"}];
+    TL.forEach(({r, i, f})=>{ if (gruppo(r.a.tipo) === "treno") OR.push({t:i, k:"p"}, {t:f, k:"a"}); });
+    const visti = new Set(), lab = OR.filter(o=>{ const kk = hm(o.t); if (visti.has(kk)) return false; visti.add(kk); return true; }).sort((u, v)=>u.t - v.t); // servizio prima: vince sui doppioni
+    let px = -99; const yL = yB - 5; // le scritte verticali finiscono subito sotto la barra
+    lab.forEach(o=>{ const x = xt(o.t), xx = Math.max(x, px + 8); px = xx; const col = o.k === "s" ? "#c0281c" : "#222222";
+      L(x, yB, x, yB - 3, col, 0.7); if (Math.abs(xx - x) > 0.5) L(x, yB - 3, xx - 1, yL - 2, "#aaaaaa", 0.3);
+      TR(xx + 2.5, yL - 20, hm(o.t), 7, true, col); });
+    T(X0, yL - 31 - stretti, "Rosso: inizio e fine servizio. Nero: partenza e arrivo dei treni. I numeri rimandano all'elenco.", 7, false, "#777777");
+    y = yL - 46 - stretti;
+  } else y -= 6;
   // tabella
   const C = [[X0,"N"],[X0+20,"Attività"],[X0+122,"Treno"],[X0+160,"Da -> A"],[X0+282,"Prog."],[X0+340,"Effettivo"],[X0+400,"Durata"],[X0+442,"Stato"]];
   const intest = () => { C.forEach(([xx,t])=>T(xx, y, t, 8.5, true, "#555555")); y -= 5; Lh(y, "#888888"); y -= 12; };
@@ -1839,7 +1866,7 @@ function pdfTurno(){
               ["Ore notturne", Q.ind && Q.ind.notM ? oreMin(Q.ind.notM) + " h" : "nessuna"],
               ["Trattamento fuori sede", Q.ind ? FS[Q.ind.fs] : "-"],
               ["Indennità stimate", Q.ind ? eur(Q.ind.tot) + " (più ticket " + eur(Q.ind.ticket) + ")" : "-"]];
-  if (Q.LM) ri.splice(1, 0, ["Fine servizio massima (" + citaCCNL("fine") + ")", hm(Q.LM.fine_max) + (Q.fp ? (Q.fp > Q.LM.fine_max ? "  - SUPERATA" : "  - rispettata") : "")]);
+  if (Q.LM) ri.splice(1, 0, ["Fine servizio massima (CCNL 2.7." + sezDi().fine + ")", hm(Q.LM.fine_max) + (Q.fp ? (Q.fp > Q.LM.fine_max ? "  - SUPERATA" : "  - rispettata") : "")]);
   ri.forEach(([k,v])=>{ T(X0, y, k, 9.5, false, "#444444"); T(X0 + 190, y, v, 9.5, true, /SUPERATA/.test(v) ? "#c0281c" : null); y -= 14; });
   y -= 6; T(X0, y, "Stima con gli importi delle impostazioni indennità (accordo: " + (INDS.accordo||"CCNL") + "). Deroghe aziendali ai limiti non considerate.", 7.5, false, "#888888");
   pagine.push(c);
