@@ -384,7 +384,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
   <div class="card">
     <h2>Dati dell'attività</h2>
     <label for="fT">Attività</label><select id="fT"></select>
-    <div id="rPresa" hidden><label for="fPr">Presa in carico del treno (per la deadline)</label><select id="fPr"><option value="">Nessuna deadline</option><option value="auto">Automatica (regole della skill)</option><option value="arrivo">Treno in arrivo: deadline sull'arrivo</option><option value="origine">Treno con origine: deadline sulla partenza</option></select></div>
+    <div id="rPresa" hidden><label for="fPr">Presa in carico del treno (per la deadline)</label><select id="fPr"><option value="">Nessuna deadline</option><option value="arrivo">Treno in arrivo (cambio volante): deadline sull'arrivo</option><option value="origine">Treno con origine: deadline sulla partenza</option></select></div>
     <div class="row" id="rTr"><div><label for="fN">Treno</label><input id="fN" inputmode="numeric"></div><div><label for="fL">Locomotiva</label><input id="fL" placeholder="474 016"></div></div>
     <div id="rAu"><label for="fR">Tratta in auto</label><select id="fR"></select></div>
     <div class="row"><div><label for="fDa">Da</label><input id="fDa" list="loc"></div><div><label for="fA">A</label><input id="fA" list="loc"></div></div>
@@ -591,9 +591,8 @@ function moduliSez(sez, ruolo){ // minuti; [diurno 5-24, notturno 0-5]
   if (sez === "SP2") return [modSP("MEC1", [510,420], [330,330], [300,300]), modSP("MEC4", [510,420], [330,330], [300,300]), modSP("MEC2", [600,480], NN, [330,330])];
   return [modSP("MEC1", [510,420], [390,390], [270,270]), modSP("MEC4", [510,420], [390,390], [270,270]), modSP("MEC2", [600,480], NN, [360,360])]; // SP3
 }
-const CONFINE_BASE = "Domo, Chiasso, Luino"; // stazioni di confine di Cesare (merci BLS): impostabili
 // Predefinito = com'era prima (merci, MEC3 e MEC2): per chi usa già l'app non cambia niente.
-const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", confine:CONFINE_BASE, predefinito:"MEC3", equipaggi:[
+const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", predefinito:"MEC3", equipaggi:[
   modulo("MEC3", [510,420], [600,480], [390,330], NN), modulo("MEC2", [600,480], [660,540], NN, NN)]});
 function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un file importato): null se non valido
   if (!j || !Array.isArray(j.equipaggi) || !j.equipaggi.length) return null;
@@ -607,7 +606,7 @@ function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un 
   }
   const pd = eq.some(e=>e.nome===j.predefinito) ? j.predefinito : eq[0].nome;
   const sezione = SEZ[j.sezione] ? j.sezione : "SM", ruolo = ruoliDi(sezione).includes(j.ruolo) ? j.ruolo : "PDM"; // impostazioni vecchie (senza profilo) = merci, macchinista
-  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40), confine: typeof j.confine === "string" ? j.confine.slice(0,200) : CONFINE_BASE,
+  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40),
           predefinito:pd, equipaggi:eq, aggiornato: j.aggiornato || null};
 }
 let IMP = (()=>{ try { return impNorm(JSON.parse(localStorage.getItem(IMP_KEY)||"null")) || IMP_BASE(); } catch(e) { return IMP_BASE(); } })();
@@ -631,11 +630,9 @@ function limiti(){ // dal programmato: fine max con avviso = primo tra inizio + 
           senza_avviso: new Date(ini.getTime() + (merci ? Math.min(L.lavoro + 120, L.fine) : L.lavoro + 120)*60000), avviso: new Date(fin.getTime() - 2*3600000)};
 }
 // DEADLINE dei treni (Cesare 10/12: solo deadline, l'M40 resta alla skill rimodula-turno). Stesse regole della skill:
-// stazioni di confine (impostabili; per Cesare Domo II, Chiasso, Luino) con accessorie brevi = treno IN ARRIVO: deadline sull'arrivo (inizio delle accessorie);
-// altrove, o con accessorie di 30' o più = treno CON ORIGINE: deadline sulla partenza. Accessorie tra 16' e 29' = dubbio, da scegliere.
+// (Cesare 13/12) niente stazioni di confine fisse: qualsiasi stazione può essere di cambio volante o di origine, quindi si sceglie treno per treno:
+// treno IN ARRIVO (cambio volante) = deadline sull'arrivo (inizio delle accessorie prima del treno); treno CON ORIGINE = deadline sulla partenza.
 // Deadline = Fine max − tempo dalla presa in carico (orario programmato) alla fine dell'ultima attività, vuoti compresi (Cesare 10/12).
-// (13/12 sera) le stazioni di confine non sono più fisse: si scrivono nelle impostazioni del turno (vuoto = nessuna).
-const confineDi = st => { const s = String(st||"").toLowerCase(); return String(IMP.confine||"").split(/[,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean).some(x=>s.includes(x)); };
 function deadline(){
   const LM = limiti(); if (!LM) return [];
   const out = [], V = voci(); // (Cesare 10/12) contano anche i vuoti: dal momento della presa in carico alla fine dell'ultima attività
@@ -643,9 +640,8 @@ function deadline(){
   S.seq.forEach((a,k)=>{
     if (!["treno","scorta"].includes(gruppo(a.tipo)) || !a.presa) return; // (12/12, Cesare) di default nessuna deadline: si sceglie treno per treno
     let k0 = k; while (k0>0 && gruppo(S.seq[k0-1].tipo)==="loco") k0--;
-    const acc = S.seq.slice(k0,k).reduce((s,x)=>s+(+x.dur||0),0), confine = confineDi(a.da);
-    const auto = !confine || acc >= 30 ? "origine" : "arrivo", dubbio = confine && acc > 15 && acc < 30 && a.presa==="auto";
-    const tipo = a.presa==="auto" ? auto : a.presa, kk = tipo==="arrivo" ? k0 : k;
+    // treni salvati con la vecchia scelta "Automatica": deadline sulla partenza, con l'avviso di scegliere arrivo o origine nel treno
+    const dubbio = a.presa === "auto", tipo = a.presa === "arrivo" ? "arrivo" : "origine", kk = tipo==="arrivo" ? k0 : k;
     const pk = D(S.seq[kk].p_ini) || V[kk].ini; if (!pk || !fineUlt) return;
     const resto = (fineUlt - pk.getTime())/M;
     const entro = new Date(LM.fine_max.getTime() - resto*M), x = S.seq[kk];
@@ -1458,7 +1454,7 @@ function apriSet(){
 function disegnaSetTurno(errore){
   const C = $("dSetC"), Z = SEZ[bozzaImp.sezione] || SEZ.SM; C.innerHTML = "";
   if (benvenuto) { const w = document.createElement("p"); w.className = "iNota benv"; w.textContent = "Benvenuto in FerroRegistro. Scegli il tuo contratto e il tuo ruolo: l'app carica i moduli di equipaggio e i limiti del CCNL. Puoi cambiarli quando vuoi da qui (ingranaggio nella scheda Turno)."; C.append(w); }
-  // (13/12 sera, Cesare) PROFILO: sezione del CCNL, ruolo, impresa, stazioni di confine
+  // (13/12 sera, Cesare) PROFILO: sezione del CCNL, ruolo, impresa
   const pf = document.createElement("div"); pf.className = "sI prof";
   const riga = (et, el, nota) => { const r = document.createElement("div"); r.className = "r tx"; const l = document.createElement("label"); l.textContent = et; el.id = "sP_" + et.replace(/\W+/g, ""); l.htmlFor = el.id;
     if (nota) { const sm = document.createElement("small"); sm.textContent = nota; l.append(sm); } r.append(l, el); pf.append(r); };
@@ -1466,15 +1462,12 @@ function disegnaSetTurno(errore){
   const ru = document.createElement("select"); ruoliDi(sz.value).forEach(k=>{ const o = document.createElement("option"); o.value = k; o.textContent = RUOLI[k]; ru.append(o); });
   ru.value = ruoliDi(sz.value).includes(bozzaImp.ruolo) ? bozzaImp.ruolo : "PDM";
   const ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; };
-  sz.addEventListener("change", ()=>{ bozzaImp.sezione = sz.value; if (!ruoliDi(sz.value).includes(bozzaImp.ruolo)) bozzaImp.ruolo = "PDM"; if (sz.value !== "SM" && bozzaImp.confine === CONFINE_BASE) bozzaImp.confine = "";
+  sz.addEventListener("change", ()=>{ bozzaImp.sezione = sz.value; if (!ruoliDi(sz.value).includes(bozzaImp.ruolo)) bozzaImp.ruolo = "PDM"; 
     ricarica(); disegnaSetTurno(); });
   ru.addEventListener("change", ()=>{ bozzaImp.ruolo = ru.value; ricarica(); disegnaSetTurno(); });
   const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. BLS Cargo, Trenord";
   im.addEventListener("input", ()=>{ bozzaImp.impresa = im.value; });
-  const cf = document.createElement("input"); cf.type = "text"; cf.maxLength = 200; cf.value = bozzaImp.confine || ""; cf.placeholder = "nessuna";
-  cf.addEventListener("input", ()=>{ bozzaImp.confine = cf.value; });
   riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli qui sotto tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
-  riga("Stazioni di confine", cf, "Separate da virgola. Lì un treno con accessorie brevi è in arrivo: la deadline va sull'arrivo");
   C.append(pf);
   const n = document.createElement("p"); n.className = "iNota";
   n.textContent = "Moduli di equipaggio e limiti (" + Z.nome + ") usati per fine servizio massima, deadline e avvisi. Diurno = fascia 5-24; notturno = turni che toccano la fascia 0-5. Il modulo del giorno si sceglie in Modifica turno; il predefinito vale per i giorni nuovi.";
@@ -1600,7 +1593,7 @@ $("bSet").addEventListener("click", apriSet);
 // Chiuso senza salvare: restano i valori predefiniti (merci, MEC3), salvati per non richiederlo a ogni apertura.
 $("dSet").addEventListener("close", ()=>{ if (!benvenuto) return; benvenuto = false; if (!localStorage.getItem(IMP_KEY)) impSalva(IMP); });
 if (!IN_CLAUDE) { try { if (!localStorage.getItem(IMP_KEY) && !Object.keys(localStorage).some(k=>k.startsWith("turno.v2.") || k.startsWith("turno.prog.")))
-  { benvenuto = true; IMP.confine = ""; setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriSet(); }, 400); } } catch(e) {} }
+  { benvenuto = true; setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriSet(); }, 400); } } catch(e) {} }
 $("bSetX").addEventListener("click", ()=>$("dSet").close());
 
 // (13/12, Cesare) SCHEDA MESE: tutti i giorni del mese a colpo d'occhio, si cambia mese con ‹ ›.
