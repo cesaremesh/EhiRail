@@ -285,6 +285,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .sI .r input{min-height:42px;padding:0 8px;text-align:right;font:600 17px "Barlow",sans-serif}.sI .r .u{font-size:13px;color:var(--mut)}
 .sI .r.tx{grid-template-columns:minmax(0,1fr)}.sI .r.tx input{text-align:left;font-size:15px}
 .sI .r.tx select{min-height:42px;font:600 15px "Barlow",sans-serif;width:100%}
+.mG{touch-action:manipulation}
 .prof{margin-bottom:6px}.iNota.benv{color:var(--ink);font-size:15px;border-left:3px solid var(--yel);padding-left:8px}
 .iFs{display:block;margin:4px 0 14px;padding:10px 12px;border:1px solid #36403b;border-radius:10px;background:#0b0f0d}
 .iFs span{display:block;font-size:13px;color:#8f998f;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}.iFs select{width:100%;min-height:46px;font-size:16px}
@@ -1598,7 +1599,7 @@ $("bSetX").addEventListener("click", ()=>$("dSet").close());
 // I: niente pallino svolto/in corso; K: icona sui festivi; M: colori (lavorativo azzurro, smonto blu, ferie verde, mutua rosso);
 // O: pressione lunga sul tasto Mese = modalità indennità (importo € per giorno e riepilogo del mese). Si torna con un'altra pressione lunga o col tasto Indietro.
 // Sta prima del primo carica(): renderTutto può disegnare il mese già all'apertura (#mese).
-var meseV = null, meseInd = false, selMese = null; const MD = {}; // MD[giorno] = {s, p} letti dall'archivio di claude.ai (fuori da claude.ai basta il telefono)
+var meseV = null, meseInd = false, selMese = null, ultimoTocco = {k:null, t:0}; const MD = {}; // MD[giorno] = {s, p} letti dall'archivio di claude.ai (fuori da claude.ai basta il telefono)
 const meseCar = new Set();
 function giornoDati(k){
   if (S && k === S.data) return {s: S, p: PRG || (()=>{ try { return JSON.parse(localStorage.getItem(KEYP(k))||"null"); } catch(e) { return null; } })()};
@@ -1655,7 +1656,10 @@ function renderMese(){
     else if (smo) { riga("sm", "Smonto notte"); riga("o f", hm(smo.fin)); et += ": smonto notte fino alle " + hm(smo.fin); }
     else et += ": nessun turno";
     b.setAttribute("aria-label", et);
-    premiLungo(b, ()=>apriGiorno(k), ()=>{ selMese = k; if (!S || S.data !== k) { $("dd").value = k; carica(k); } else renderMese(); });
+    premiLungo(b, ()=>apriGiorno(k), ()=>{ // (13/12 sera, Cesare) doppio tocco: apre il turno, o in modalità indennità l'indennità di quel turno
+      const t = Date.now(), doppioT = ultimoTocco.k === k && t - ultimoTocco.t < 450; ultimoTocco = doppioT ? {k:null, t:0} : {k, t};
+      if (doppioT) { if (meseInd) { selMese = k; $("dd").value = k; location.hash = "indennita"; if (!S || S.data !== k) carica(k); else renderTutto(); } else vaiTurno(k); return; }
+      selMese = k; if (!S || S.data !== k) { $("dd").value = k; carica(k); } else renderMese(); });
     gr.append(b);
   }
   // giorno selezionato (G)
