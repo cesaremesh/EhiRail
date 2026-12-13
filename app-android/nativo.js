@@ -125,12 +125,14 @@
   setInterval(aggiornaAvvisi, 60000);
 
   // 4b) tasto Indietro di Android (Cesare 12/12: prima non usciva mai dall'app).
-  //     Chiude la finestra aperta (Impostazioni ecc.), poi dalle schede Attività/Indennità/Mese torna a Turno, poi va alla schermata Home
+  //     Chiude la finestra aperta (Impostazioni ecc.), poi dalle schede Attività/Indennità torna a Turno, dal Turno al Mese, dal Mese alla schermata Home
   //     (l'app resta aperta in sottofondo, come col tasto Home: nessun dato si perde).
   if (App) App.addListener("backButton", () => {
     const aperta = [...document.querySelectorAll("dialog[open]")].pop();
     if (aperta) { if (aperta.close) aperta.close(); else aperta.removeAttribute("open"); return; }
-    if (location.hash === "#attivita" || location.hash === "#indennita" || location.hash === "#mese") { location.replace(location.pathname + location.search + "#turno"); return; } // (13/12) anche dalla scheda Mese
+    if (window.indietroApp && window.indietroApp()) return; // (13/12 sera) la pagina decide prima: dal Mese in modalità indennità torna agli orari
+    if (location.hash === "#attivita" || location.hash === "#indennita") { location.replace(location.pathname + location.search + "#turno"); return; }
+    if (location.hash === "#turno" || location.hash === "") { location.replace(location.pathname + location.search + "#mese"); return; } // (13/12 sera, Cesare) F: dal Turno si torna al Mese
     App.minimizeApp().catch(() => App.exitApp());
   });
 
