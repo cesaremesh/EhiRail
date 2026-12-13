@@ -245,6 +245,38 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .dock .fuori{flex:0 0 96px;position:static}
 .dock .fuori summary{position:static;height:100%;min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font-size:14px;line-height:1.15;padding:4px 6px;border:1px solid var(--amb,var(--yel));box-shadow:0 -4px 18px rgba(0,0,0,.7)}
 .dock .fBox{position:absolute;left:12px;right:12px;bottom:100%;max-width:696px;margin:0 auto 6px;background:#161b19;border-style:solid;max-height:60vh;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.8)}
+
+/* (13/12, Cesare) D: a turno concluso la striscia in alto (e l'elenco) tornano a colori pieni, non più sbiaditi */
+.strip.chiuso i.f{opacity:1}.seq.chiuso li.done{opacity:1}
+/* (13/12, Cesare) E: la barretta a sinistra di ogni attività ha il colore dell'attività, lo stesso della striscia (il tema banco la copriva di grigio) */
+.seq>li:not(.gap),[data-skin=banco] .seq>li:not(.gap){border-left:6px solid var(--c)}
+/* (13/12, Cesare) C: scheda Mese, calendario del mese */
+.mNav{display:flex;align-items:center;gap:8px;margin-top:6px}.mNav h2{flex:1;text-align:center;margin:0;font:700 24px "Barlow Condensed",sans-serif;text-transform:capitalize}
+.mNav button{min-width:52px;font-size:24px;line-height:1}
+.mGr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.mGr .wd{text-align:center;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.mGr .wd.dom{color:var(--red)}
+.mG{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;min-height:78px;padding:4px 3px 5px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;font:inherit;box-shadow:none}
+[data-skin=banco] .mG{background:transparent;border:1px solid #222a26;box-shadow:none;border-radius:8px;color:var(--ink)}
+.mG .n{font:700 17px/1 "Barlow Condensed",sans-serif;color:var(--mut)}.mG.dom .n{color:var(--red)}
+.mG.lav{background:#1f2a26;border-color:#3d4a44}[data-skin=banco] .mG.lav{background:linear-gradient(#24302b,#1b2420);border-color:#3f4d46}
+.mG.lav .n{color:var(--ink)}.mG.lav.dom .n{color:#ff8a7e}
+.mG .o{font:700 16px/1.1 "Barlow Condensed",sans-serif;color:var(--amb,var(--yel));white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.mG .o.f{color:#cfd6cc}
+.mG .ms{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:auto;background:#050706}.mG .ms i{display:block;height:100%}
+.mG.smo{border:1px dashed #6f6a99;background:#1c1a2a}.mG .sm{font:600 12px/1.05 "Barlow Condensed",sans-serif;color:#b9b4e8;text-transform:uppercase;letter-spacing:.02em}
+.mG .pt{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%}
+.mG .pt.svolto{background:#3ee08a;box-shadow:0 0 6px rgba(62,224,138,.8)}.mG .pt.corso{background:var(--yel);box-shadow:0 0 6px rgba(255,196,0,.8)}
+.mG.oggi .n{background:var(--yel);color:#111;border-radius:4px;padding:1px 4px;align-self:flex-start}
+.mG.sel{outline:3px solid var(--amb,var(--yel));outline-offset:-1px}
+.mG.fuori{visibility:hidden}
+.mRiep{margin:10px 0 0;font-size:15px;color:var(--mut)}.mRiep b{color:var(--ink)}
+.mLeg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:8px}.mLeg span{display:inline-flex;align-items:center;gap:5px}
+.mLeg i{display:inline-block;width:14px;height:8px;border-radius:2px}.mLeg i.pt{width:9px;height:9px;border-radius:50%}
+@media (max-width:420px){.mG{min-height:70px;padding:3px 2px 4px}.mG .o{font-size:14px}.mG .sm{font-size:10.5px}.mGr{gap:3px}}
+/* (13/12, Cesare) B: Esporta chiede il formato */
+.espL{display:grid;gap:8px;margin-top:6px}.espL button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6px 14px}
+.espL button small{font-weight:400;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0}
+.espL h3{margin:10px 0 0;font:700 16px "Barlow Condensed",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -255,10 +287,11 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 </head>
 <body>
 <div class="wrap">
-<nav class="tabs"><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
+<nav class="tabs"><a href="#mese" id="tM">Mese</a><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
-<div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
-<div class="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
+<dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da mandare a Claude</small></button></div></div></dialog>
+<div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div id="hDd"><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
+<div class="stripw" id="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
 <p class="msg" id="msg"></p>
 <div class="guida" id="guida" hidden aria-live="polite">
@@ -280,6 +313,15 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 <div class="dock" id="dock" hidden><div class="dIn" id="dIn"></div></div>
 <script>(function(){ const d = document.getElementById("dIn"), r = document.createElement("div"); r.className = "dRow"; // (12/12, Cesare) Fuori programma accanto ad Avanti
   r.append(document.getElementById("fuori"), document.getElementById("bAv")); d.append(document.getElementById("undo"), r); })();</script>
+
+<section id="vM" hidden>
+  <div class="mNav"><button type="button" class="sm" id="mPrev" aria-label="Mese precedente">‹</button><h2 id="mTit"></h2><button type="button" class="sm" id="mNext" aria-label="Mese successivo">›</button></div>
+  <div class="mGr" id="mGr" role="grid"></div>
+  <p class="mRiep" id="mRiep"></p>
+  <div class="mLeg" id="mLeg"></div>
+  <div class="btns"><button type="button" class="sm" id="mOggi">Questo mese</button></div>
+  <p class="hint">Tocca un giorno per aprire il suo turno. Ogni turno sta nel giorno in cui inizia, con inizio e fine programmati; se finisce dopo mezzanotte, il giorno dopo è segnato "Smonto notte". Ferie e malattia arriveranno quando ci saranno le loro attività.</p>
+</section>
 
 <section id="vT">
   <div class="modbar"><button id="bCal" class="sm" hidden>Vista calendario</button><button id="bOrig" class="sm" hidden>Turno originale</button><button id="bAnn" class="sm" hidden>Annulla</button><button id="bMod" class="sm">Modifica turno</button></div>
@@ -345,7 +387,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
   </div>
 </section>
 <p class="hint" id="save">Salvataggio: in attesa.</p>
-<div class="btns" id="dati"><button class="sm" id="bImp">Importa file</button><button class="sm" id="bEsp">Esporta dati</button><input type="file" id="fImp" accept=".json,application/json" hidden></div>
+<div class="btns" id="dati"><button class="sm" id="bImp">Importa file</button><button class="sm" id="bEsp">Esporta</button><input type="file" id="fImp" accept=".json,application/json" hidden></div>
 </div>
 
 <script>
@@ -465,6 +507,7 @@ function unaSola(){
   c.slice(0,-1).forEach(a=>{ const nx = c[c.indexOf(a)+1]; if (a.fermoDa) { a.fermo += Math.max(0,(D(nx.inizio)-D(a.fermoDa))/60000); a.fermoDa = null; } a.fine = nx.inizio; a.stato = "fatta"; });
   return true;
 }
+const concluso = () => !!S.chiuso || (S.seq.length > 0 && S.seq.every(a=>a.stato==="fatta")); // (13/12) turno finito: colori pieni
 const prossima = () => { const c = inCorso(); return c>=0 ? c : S.seq.findIndex(a=>a.stato==="prog"); };
 function finePrevista(now){
   let t = null;
@@ -558,7 +601,7 @@ function renderTesta(){
   const segs = S.seq.map(a=>({g:gruppo(a.tipo), m: a.stato==="fatta" ? Math.max(1,(D(a.fine)-D(a.inizio))/60000) : Math.max(1,+a.dur||5), k: a.stato==="fatta"?"f":a.stato==="corso"?"c":""}));
   const tot = segs.reduce((x,y)=>x+y.m,0)||1;
   const vistaA = location.hash === "#attivita"; // nella dashboard lo schemino evidenzia l'attività che si sta guardando
-  $("strip").classList.toggle("evid", vistaA && S.seq.length>0);
+  $("strip").classList.toggle("evid", vistaA && S.seq.length>0); $("strip").classList.toggle("chiuso", concluso());
   $("strip").innerHTML = segs.map((s,k)=>`<i class="${s.k}${vistaA && k===sel ? " sel" : ""}" style="width:${(100*s.m/tot).toFixed(2)}%;background:var(${GR[s.g][1]})"></i>`).join("");
   const sg = $("strip").children[sel], mk = $("stripMk");
   if (vistaA && sg) { mk.hidden = false; mk.style.left = (sg.offsetLeft + sg.offsetWidth/2) + "px"; } else mk.hidden = true;
@@ -576,7 +619,8 @@ function renderTesta(){
   const fp = S.seq.length ? finePrevista(now) : null;
   if (fp) { const fm = LM ? LM.fine_max : null; add(S.chiuso ? "Fine servizio" : "Fine prevista", hm(fp), fm ? (fp>fm?"bad":"good") : ""); }
   const RF = rifDi(S);
-  if (location.hash !== "#attivita" && location.hash !== "#indennita") { // (Cesare 12/12) inizio e fine programmati sempre qui nella scheda Turno, modificabili, anche per i turni caricati
+  const vistaT = location.hash !== "#attivita" && location.hash !== "#indennita" && location.hash !== "#mese";
+  if (vistaT && modifica) { // (Cesare 12/12) inizio e fine programmati sempre qui nella scheda Turno; (Cesare 13/12) modificabili solo dopo "Modifica turno"
     const r = RF || progPiano(S.seq), sp = document.createElement("span"); sp.className = "rifEd"; sp.textContent = "Programmato ";
     const mk = (v, lab) => { const x = document.createElement("input"); x.type = "time"; x.className = "rifT"; x.value = v ? hm(D(v)) : ""; x.setAttribute("aria-label", lab); return x; };
     const xi = mk(r && r.inizio, "Inizio programmato del turno"), xf = mk(r && r.fine, "Fine programmata del turno");
@@ -585,8 +629,8 @@ function renderTesta(){
       S.rif = {inizio:i.toISOString(), fine:f.toISOString()}; salvaB(); renderTesta(); };
     xi.addEventListener("change", cambia); xf.addEventListener("change", cambia);
     sp.append(xi, document.createTextNode("–"), xf); lim.append(sp);
-  } else if (RF) add("Turno", hm(D(RF.inizio)) + "-" + hm(D(RF.fine)));
-  else add("Programmato", "non caricato");
+  } else { const r = RF || (vistaT ? progPiano(S.seq) : null);
+    if (r) add(vistaT ? "Programmato" : "Turno", hm(D(r.inizio)) + "-" + hm(D(r.fine))); else add("Programmato", "non caricato"); }
 }
 
 // pressione prolungata (450 ms) su un'attività: si stacca e si trascina; al rilascio il nuovo ordine viene salvato
@@ -836,7 +880,7 @@ function renderTurno(){
   const cv = modifica && vistaCal && voci().some(v=>v.ini); /* senza nessun orario resta la lista */ ol.hidden = cv; $("cal").hidden = !cv; $("calH").hidden = !cv; $("bCal").hidden = true; /* (10/12) in modifica c'è solo il calendario */ $("bCal").textContent = vistaCal ? "Vista lista" : "Vista calendario";
   if (cv) renderCal(); else { $("slitta").hidden = true; }
   $("bAnn").hidden = !modifica; $("bOrig").hidden = !modifica; mostraBozza();
-  ol.classList.toggle("mod", modifica); $("bMod").textContent = modifica ? "Salva" : "Modifica turno"; $("bMod").className = modifica ? "sm go" : "sm"; $("bMod").hidden = !S.seq.length && !modifica; /* (10/12) turno svuotato in modifica: Salva resta */
+  ol.classList.toggle("mod", modifica); ol.classList.toggle("chiuso", concluso()); $("bMod").textContent = modifica ? "Salva" : "Modifica turno"; $("bMod").className = modifica ? "sm go" : "sm"; $("bMod").hidden = !S.seq.length && !modifica; /* (10/12) turno svuotato in modifica: Salva resta */
   $("addEnd").hidden = S.seq.length>0;
   $("bFine").disabled = !S.seq.length || inCorso()>=0; $("bFine").textContent = S.chiuso ? "Servizio chiuso (riapri)" : "Fine servizio";
 }
@@ -1107,9 +1151,11 @@ $("bUn").addEventListener("click", ()=>{ if (!annulla) return; S.seq = JSON.pars
 
 function renderTutto(){
   document.querySelectorAll(".bmVelo").forEach(x=>x.remove());
-  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : "T";
-  $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I";
-  $("tT").className = vista!=="I" ? "on" : ""; // (12/12, Cesare) niente tasto Attività: ci si arriva solo dal Turno, che resta acceso
+  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : location.hash === "#mese" ? "M" : "T";
+  $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I"; $("vM").hidden = vista!=="M";
+  $("tT").className = vista==="T" || vista==="A" ? "on" : ""; // (12/12, Cesare) niente tasto Attività: ci si arriva solo dal Turno, che resta acceso
+  $("tM").className = vista==="M" ? "on" : ""; $("stripw").hidden = $("lim").hidden = $("hDd").hidden = vista==="M";
+  if (vista==="M") { $("h1").textContent = "Mese"; $("hIco").innerHTML = ""; $("bTorna").hidden = true; $("tI").className = ""; $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderMese(); return; }
   $("bTorna").hidden = vista!=="A"; $("tI").className = vista==="I" ? "on" : "";
   if (vista==="I") { $("h1").textContent = "Indennità"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
   $("h1").textContent = vista==="T" ? "Turno" : "Attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
@@ -1118,7 +1164,7 @@ function renderTutto(){
 
 // modifica come bozza (Cesare 10/12): le modifiche fatte con "Modifica turno" diventano definitive solo con "Salva";
 // "Annulla" torna a com'era prima di entrare, "Turno originale" rimette il programmato iniziale (fatte e in corso restano).
-let base = null, sporco = false;
+let base = null, baseRif = null, sporco = false;
 function salvaB(){ if (modifica) { sporco = true; mostraBozza(); } else salva(); } // in modifica resta bozza (solo in memoria)
 function salva(){
   try { localStorage.setItem(KEY(S.data), JSON.stringify(S)); } catch(e) {}
@@ -1212,11 +1258,11 @@ document.documentElement.dataset.skin = "banco"; // unico tema: banco di guida (
 function mostraBozza(){ const b = $("bozza"); b.hidden = !modifica; b.textContent = sporco ? "Modifiche non ancora salvate: tocca Salva per renderle definitive, Annulla per scartarle." : "Modifica in corso: niente è definitivo finché non tocchi Salva."; }
 const originale = () => S.orig ? JSON.parse(JSON.stringify(S.orig)) : null;
 $("bMod").addEventListener("click", ()=>{
-  if (!modifica) { modifica = true; base = JSON.stringify(S.seq); sporco = false; if (!S.orig) S.orig = originale() || JSON.parse(JSON.stringify(S.seq)); }
+  if (!modifica) { modifica = true; base = JSON.stringify(S.seq); baseRif = JSON.stringify(S.rif || null); sporco = false; if (!S.orig) S.orig = originale() || JSON.parse(JSON.stringify(S.seq)); }
   else { if (!PRG && !S.rif) { const r = progPiano(S.seq); if (r) S.rif = r; } // turno creato da zero: questo diventa il turno originario
     modifica = false; selCal = null; base = null; sporco = false; S.svuotato = !S.seq.length; /* turno svuotato di proposito: non ricaricare il programmato */ salva(); msg("Modifiche salvate."); }
   renderTutto(); });
-$("bAnn").addEventListener("click", ()=>{ if (base) S.seq = JSON.parse(base); modifica = false; selCal = null; base = null; sporco = false; msg("Modifiche annullate."); renderTutto(); });
+$("bAnn").addEventListener("click", ()=>{ if (base) S.seq = JSON.parse(base); if (baseRif !== null) { const r = JSON.parse(baseRif); if (r) S.rif = r; else delete S.rif; baseRif = null; } modifica = false; selCal = null; base = null; sporco = false; msg("Modifiche annullate."); renderTutto(); });
 $("bOrig").addEventListener("click", ()=>{ const b = $("bOrig");
   if (b.dataset.ok!=="1") { b.dataset.ok="1"; b.classList.add("ok"); b.textContent = "Ripristinare? Tocca ancora"; setTimeout(()=>{ if (b.dataset.ok==="1") { b.dataset.ok=""; b.classList.remove("ok"); b.textContent = "Turno originale"; } }, 4000); return; }
   b.dataset.ok=""; b.classList.remove("ok"); b.textContent = "Turno originale";
@@ -1263,9 +1309,9 @@ const doppio = (b, t) => { // conferma col secondo tocco entro 4 s (niente fines
   if (b.dataset.arm) return true; const t0 = b.textContent; b.dataset.arm = "1"; b.textContent = t;
   setTimeout(()=>{ delete b.dataset.arm; b.textContent = t0; }, 4000); return false; };
 function apriSet(){
-  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : "T";
+  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : location.hash === "#mese" ? "M" : "T";
   const C = $("dSetC"), F = $("dSetF"); C.innerHTML = ""; F.innerHTML = "";
-  $("dSetT").textContent = "Impostazioni " + (vista==="T" ? "turno" : vista==="A" ? "attività" : "indennità");
+  $("dSetT").textContent = "Impostazioni " + (vista==="T" ? "turno" : vista==="A" ? "attività" : vista==="M" ? "mese" : "indennità");
   if (vista !== "T") { C.innerHTML = '<p class="presto">In arrivo: qui ci saranno le impostazioni di questa scheda.</p>'; }
   else { bozzaImp = JSON.parse(JSON.stringify(IMP)); disegnaSetTurno();
     const bS = document.createElement("button"); bS.className = "go"; bS.textContent = "Salva"; bS.addEventListener("click", salvaSetTurno);
@@ -1351,16 +1397,238 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
     return Promise.all(ops).then(()=>{ msg("Importati: " + nt + " turni programmati, " + ns + " giorni effettivi" + (ni ? ", impostazioni" : "") + (saltati ? " (" + saltati + " lasciati com'erano perché più recenti qui)" : "") + "."); meseCache.mese = null; carica($("dd").value); });
   }).catch(()=>msg("File non valido: serve il file dei turni preparato da Claude o un file esportato da qui."));
 });
-// (10/12) Esporta: tutti i giorni salvati sul telefono (effettivo e programmato) in un file da mandare a Claude
-$("bEsp").addEventListener("click", ()=>{ const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{}, turni:{}, impostazioni:IMP};
-  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); let v; try { v = JSON.parse(localStorage.getItem(k)); } catch(e) { continue; }
-    if (k.startsWith("turno.v2.")) out.servizi[k.slice(9)] = v; else if (k.startsWith("turno.prog.")) out.turni[k.slice(11)] = v; }
-  const nome = "dashboard_" + oggi() + ".json", blob = new Blob([JSON.stringify(out)], {type:"application/json"});
-  const file = new File([blob], nome, {type:"application/json"});
+// (13/12, Cesare) ESPORTA: il tasto chiede cosa esportare. Del turno del giorno scelto: PDF, Excel o JSON; oppure tutti i dati (come prima).
+// PDF ed Excel si generano qui sul telefono, senza librerie esterne e senza rete.
+function condividi(nome, blob, tipo){
+  const file = new File([blob], nome, {type:tipo});
   if (navigator.canShare && navigator.canShare({files:[file]})) { navigator.share({files:[file], title:nome}).catch(()=>{}); return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+}
+const GIORNI = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+const dataIt = d => { const [y, m, g] = d.split("-").map(Number); return GIORNI[new Date(y, m-1, g).getDay()] + " " + pad(g) + "/" + pad(m) + "/" + y; };
+const STATI = {prog:"programmata", corso:"in corso", fatta:"fatta"};
+function righeTurno(){ // le righe comuni a PDF ed Excel
+  return S.seq.map((a,i)=>{ const pi = D(a.p_ini), pf = fineProg(a), ei = D(a.inizio), ef = a.fine ? D(a.fine) : null;
+    const dm = ei && ef ? Math.round((ef - ei)/M) : Math.round(+a.dur||0);
+    return {n:i+1, a, tipo:a.tipo, treno:a.treno||"", loco:a.loco||"", da:a.da||"", al:a.a||"", pi, pf, ei, ef, dm, eff: !!(ei && ef), fermo: Math.round(a.fermo||0), stato: STATI[a.stato]||a.stato, note:a.note||"", col: getComputedStyle(document.documentElement).getPropertyValue(GR[gruppo(a.tipo)][1]).trim() || "#999999"}; });
+}
+function riepilogo(){ // valori di testa e riepilogo comuni a PDF ed Excel
+  const LM = limiti(), RF = rifDi(S) || progPiano(S.seq), fp = S.seq.length ? finePrevista(new Date()) : null, ind = calcInd(S, false);
+  const ef = S.seq.filter(a=>a.inizio), eI = ef.length ? new Date(Math.min(...ef.map(a=>D(a.inizio).getTime()))) : null;
+  const fF = S.seq.filter(a=>a.fine), eF = fF.length ? new Date(Math.max(...fF.map(a=>D(a.fine).getTime()))) : null;
+  const cond = S.seq.filter(a=>["treno","loco"].includes(gruppo(a.tipo))).reduce((s,a)=>s + (a.inizio && a.fine ? (D(a.fine)-D(a.inizio))/M : (+a.dur||0)), 0);
+  return {LM, RF, fp, ind, eI, eF, lav: eI && eF ? Math.round((eF - eI)/M) : null, cond: Math.round(cond), mec: mecDi()};
+}
+// --- PDF (A4, Helvetica) ---
+function pdfT(t){ return String(t==null ? "" : t).replace(/→/g,"->").replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/€/g,"\x80").replace(/·/g,"\xb7").replace(/[^\x00-\xff]/g,"?").replace(/[\\()]/g,"\\$&"); }
+const rgb = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c||""); const v = m ? parseInt(m[1],16) : 0x999999; return [(v>>16)/255, (v>>8&255)/255, (v&255)/255].map(x=>x.toFixed(3)).join(" "); };
+function creaPdf(pagine){ // pagine: contenuti (testo latin1) già pronti
+  const W = 595.28, H = 841.89, o = [];
+  o[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  o[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  o[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  const kids = []; let n = 5;
+  pagine.forEach(c=>{ const pg = n++, ct = n++; kids.push(pg + " 0 R");
+    o[pg] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${ct} 0 R >>`;
+    o[ct] = `<< /Length ${c.length} >>\nstream\n${c}\nendstream`; });
+  o[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${kids.length} >>`;
+  let s = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"; const off = [];
+  for (let i = 1; i < n; i++) { off[i] = s.length; s += `${i} 0 obj\n${o[i]}\nendobj\n`; }
+  const x = s.length;
+  s += `xref\n0 ${n}\n0000000000 65535 f \n` + off.slice(1).map(v=>String(v).padStart(10,"0") + " 00000 n \n").join("") + `trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`;
+  const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b;
+}
+function pdfTurno(){
+  const H = 841.89, X0 = 40, XW = 515, pagine = []; let c = "", y = 0;
+  const T = (x, yy, t, sz, bold, col) => { c += `BT /${bold ? "F2" : "F1"} ${sz} Tf ${col ? rgb(col) : "0 0 0"} rg ${x.toFixed(1)} ${yy.toFixed(1)} Td (${pdfT(t)}) Tj ET\n`; };
+  const R = (x, yy, w, h, col) => { c += `${rgb(col)} rg ${x.toFixed(1)} ${yy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f\n`; };
+  const Lh = (yy, col) => { c += `${rgb(col||"#bbbbbb")} RG 0.5 w ${X0} ${yy.toFixed(1)} m ${X0+XW} ${yy.toFixed(1)} l S\n`; };
+  const taglia = (t, n) => { t = String(t||""); return t.length > n ? t.slice(0, n-1) + "." : t; };
+  const nuovaPag = () => { if (c) pagine.push(c); c = ""; y = H - 40; };
+  const Q = riepilogo(), RW = righeTurno();
+  nuovaPag();
+  T(X0, y - 4, "Turno del " + dataIt(S.data), 18, true); T(X0 + XW - 70, y - 2, "FerroRegistro", 9, false, "#777777"); y -= 26;
+  const testa = ["Equipaggio " + Q.mec, Q.RF ? "Programmato " + hm(D(Q.RF.inizio)) + "-" + hm(D(Q.RF.fine)) : "Programmato non caricato", Q.LM ? "Fine max " + hm(Q.LM.fine_max) : "", Q.fp ? (S.chiuso ? "Fine servizio " : "Fine prevista ") + hm(Q.fp) : ""].filter(Boolean);
+  T(X0, y, testa.join("   \xb7   "), 10); y -= 14;
+  if (S.chiuso) { T(X0, y, "Servizio chiuso", 9, true, "#1d7f45"); y -= 12; }
+  // striscia delle attività, stessi colori dell'app
+  y -= 4; const tot = RW.reduce((s,r)=>s + Math.max(1, r.dm||5), 0) || 1; let x = X0;
+  RW.forEach(r=>{ const w = XW * Math.max(1, r.dm||5) / tot; R(x, y - 12, Math.max(0.5, w - 0.6), 12, r.col); x += w; }); y -= 30;
+  // tabella
+  const C = [[X0,"N"],[X0+20,"Attività"],[X0+122,"Treno"],[X0+160,"Da -> A"],[X0+282,"Prog."],[X0+340,"Effettivo"],[X0+400,"Durata"],[X0+442,"Stato"]];
+  const intest = () => { C.forEach(([xx,t])=>T(xx, y, t, 8.5, true, "#555555")); y -= 5; Lh(y, "#888888"); y -= 12; };
+  intest();
+  RW.forEach(r=>{
+    const alta = r.note ? 22 : 13; if (y - alta < 60) { nuovaPag(); intest(); }
+    R(X0 + 14, y - 3, 3, 12, r.col);
+    T(X0, y, r.n, 9); T(X0+20, y, taglia(r.tipo, 21), 9, true); T(X0+122, y, taglia(r.treno, 8), 9);
+    T(X0+160, y, taglia(r.da && r.al && r.da !== r.al ? r.da + " -> " + r.al : r.da || r.al, 24), 9);
+    T(X0+282, y, r.pi ? hm(r.pi) + "-" + (r.pf ? hm(r.pf) : "?") : "fuori progr.", 9, false, r.pi ? null : "#888888");
+    T(X0+340, y, r.ei ? hm(r.ei) + "-" + (r.ef ? hm(r.ef) : "...") : "", 9);
+    T(X0+400, y, r.dm || r.eff ? mins(r.dm) : "", 9); T(X0+442, y, r.stato, 9, false, r.stato==="fatta" ? "#1d7f45" : r.stato==="in corso" ? "#9a7400" : "#666666");
+    if (r.note) { T(X0+20, y - 10, taglia("Note: " + r.note, 100), 8, false, "#666666"); }
+    y -= alta - 4; Lh(y + 1, "#dddddd"); y -= 9;
+  });
+  if (!RW.length) { T(X0, y, "Nessuna attività in questo giorno.", 10, false, "#666666"); y -= 14; }
+  // riepilogo
+  if (y < 150) nuovaPag(); y -= 10; T(X0, y, "Riepilogo", 12, true); y -= 16;
+  const ri = [["Lavoro effettivo", Q.lav != null ? hm(Q.eI) + "-" + hm(Q.eF) + " (" + oreMin(Q.lav) + " h)" : "turno non ancora svolto"],
+              ["Condotta (treni e accessorie)", oreMin(Q.cond) + " h"],
+              ["Straordinario oltre il programmato", Q.ind && Q.ind.strM ? oreMin(Q.ind.strM) + " h" : "nessuno"],
+              ["Ore notturne", Q.ind && Q.ind.notM ? oreMin(Q.ind.notM) + " h" : "nessuna"],
+              ["Trasferta", Q.ind && Q.ind.tras ? "sì" : "no"],
+              ["Indennità stimate", Q.ind ? eur(Q.ind.tot) + " (più ticket " + eur(Q.ind.ticket) + ")" : "-"]];
+  if (Q.LM) ri.splice(1, 0, ["Fine servizio massima (CCNL 2.7.D)", hm(Q.LM.fine_max) + (Q.fp ? (Q.fp > Q.LM.fine_max ? "  - SUPERATA" : "  - rispettata") : "")]);
+  ri.forEach(([k,v])=>{ T(X0, y, k, 9.5, false, "#444444"); T(X0 + 190, y, v, 9.5, true, /SUPERATA/.test(v) ? "#c0281c" : null); y -= 14; });
+  y -= 6; T(X0, y, "Stima con gli importi del foglio Indennità del registro (da verificare). Deroghe aziendali BLS non considerate.", 7.5, false, "#888888");
+  pagine.push(c);
+  pagine.forEach((p,i)=>{ pagine[i] = p + `BT /F1 7.5 Tf 0.5 0.5 0.5 rg ${X0} 24 Td (${pdfT("FerroRegistro \xb7 turno del " + S.data.split("-").reverse().join("/") + " \xb7 creato il " + new Date().toLocaleString("it-IT", {dateStyle:"short", timeStyle:"short"}) + (pagine.length > 1 ? " \xb7 pagina " + (i+1) + " di " + pagine.length : ""))}) Tj ET\n`; });
+  return creaPdf(pagine);
+}
+// --- Excel (.xlsx: zip senza compressione con i file XML minimi) ---
+const CRCT = (()=>{ const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRCT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files){ // [[nome, stringa o Uint8Array]] -> Uint8Array
+  const enc = new TextEncoder(), parti = [], centr = []; let off = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  for (const [nome, d0] of files) { const nb = enc.encode(nome), d = typeof d0 === "string" ? enc.encode(d0) : d0, c = crc32(d);
+    const loc = new Uint8Array([...u32(0x04034b50), ...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(nb.length), ...u16(0)]);
+    parti.push(loc, nb, d);
+    centr.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+    off += loc.length + nb.length + d.length; }
+  const cs = centr.reduce((s,x)=>s + x.length, 0), fine = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), ...u16(0)]);
+  const tutto = [...parti, ...centr, fine], out = new Uint8Array(tutto.reduce((s,x)=>s + x.length, 0)); let p = 0; tutto.forEach(x=>{ out.set(x, p); p += x.length; }); return out;
+}
+function xlsxTurno(){
+  const Q = riepilogo(), RW = righeTurno(), X = s => String(s==null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const ser = d => (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes()) - Date.UTC(1899, 11, 30)) / 864e5; // data e ora di Excel
+  const col = i => String.fromCharCode(65 + i);
+  const righe = []; // ogni riga: array di celle {t:"s"|"n"|"d", v, st}
+  const s = (v, st) => ({t:"s", v, st}), nn = (v, st) => ({t:"n", v, st}), dd = (v, st) => v ? {t:"d", v, st} : s("", st);
+  righe.push([s("Turno del " + dataIt(S.data), 1)]);
+  righe.push([s("Equipaggio"), s(Q.mec)]);
+  righe.push([s("Programmato"), Q.RF ? dd(D(Q.RF.inizio), 2) : s("non caricato"), Q.RF ? dd(D(Q.RF.fine), 2) : s("")]);
+  if (Q.LM) righe.push([s("Fine servizio massima"), dd(Q.LM.fine_max, 2)]);
+  if (Q.fp) righe.push([s(S.chiuso ? "Fine servizio" : "Fine prevista"), dd(Q.fp, 2)]);
+  righe.push([]);
+  const intest = ["N","Attività","Treno","Locomotiva","Da","A","Inizio programmato","Fine programmata","Inizio effettivo","Fine effettiva","Durata (min)","Fermo (min)","Stato","Note"];
+  righe.push(intest.map(t=>s(t, 1))); const rIntest = righe.length;
+  RW.forEach(r=>righe.push([nn(r.n), s(r.tipo), s(r.treno), s(r.loco), s(r.da), s(r.al), dd(r.pi, 2), dd(r.pf, 2), dd(r.ei, 2), dd(r.ef, 2), nn(r.dm), nn(r.fermo), s(r.stato), s(r.note)]));
+  righe.push([]); righe.push([s("Riepilogo", 1)]);
+  righe.push([s("Lavoro effettivo (min)"), Q.lav != null ? nn(Q.lav) : s("non ancora svolto")]);
+  righe.push([s("Condotta, treni e accessorie (min)"), nn(Q.cond)]);
+  if (Q.ind) { righe.push([s("Straordinario oltre il programmato (min)"), nn(Q.ind.strM)]); righe.push([s("Ore notturne (min)"), nn(Q.ind.notM)]); righe.push([s("Trasferta"), s(Q.ind.tras ? "sì" : "no")]);
+    righe.push([s("Indennità stimate (€)"), nn(Math.round(Q.ind.tot*100)/100, 3)]); righe.push([s("Ticket (€)"), nn(Q.ind.ticket, 3)]); }
+  const cella = (c, i, r) => { const ref = col(i) + r, st = c.st ? ` s="${c.st}"` : "";
+    if (c.t === "n") return `<c r="${ref}"${st}><v>${c.v}</v></c>`;
+    if (c.t === "d") return `<c r="${ref}" s="2"><v>${ser(c.v)}</v></c>`;
+    return c.v === "" ? "" : `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${X(c.v)}</t></is></c>`; };
+  const larg = [5,22,9,11,14,14,13,13,13,13,11,10,12,30];
+  const foglio = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="${rIntest}" topLeftCell="A${rIntest+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${larg.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>` +
+    righe.map((r,k)=>`<row r="${k+1}">${r.map((c,i)=>cella(c, i, k+1)).join("")}</row>`).join("") + `</sheetData></worksheet>`;
+  const stili = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm hh:mm"/><numFmt numFmtId="165" formatCode="#,##0.00 &quot;€&quot;"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return zipStore([
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Turno ${X(S.data)}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", stili],
+    ["xl/worksheets/sheet1.xml", foglio]]);
+}
+function esportaTutto(){
+  const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{}, turni:{}, impostazioni:IMP};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); let v; try { v = JSON.parse(localStorage.getItem(k)); } catch(e) { continue; }
+    if (k.startsWith("turno.v2.")) out.servizi[k.slice(9)] = v; else if (k.startsWith("turno.prog.")) out.turni[k.slice(11)] = v; }
+  const nome = "dashboard_" + oggi() + ".json";
+  condividi(nome, new Blob([JSON.stringify(out)], {type:"application/json"}), "application/json");
   msg("Esportati " + Object.keys(out.servizi).length + " giorni: " + nome + ".");
-});
+}
+function esporta(f){
+  $("dEsp").close && $("dEsp").close(); $("dEsp").removeAttribute("open");
+  if (f === "tutto") { esportaTutto(); return; }
+  if (!S || !S.seq.length) { msg("Nessuna attività nel turno del " + S.data.split("-").reverse().join("/") + ": niente da esportare."); return; }
+  const base = "turno_" + S.data;
+  try {
+    if (f === "json") { const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{[S.data]:JSON.parse(JSON.stringify(S))}, turni: PRG ? {[S.data]:PRG} : {}};
+      condividi(base + ".json", new Blob([JSON.stringify(out, null, 1)], {type:"application/json"}), "application/json"); }
+    else if (f === "pdf") condividi(base + ".pdf", new Blob([pdfTurno()], {type:"application/pdf"}), "application/pdf");
+    else if (f === "xlsx") { const t = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"; condividi(base + ".xlsx", new Blob([xlsxTurno()], {type:t}), t); }
+    msg(""); $("save").textContent = "Esportato " + base + "." + f + ".";
+  } catch(e) { msg("Esportazione non riuscita: " + e.message); }
+}
+$("bEsp").addEventListener("click", ()=>{ $("espN").textContent = "Turno del " + (S ? dataIt(S.data) : "giorno scelto") + (S && S.seq.length ? "" : " (vuoto)") + ". Scegli cosa esportare:";
+  if ($("dEsp").showModal) $("dEsp").showModal(); else $("dEsp").setAttribute("open", ""); });
+$("bEspX").addEventListener("click", ()=>{ $("dEsp").close ? $("dEsp").close() : $("dEsp").removeAttribute("open"); });
+$("dEsp").querySelectorAll("button[data-f]").forEach(b=>b.addEventListener("click", ()=>esporta(b.dataset.f)));
+// (13/12, Cesare) SCHEDA MESE: tutti i giorni del mese a colpo d'occhio, si cambia mese con ‹ ›, toccando un giorno si apre il suo turno.
+// Un giorno è "lavorativo" se ha un turno: effettivo salvato (servizi) o programmato caricato da Claude (turni). Ferie/malattia: dopo.
+let meseV = null; const MD = {}; // MD[giorno] = {s, p} letti dall'archivio di claude.ai (fuori da claude.ai basta il telefono)
+const meseCar = new Set();
+function giornoDati(k){
+  if (S && k === S.data) return {s: S, p: PRG || (()=>{ try { return JSON.parse(localStorage.getItem(KEYP(k))||"null"); } catch(e) { return null; } })()};
+  let s = null, p = null; try { s = JSON.parse(localStorage.getItem(KEY(k))||"null"); } catch(e) {} try { p = JSON.parse(localStorage.getItem(KEYP(k))||"null"); } catch(e) {}
+  const x = MD[k] || {}; return {s: x.s || s, p: x.p || p};
+}
+function giornoInfo(k){ // null = nessun turno; altrimenti orari, stato e segmenti per la striscia
+  const {s, p} = giornoDati(k);
+  let seq = s && s.seq && s.seq.length ? s.seq : null;
+  if (!seq && !(s && s.svuotato) && p && p.attivita && p.attivita.length) seq = p.attivita.map(daProg);
+  if (!seq) return null;
+  // (13/12, Cesare) nel mese contano inizio e fine PROGRAMMATI: corretti a mano (rif) > programmato di Claude > orari programmati delle attività
+  const r = s && s.rif && s.rif.inizio && s.rif.fine ? s.rif : p && p.inizio && p.fine ? p : progPiano(seq);
+  const ini = r ? D(r.inizio) : null, fin = r ? D(r.fine) : null;
+  const svolto = s && (s.chiuso || (s.seq && s.seq.length && s.seq.every(a=>a.stato==="fatta"))), corso = s && s.seq && s.seq.some(a=>a.stato==="corso" || a.stato==="fatta") && !svolto;
+  return {ini, fin, stato: svolto ? "svolto" : corso ? "corso" : "prog", codice: p && p.codice || ""};
+}
+function caricaMeseDb(mese){ // solo su claude.ai: i giorni stanno nell'archivio dell'artifact
+  if (!db || db.locale || meseCar.has(mese)) return; meseCar.add(mese);
+  const [y, m] = mese.split("-").map(Number), n = new Date(y, m, 0).getDate();
+  Promise.all(Array.from({length:n}, (_, i)=>{ const k = mese + "-" + pad(i+1); MD[k] = MD[k] || {};
+    return Promise.all([db.collection("servizi").doc(k).get().then(x=>{ if (x.exists) MD[k].s = x.data(); }).catch(()=>{}),
+                        db.collection("turni").doc(k).get().then(x=>{ if (x.exists) MD[k].p = x.data(); }).catch(()=>{})]); }))
+    .then(()=>{ if (location.hash === "#mese" && meseV === mese) renderMese(); });
+}
+function renderMese(){
+  if (!meseV) meseV = (S && S.data || oggi()).slice(0,7);
+  const [y, m] = meseV.split("-").map(Number), n = new Date(y, m, 0).getDate(), primo = (new Date(y, m-1, 1).getDay() + 6) % 7; // lunedì = 0
+  caricaMeseDb(meseV);
+  $("mTit").textContent = MESI[m-1] + " " + y;
+  const gr = $("mGr"); gr.textContent = "";
+  ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach((w,i)=>{ const d = document.createElement("div"); d.className = "wd" + (i===6 ? " dom" : ""); d.textContent = w; d.setAttribute("role","columnheader"); gr.append(d); });
+  for (let i = 0; i < primo; i++) { const v = document.createElement("div"); v.className = "mG fuori"; gr.append(v); }
+  let nLav = 0, nSv = 0, minTot = 0; const td = oggi();
+  for (let g = 1; g <= n; g++) {
+    const k = meseV + "-" + pad(g), info = giornoInfo(k), dow = (primo + g - 1) % 7;
+    // (13/12, Cesare) il turno sta nel giorno in cui inizia; se finisce il giorno dopo, quel giorno è "Smonto notte" (a meno che non inizi un altro turno)
+    const ieri = new Date(y, m-1, g-1), kI = ieri.getFullYear() + "-" + pad(ieri.getMonth()+1) + "-" + pad(ieri.getDate()), iI = info ? null : giornoInfo(kI);
+    const smonto = iI && iI.fin && iI.fin.getDate() === g && iI.fin.getMonth() === m-1 && iI.fin > new Date(y, m-1, g);
+    const b = document.createElement("button"); b.type = "button"; b.className = "mG" + (dow===6 ? " dom" : "") + (info ? " lav" : smonto ? " smo" : "") + (k===td ? " oggi" : "") + (S && k===S.data ? " sel" : "");
+    const nn = document.createElement("span"); nn.className = "n"; nn.textContent = g; b.append(nn);
+    let et = g + " " + MESI[m-1];
+    if (info) { nLav++; if (info.stato==="svolto") nSv++;
+      if (info.ini && info.fin) { minTot += (info.fin - info.ini)/M;
+        const a = document.createElement("span"); a.className = "o"; a.textContent = hm(info.ini); const z = document.createElement("span"); z.className = "o f"; z.textContent = hm(info.fin); b.append(a, z);
+        et += ": turno " + hm(info.ini) + "-" + hm(info.fin); } else et += ": turno";
+      if (info.stato !== "prog") { const pt = document.createElement("span"); pt.className = "pt " + info.stato; b.append(pt); et += info.stato==="svolto" ? ", svolto" : ", in corso"; }
+      if (info.codice) b.title = info.codice;
+    } else if (smonto) { const t = document.createElement("span"); t.className = "sm"; t.textContent = "Smonto notte"; const o = document.createElement("span"); o.className = "o f"; o.textContent = hm(iI.fin); b.append(t, o); et += ": smonto notte fino alle " + hm(iI.fin); }
+    else et += ": nessun turno";
+    b.setAttribute("aria-label", et);
+    b.addEventListener("click", ()=>{ $("dd").value = k; msg(""); location.hash = "turno"; carica(k); });
+    gr.append(b);
+  }
+  $("mRiep").innerHTML = nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} nel mese · <b>${nSv}</b> ${nSv===1 ? "svolto" : "svolti"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.";
+  $("mLeg").innerHTML = '<span><i style="background:#2c3a33;border:1px solid #4a5a52"></i>turno: inizio e fine programmati</span><span><i style="background:#26233a;border:1px dashed #8f8ac0"></i>smonto notte</span><span><i class="pt" style="background:#3ee08a"></i>svolto</span><span><i class="pt" style="background:var(--yel)"></i>in corso</span>';
+}
+const cambiaMese = d => { const [y, m] = (meseV || oggi().slice(0,7)).split("-").map(Number), x = new Date(y, m-1+d, 1); meseV = x.getFullYear() + "-" + pad(x.getMonth()+1); renderMese(); };
+$("mPrev").addEventListener("click", ()=>cambiaMese(-1)); $("mNext").addEventListener("click", ()=>cambiaMese(1));
+$("mOggi").addEventListener("click", ()=>{ meseV = oggi().slice(0,7); renderMese(); });
+$("tM").addEventListener("click", ()=>{ meseV = (S && S.data || oggi()).slice(0,7); }); // si apre sul mese del giorno scelto
+// scorrere col dito a destra/sinistra cambia mese
+(()=>{ let x0 = null, y0 = null; const gr = $("mGr");
+  gr.addEventListener("touchstart", e=>{ const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive:true});
+  gr.addEventListener("touchend", e=>{ if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2*Math.abs(dy)) cambiaMese(dx < 0 ? 1 : -1); }, {passive:true}); })();
 if (IN_CLAUDE) claude.use("db").then(d=>{ clearTimeout(to); db = d; if (db) { $("save").textContent = "Archivio collegato."; carica($("dd").value); } }).catch(()=>{});
 }
 </script>

@@ -16,17 +16,19 @@
   if (Haptics) navigator.vibrate = p => { const ms = Array.isArray(p) ? p.reduce((a, b) => a + b, 0) : +p || 0; if (ms > 0) Haptics.vibrate({ duration: Math.min(ms, 5000) }).catch(() => {}); return true; };
 
   // 2) Esporta dati: la pagina usa navigator.share con un file, che la WebView non ha. Lo salvo e apro la condivisione di Android
-  async function salvaFile(nome, testo, dir) {
-    const r = await FS.writeFile({ path: nome, data: testo, directory: dir, encoding: "utf8", recursive: true });
+  //    (13/12) anche PDF ed Excel del singolo turno: i file binari si scrivono in base64 (senza encoding), il testo resta utf8.
+  async function salvaFile(nome, testo, dir, bin) {
+    const r = await FS.writeFile(bin ? { path: nome, data: testo, directory: dir, recursive: true } : { path: nome, data: testo, directory: dir, encoding: "utf8", recursive: true });
     return r.uri;
   }
+  const base64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = () => no(r.error); r.readAsDataURL(f); });
   if (FS && Share) {
     navigator.canShare = o => !!(o && o.files && o.files.length);
     navigator.share = async o => {
-      const f = o.files[0], testo = await f.text();
-      const uri = await salvaFile(f.name, testo, "CACHE");
-      try { await salvaFile("FerroRegistro/" + f.name, testo, "DOCUMENTS"); } catch (e) {}
-      await Share.share({ title: o.title || f.name, files: [uri], dialogTitle: "Invia il file dei dati" });
+      const f = o.files[0], bin = !/json|text/.test(f.type || "") && !/\.json$/i.test(f.name), testo = bin ? await base64(f) : await f.text();
+      const uri = await salvaFile(f.name, testo, "CACHE", bin);
+      try { await salvaFile("FerroRegistro/" + f.name, testo, "DOCUMENTS", bin); } catch (e) {}
+      await Share.share({ title: o.title || f.name, files: [uri], dialogTitle: bin ? "Invia il file del turno" : "Invia il file dei dati" });
       avviso("Esportato " + f.name + " (una copia resta anche in Documenti/FerroRegistro).");
     };
   }
@@ -123,12 +125,12 @@
   setInterval(aggiornaAvvisi, 60000);
 
   // 4b) tasto Indietro di Android (Cesare 12/12: prima non usciva mai dall'app).
-  //     Chiude la finestra aperta (Impostazioni ecc.), poi dalle schede Attività/Indennità torna a Turno, poi va alla schermata Home
+  //     Chiude la finestra aperta (Impostazioni ecc.), poi dalle schede Attività/Indennità/Mese torna a Turno, poi va alla schermata Home
   //     (l'app resta aperta in sottofondo, come col tasto Home: nessun dato si perde).
   if (App) App.addListener("backButton", () => {
     const aperta = [...document.querySelectorAll("dialog[open]")].pop();
     if (aperta) { if (aperta.close) aperta.close(); else aperta.removeAttribute("open"); return; }
-    if (location.hash === "#attivita" || location.hash === "#indennita") { location.replace(location.pathname + location.search + "#turno"); return; }
+    if (location.hash === "#attivita" || location.hash === "#indennita" || location.hash === "#mese") { location.replace(location.pathname + location.search + "#turno"); return; } // (13/12) anche dalla scheda Mese
     App.minimizeApp().catch(() => App.exitApp());
   });
 
