@@ -329,6 +329,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 .sAcc{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .sAcc .btns{margin-top:8px}
 .sPath{font-size:12.5px;color:var(--mut);margin:0 0 6px}
+.nTur{display:flex;gap:4px;margin-top:4px}.nTur button{flex:1;min-height:34px;padding:0 6px;font-size:12px}.nTur button.on{background:var(--yel);color:#0d1626;border-color:var(--yel)}
 /* (13/12, Cesare) B: Esporta chiede il formato */
 .espL{display:grid;gap:8px;margin-top:6px}.espL button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6px 14px}
 .espL button small{font-weight:400;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0}
@@ -347,7 +348,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><button type="button" class="sm sBk" id="bSetB" hidden aria-label="Indietro">‹</button><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
 <dialog class="imp" id="dGio" aria-labelledby="dGioT"><div class="iTop"><h2 id="dGioT"></h2><button type="button" class="sm" id="bGioX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="dGioN"></p><div class="espL" id="dGioL"></div></div></dialog>
 <dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da mandare a Claude</small></button></div></div></dialog>
-<div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div id="hDd"><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
+<div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div id="hDd"><label for="dd">Turno del</label><input id="dd" type="date"><div class="nTur" id="nTur" hidden><button type="button" class="sm" data-n="1">1° turno</button><button type="button" class="sm" data-n="2">2° turno</button></div></div></div>
 <div class="stripw" id="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
 <p class="msg" id="msg"></p>
@@ -537,6 +538,9 @@ $("loc").innerHTML = Object.values(L).map(x=>`<option value="${x[2]}"></option>`
 
 let S = null, PRG = null, db = null, sel = 0, version = 0;
 const KEY = d => "turno.v2." + d, KEYP = d => "turno.prog." + d;
+// (14/12, Cesare) più turni nello stesso giorno: il 1° turno ha come chiave la data (come sempre, i dati vecchi non cambiano), il 2° la data + "~2".
+// dataDi = la data del giorno, nTurno = 1 o 2. Le chiavi "~2" vanno in archivio, Esporta e Importa come le altre.
+const dataDi = id => String(id||"").slice(0,10), nTurno = id => /~2$/.test(id||"") ? 2 : 1, id2 = d => dataDi(d) + "~2";
 // (10/12) archivio sul telefono, stessa interfaccia del database dell'artifact: fuori da claude.ai (PWA) è l'unico archivio
 const LOCALE = { locale:true, collection: c => ({ doc: d => { const k = (c==="servizi" ? KEY : KEYP)(d); return {
   get: () => { let v = null; try { v = JSON.parse(localStorage.getItem(k)||"null"); } catch(e) {} return Promise.resolve({exists: v!=null, data: () => v}); },
@@ -751,7 +755,7 @@ function renderTesta(){
     const r = RF || progPiano(S.seq), sp = document.createElement("span"); sp.className = "rifEd"; sp.textContent = "Programmato ";
     const mk = (v, lab) => { const x = document.createElement("input"); x.type = "time"; x.className = "rifT"; x.value = v ? hm(D(v)) : ""; x.setAttribute("aria-label", lab); return x; };
     const xi = mk(r && r.inizio, "Inizio programmato del turno"), xf = mk(r && r.fine, "Fine programmata del turno");
-    const cambia = () => { if (!xi.value || !xf.value) return; const b0 = r && r.inizio ? D(r.inizio) : new Date(S.data + "T12:00");
+    const cambia = () => { if (!xi.value || !xf.value) return; const b0 = r && r.inizio ? D(r.inizio) : new Date(dataDi(S.data) + "T12:00");
       const i = oraSu(b0, xi.value), f = oraSu(new Date(i.getTime() + 6*3600000), xf.value); if (f <= i) return;
       S.rif = {inizio:i.toISOString(), fine:f.toISOString()}; salvaB(); renderTesta(); };
     xi.addEventListener("change", cambia); xf.addEventListener("change", cambia);
@@ -1214,7 +1218,7 @@ function dettInd(r){ // righe piccole sotto le voci
 const notaBase = r => !INDS.retribMensile && (r.strM || r.fesM) ? " Straordinario e festivo sono a 0 €: scrivi la retribuzione mensile nelle impostazioni (ingranaggio)." : "";
 function renderInd(){ // (13/12 sera) solo il turno: il mese è nella scheda Mese (pressione lunga sul tasto)
   const r = calcInd(S, false), fs = $("iFs");
-  $("iL1").textContent = "Turno del " + S.data.split("-").reverse().slice(0,2).join("/");
+  $("iL1").textContent = (nTurno(S.data) === 2 ? "2° turno del " : "Turno del ") + dataDi(S.data).split("-").reverse().slice(0,2).join("/");
   if (!r) { $("iT1").textContent = "—"; $("iS1").textContent = S.assenza ? (S.assenza==="ferie" ? "Ferie" : "Mutua") + ": " + oreMin(Math.round(INDS.oreAssenza*60)) + " h, nessuna indennità." : "Nessuna attività con orari in questo giorno.";
     barre($("iB1"), {v:zeroV()}, {}, 50); $("iK1").textContent = ""; fs.parentNode.hidden = true; return; }
   fs.parentNode.hidden = false; fs.value = r.fs;
@@ -1225,7 +1229,7 @@ function renderInd(){ // (13/12 sera) solo il turno: il mese è nella scheda Mes
 function indMese(mese){ // (13/12 sera, Cesare) O: indennità del mese, giorno per giorno e totale. Notturno e assenza residenza: ore sommate nel mese, poi arrotondate.
   const [y, m] = mese.split("-").map(Number), n = new Date(y, m, 0).getDate(), giorni = {};
   const tot = {v:zeroV(), tot:0, ticket:0, n:0, notM:0, domGG:0, strM:0, fesM:0, gT:0, gA:0, arPer:{}};
-  for (let g = 1; g <= n; g++) { const k = mese + "-" + pad(g), {s} = giornoDati(k); const x = calcInd(s, !(S && k === S.data && k <= oggi())); if (!x) continue; // giorni futuri: niente stime
+  for (let g = 1; g <= n; g++) for (const k of [mese + "-" + pad(g), id2(mese + "-" + pad(g))]) { const {s} = giornoDati(k); const x = calcInd(s, !(S && k === S.data && dataDi(k) <= oggi())); if (!x) continue; // giorni futuri: niente stime
     giorni[k] = x; tot.n++; for (const [kk] of VOCI) if (kk !== "notturno" && kk !== "assenza") tot.v[kk] += x.v[kk];
     tot.ticket += x.ticket; tot.notM += x.notM; tot.domGG += x.domGG; tot.strM += x.strM; tot.fesM += x.fesM; if (x.fs === "trasferta" && x.v.trasferta) tot.gT++;
     if (x.arRate) { tot.arPer[x.arRate] = (tot.arPer[x.arRate]||0) + x.arM; if (x.arM) tot.gA++; } }
@@ -1351,6 +1355,7 @@ function renderTutto(){
   $("tM").className = vista==="M" ? "on" : ""; $("tY").className = vista==="Y" ? "on" : ""; $("stripw").hidden = $("lim").hidden = $("hDd").hidden = vista==="M" || vista==="Y";
   if (vista!=="M" && rfrSel) rfrSel = null;
   $("h1").classList.toggle("lungo", vista==="I");
+  if (S && S.data) { const due = nTurno(S.data) === 2 || !!giornoInfo(id2(S.data)); $("nTur").hidden = !due; $("nTur").querySelectorAll("button").forEach(b=>b.classList.toggle("on", +b.dataset.n === nTurno(S.data))); }
   if (vista==="M" || vista==="Y") { $("h1").textContent = vista==="M" ? (meseInd ? "Indennità mensili" : "Mese") : (annoInd ? "Indennità anno" : "Anno"); $("hIco").innerHTML = ""; $("bTorna").hidden = true; $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); if (vista==="M") renderMese(); else renderAnno(); return; }
   $("bTorna").hidden = vista!=="A";
   if (vista==="I") { $("h1").textContent = "Indennità turno"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
@@ -1473,7 +1478,7 @@ $("bAdd").addEventListener("click", ()=>{ S.seq.push(nuova($("aT").value, S.seq.
 $("bFine").addEventListener("click", ()=>{ S.chiuso = !S.chiuso; if (S.chiuso) S.fine_servizio = (S.seq.filter(a=>a.fine).at(-1)||{}).fine || null; salva(); renderTutto(); });
 
 function carica(d){
-  if (meseCache.mese !== d.slice(0,7)) meseCache.mese = null;
+  if (meseCache.mese !== d.slice(0,7)) meseCache.mese = null; if ($("dd").value !== dataDi(d)) $("dd").value = dataDi(d);
   modifica = false; base = null; sporco = false; selCal = null;
   let loc = null; try { loc = JSON.parse(localStorage.getItem(KEY(d))||"null"); } catch(e) {}
   S = loc || vuoto(d); unaSola(); PRG = null; sel = Math.max(0, prossima());
@@ -1492,6 +1497,7 @@ function carica(d){
   }).catch(()=>{ msg("Non riesco a leggere l'archivio: uso i dati di questo telefono."); });
 }
 $("dd").value = oggi();
+$("nTur").addEventListener("click", e=>{ const b = e.target.closest("button"); if (!b || !S) return; const k = b.dataset.n === "2" ? id2(S.data) : dataDi(S.data); if (k !== S.data) { selMese = k; msg(""); carica(k); } });
 $("dd").addEventListener("change", ()=>{ if ($("dd").value) { msg(""); carica($("dd").value); } });
 window.addEventListener("hashchange", ()=>{ msg(""); renderTutto(); });
 // (12/12, Cesare) IMPOSTAZIONI: tasto sempre nello stesso posto (a destra delle schede); il pannello dipende dalla scheda aperta.
@@ -1749,22 +1755,22 @@ function giornoInfo(k){ // null = nessun turno; {assenza} = ferie/mutua; altrime
 function caricaMeseDb(mese){ // solo su claude.ai: i giorni stanno nell'archivio dell'artifact
   if (!db || db.locale || meseCar.has(mese)) return; meseCar.add(mese);
   const [y, m] = mese.split("-").map(Number), n = new Date(y, m, 0).getDate();
-  Promise.all(Array.from({length:n}, (_, i)=>{ const k = mese + "-" + pad(i+1); MD[k] = MD[k] || {};
+  Promise.all(Array.from({length:2*n}, (_, i)=>{ const k = mese + "-" + pad(i%n+1) + (i >= n ? "~2" : ""); MD[k] = MD[k] || {};
     return Promise.all([db.collection("servizi").doc(k).get().then(x=>{ if (x.exists) MD[k].s = x.data(); }).catch(()=>{}),
                         db.collection("turni").doc(k).get().then(x=>{ if (x.exists) MD[k].p = x.data(); }).catch(()=>{})]); }))
     .then(()=>{ if (location.hash === "#mese" && meseV === mese) renderMese(); else if (location.hash === "#anno" && annoV === mese.slice(0,4)) renderAnno(); });
 }
 const ICO_FESTA = '<svg class="fe" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.4L12 16.4l-5.8 3.4 1.6-6.4-5-4.3 6.6-.5z"/></svg>';
 const nomeAss = a => a === "ferie" ? "Ferie" : "Mutua";
-const giornoIt = k => { const [y, m, g] = k.split("-").map(Number), d = new Date(y, m-1, g); return GIORNI[d.getDay()] + " " + g + " " + MESI[m-1]; };
+const giornoIt = k => { const [y, m, g] = dataDi(k).split("-").map(Number), d = new Date(y, m-1, g); return GIORNI[d.getDay()] + " " + g + " " + MESI[m-1] + (nTurno(k) === 2 ? " (2° turno)" : ""); };
 function smontoDi(k){ // turno del giorno prima che finisce dopo la mezzanotte di k
-  const [y, m, g] = k.split("-").map(Number), ieri = new Date(y, m-1, g-1), kI = ieri.getFullYear() + "-" + pad(ieri.getMonth()+1) + "-" + pad(ieri.getDate()), iI = giornoInfo(kI);
+  const [y, m, g] = k.split("-").map(Number), ieri = new Date(y, m-1, g-1), kI = ieri.getFullYear() + "-" + pad(ieri.getMonth()+1) + "-" + pad(ieri.getDate()), iI = giornoInfo(id2(kI)) || giornoInfo(kI);
   return iI && iI.fin && stessoG(iI.fin, new Date(y, m-1, g)) && iI.fin > new Date(y, m-1, g) ? iI : null;
 }
 // (14/12, Cesare) dati di più giorni per Mese e Anno: ogni turno come intervallo (inizio-fine). Per i turni conclusi gli orari effettivi, per gli altri i programmati.
 // Ferie e mutua occupano tutto il giorno (non sono riposo). Interpretazione di Claude: l'intervallo tra un turno e un giorno di ferie/mutua conta solo fino a quel giorno.
 const kDi = d => d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
-const d0Di = k => { const [y, m, g] = k.split("-").map(Number); return new Date(y, m-1, g); };
+const d0Di = k => { const [y, m, g] = dataDi(k).split("-").map(Number); return new Date(y, m-1, g); };
 const kPiu = (k, n) => { const d = d0Di(k); d.setDate(d.getDate() + n); return kDi(d); };
 const concT = T => !!T && !T.assenza && Array.isArray(T.seq) && T.seq.length > 0 && (!!T.chiuso || T.seq.every(a=>a.stato==="fatta"));
 function bloccoDi(k){ // {k, ini, fin (per riposi e notti), pIni, pFin (programmati, per il calendario), ass, conc}
@@ -1775,7 +1781,7 @@ function bloccoDi(k){ // {k, ini, fin (per riposi e notti), pIni, pFin (programm
   if (!ini || !fin || fin <= ini) return null;
   return {k, ini, fin, pIni: info.ini || ini, pFin: info.fin || fin, conc, codice: info.codice};
 }
-function blocchi(k0, k1){ const out = []; for (let k = k0; k <= k1; k = kPiu(k, 1)) { const b = bloccoDi(k); if (b) out.push(b); } return out.sort((a, b)=>a.ini - b.ini); }
+function blocchi(k0, k1){ const out = []; for (let k = k0; k <= k1; k = kPiu(k, 1)) for (const id of [k, id2(k)]) { const b = bloccoDi(id); if (b) out.push(b); } return out.sort((a, b)=>a.ini - b.ini); }
 // RFR tra due turni (Cesare 14/12): collegamento fatto a mano (pressione lunga, "Collega con RFR"). Si salva a parte (turno.rfr) e va in Esporta.
 // Se uno dei due turni sparisce (Togli, svuotato, ferie/mutua) il collegamento si cancella con lui.
 const RFR_KEY = "turno.rfr";
@@ -1809,7 +1815,7 @@ const TORTA_G = [["treno","Condotta treno","#2E6FB7"],["loco","Accessorie locomo
 const TORTA_U = ["ore","minuti","%"];
 let tortaU = (()=>{ try { return TORTA_U.includes(localStorage.getItem("turno.tortaU")) ? localStorage.getItem("turno.tortaU") : "ore"; } catch(e) { return "ore"; } })();
 function minutiAttivita(keys){ const m = {}; let n = 0;
-  keys.forEach(k=>{ const {s} = giornoDati(k); if (!concT(s)) return; n++;
+  keys.flatMap(k=>[k, id2(k)]).forEach(k=>{ const {s} = giornoDati(k); if (!concT(s)) return; n++;
     s.seq.forEach(a=>{ const i = D(a.inizio), f = D(a.fine); if (!i || !f || f <= i) return; const g = gruppo(a.tipo); m[g] = (m[g]||0) + (f - i)/M; }); });
   return {m, n}; }
 function torta(el, keys, quando){
@@ -1888,8 +1894,8 @@ function renderMese(){
       const kk = chiave(e);
       if (rfrSel) { if (kk !== rfrSel && giornoInfo(kk) && !giornoInfo(kk).assenza) rfrCand = kk; renderMese(); return; }
       const t = Date.now(), doppioT = ultimoTocco.k === kk && t - ultimoTocco.t < 450; ultimoTocco = doppioT ? {k:null, t:0} : {k:kk, t};
-      if (doppioT) { if (meseInd) { selMese = kk; $("dd").value = kk; location.hash = "indennita"; if (!S || S.data !== kk) carica(kk); else renderTutto(); } else vaiTurno(kk); return; }
-      selMese = kk; if (!S || S.data !== kk) { $("dd").value = kk; carica(kk); } else renderMese(); });
+      if (doppioT) { if (meseInd) { selMese = kk; location.hash = "indennita"; if (!S || S.data !== kk) carica(kk); else renderTutto(); } else vaiTurno(kk); return; }
+      selMese = kk; if (!S || S.data !== kk) carica(kk); else renderMese(); });
     gr.append(b);
   }
   // collegamento RFR in corso
@@ -1931,7 +1937,7 @@ function premiLungo(el, lunga, tocco){
 }
 // H: menu del giorno
 function chiudiGio(){ const d = $("dGio"); if (d.close) d.close(); d.removeAttribute("open"); }
-function vaiTurno(k, mod){ chiudiGio(); selMese = k; $("dd").value = k; meseInd = false; location.hash = "turno"; carica(k); if (mod && !modifica) $("bMod").click(); }
+function vaiTurno(k, mod){ chiudiGio(); selMese = k; meseInd = false; location.hash = "turno"; carica(k); if (mod && !modifica) $("bMod").click(); }
 function setAssenza(k, tipo){ // ferie/mutua: il giorno vale INDS.oreAssenza ore (Cesare 13/12: 38/5 = 7,6 h). Le attività del giorno si mettono da parte e tornano se si toglie.
   const usa = S && S.data === k;
   let T = usa ? S : null; if (!T) { try { T = JSON.parse(localStorage.getItem(KEY(k))||"null"); } catch(e) {} }
@@ -1944,18 +1950,23 @@ function setAssenza(k, tipo){ // ferie/mutua: il giorno vale INDS.oreAssenza ore
   chiudiGio(); msg(""); renderTutto();
 }
 function apriGiorno(k){
-  selMese = k; if (!S || S.data !== k) { $("dd").value = k; carica(k); } const info = giornoInfo(k), smo = info ? null : smontoDi(k), L = $("dGioL"); L.textContent = "";
+  selMese = k; if (!S || S.data !== k) carica(k); const info = giornoInfo(k), due = nTurno(k) === 2, smo = info ? null : smontoDi(k), L = $("dGioL"); L.textContent = "";
   $("dGioT").textContent = giornoIt(k);
   $("dGioN").textContent = info && info.assenza ? nomeAss(info.assenza) + " (" + oreMin(Math.round(INDS.oreAssenza*60)) + " h)." : info ? "Turno " + (info.ini ? hm(info.ini) + "-" + hm(info.fin) : "") + (info.codice ? " · " + info.codice : "") + "." : smo ? "Smonto notte fino alle " + hm(smo.fin) + "." : "Nessun turno.";
   const voce = (t, sub, fn, cl) => { const b = document.createElement("button"); b.type = "button"; if (cl) b.className = cl; b.textContent = t; const s = document.createElement("small"); s.textContent = sub; b.append(s); b.addEventListener("click", fn); L.append(b); };
-  if (info && !info.assenza) voce("Modifica turno", "Apre il turno di questo giorno in modifica", ()=>vaiTurno(k, true));
+  if (info && !info.assenza) voce("Modifica turno", "Apre " + (due ? "il 2° turno" : "il turno") + " di questo giorno in modifica", ()=>vaiTurno(k, true));
   if (!info) voce("Inserisci turno", "Apre questo giorno vuoto in modifica per scrivere le attività", ()=>vaiTurno(k, true));
+  // (14/12, Cesare) secondo turno nello stesso giorno (RFR corto): stessa data, chiave data~2
+  if (info && !info.assenza && !due && !giornoInfo(id2(k))) voce("Inserisci secondo turno", "Un altro turno che inizia in questo stesso giorno", ()=>vaiTurno(id2(k), true));
+  if (due && info) voce("Elimina secondo turno", "Toglie il 2° turno di questo giorno", ()=>{ const x = {id:k, data:k, seq:[], chiuso:false, svuotato:true, aggiornato:new Date().toISOString()};
+    try { localStorage.removeItem(KEY(k)); localStorage.removeItem(KEYP(k)); } catch(e) {} if (db && !db.locale) db.collection("servizi").doc(k).set(x).catch(()=>{});
+    MD[k] = {s:x}; if (S && S.data === k) { selMese = dataDi(k); carica(dataDi(k)); } chiudiGio(); rfrValidi(); msg("Secondo turno eliminato."); renderTutto(); }, "stop");
   if (info && info.assenza) voce("Togli " + nomeAss(info.assenza).toLowerCase(), "Il giorno torna com'era prima", ()=>setAssenza(k, null), "stop");
-  if (!(info && info.assenza === "ferie")) voce("Ferie", "Giorno di ferie: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "ferie"));
+  if (!due && !(info && info.assenza === "ferie")) voce("Ferie", "Giorno di ferie: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "ferie"));
   if (info && !info.assenza) { const lk = rfrDi(k); // (14/12, Cesare) RFR tra due turni, collegati a mano
     if (lk) voce("Scollega RFR", "Toglie il riposo fuori residenza tra " + giornoIt(lk[0]) + " e " + giornoIt(lk[1]), ()=>{ RFR = RFR.filter(x=>x!==lk); rfrSalva(); chiudiGio(); renderMese(); });
     else voce("Collega con RFR", "Poi tocca il secondo turno e tienilo premuto per confermare", ()=>{ rfrSel = k; rfrCand = null; chiudiGio(); renderMese(); }); }
-  if (!(info && info.assenza === "mutua")) voce("Mutua", "Giorno di malattia: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "mutua"));
+  if (!due && !(info && info.assenza === "mutua")) voce("Mutua", "Giorno di malattia: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "mutua"));
   renderMese(); const d = $("dGio"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
 $("bGioX").addEventListener("click", chiudiGio);
@@ -2076,7 +2087,11 @@ function swipe(el, fn, salta){ let x0 = null, y0 = null;
   el.addEventListener("touchend", e=>{ if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > 2*Math.abs(dy)) fn(dx < 0 ? 1 : -1); }, {passive:true}); }
 swipe($("vY"), d=>cambiaAnno(d));
-function cambiaGiorno(d){ if (!S || !S.data) return; const k = kPiu(S.data, d); $("dd").value = k; selMese = k; msg(""); carica(k); window.scrollTo({top:0}); }
+function cambiaGiorno(d){ if (!S || !S.data) return; // (14/12) con due turni nello stesso giorno lo swipe passa anche dal 1° al 2° turno
+  const c = S.data, ha2 = k => !!giornoInfo(id2(k)); let k;
+  if (d > 0) k = nTurno(c) === 1 && ha2(c) ? id2(c) : kPiu(dataDi(c), 1);
+  else { if (nTurno(c) === 2) k = dataDi(c); else { const p = kPiu(c, -1); k = ha2(p) ? id2(p) : p; } }
+  selMese = k; msg(""); carica(k); window.scrollTo({top:0}); }
 const noSwipe = e => modifica || drag || calDrag || regolando || !!e.target.closest(".blk,.bm,.ins,.man,input,select,textarea,.slitta,details[open]");
 swipe($("vT"), cambiaGiorno, noSwipe); swipe($("vI"), cambiaGiorno, e=>!!e.target.closest("select,input"));
 carica($("dd").value);
@@ -2099,6 +2114,8 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
       if ($("dSet").open) { bozzaImp = JSON.parse(JSON.stringify(IMP)); bozzaInd = JSON.parse(JSON.stringify(INDS)); setInfo = "Accordo \"" + n.accordo + "\" caricato e salvato" + (ni ? ": normativa e retributiva." : ": retributiva."); disegnaSet(); }
       renderTutto(); msg("Accordo \"" + n.accordo + "\" caricato nelle impostazioni" + (ni ? " (normativa e retributiva)." : " (retributiva).")); return; }
     const turni = Array.isArray(j) ? j : j.turni ? (Array.isArray(j.turni) ? j.turni : Object.values(j.turni)) : j.attivita ? [j] : [];
+    // (14/12) due turni programmati con la stessa data (o "turno": 2): il secondo va nel 2° turno del giorno (data~2)
+    turni.forEach((x, i)=>{ if (x && x.data && x.attivita && !/~2$/.test(x.data) && (x.turno === 2 || turni.slice(0, i).some(z=>z && z.data === x.data && z.turno !== 2))) turni[i] = x = Object.assign({}, x, {data: id2(x.data)}); });
     turni.forEach(x=>{ if (x && x.data && x.attivita) { nt++; ops.push(dest.collection("turni").doc(x.data).set(x)); if (dest !== LOCALE) LOCALE.collection("turni").doc(x.data).set(x); } });
     Object.entries(j.servizi||{}).forEach(([d, v])=>{ if (!v || !v.seq) return;
       let att = null; try { att = JSON.parse(localStorage.getItem(KEY(d))||"null"); } catch(e) {}
@@ -2121,7 +2138,7 @@ function condividi(nome, blob, tipo){
   if (navigator.canShare && navigator.canShare({files:[file]})) { navigator.share({files:[file], title:nome}).catch(()=>{}); return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
 }
-const dataIt = d => { const [y, m, g] = d.split("-").map(Number); return GIORNI[new Date(y, m-1, g).getDay()] + " " + pad(g) + "/" + pad(m) + "/" + y; };
+const dataIt = d => { const [y, m, g] = dataDi(d).split("-").map(Number); return GIORNI[new Date(y, m-1, g).getDay()] + " " + pad(g) + "/" + pad(m) + "/" + y + (nTurno(d) === 2 ? " (2° turno)" : ""); };
 const STATI = {prog:"programmata", corso:"in corso", fatta:"fatta"};
 function righeTurno(){ // le righe comuni a PDF ed Excel
   return S.seq.map((a,i)=>{ const pi = D(a.p_ini), pf = fineProg(a), ei = D(a.inizio), ef = a.fine ? D(a.fine) : null;
@@ -2229,7 +2246,7 @@ function pdfTurno(){
   ri.forEach(([k,v])=>{ T(X0, y, k, 9.5, false, "#444444"); T(X0 + 190, y, v, 9.5, true, /SUPERATA/.test(v) ? "#c0281c" : null); y -= 14; });
   y -= 6; T(X0, y, "Stima con gli importi delle impostazioni indennità (accordo: " + (INDS.accordo||"CCNL") + "). Deroghe aziendali ai limiti non considerate.", 7.5, false, "#888888");
   pagine.push(c);
-  pagine.forEach((p,i)=>{ pagine[i] = p + `BT /F1 7.5 Tf 0.5 0.5 0.5 rg ${X0} 24 Td (${pdfT("FerroRegistro \xb7 turno del " + S.data.split("-").reverse().join("/") + " \xb7 creato il " + new Date().toLocaleString("it-IT", {dateStyle:"short", timeStyle:"short"}) + (pagine.length > 1 ? " \xb7 pagina " + (i+1) + " di " + pagine.length : ""))}) Tj ET\n`; });
+  pagine.forEach((p,i)=>{ pagine[i] = p + `BT /F1 7.5 Tf 0.5 0.5 0.5 rg ${X0} 24 Td (${pdfT("FerroRegistro \xb7 turno del " + dataIt(S.data) + " \xb7 creato il " + new Date().toLocaleString("it-IT", {dateStyle:"short", timeStyle:"short"}) + (pagine.length > 1 ? " \xb7 pagina " + (i+1) + " di " + pagine.length : ""))}) Tj ET\n`; });
   return creaPdf(pagine);
 }
 // --- Excel (.xlsx: zip senza compressione con i file XML minimi) ---
@@ -2293,8 +2310,8 @@ function esportaTutto(){
 function esporta(f){
   $("dEsp").close && $("dEsp").close(); $("dEsp").removeAttribute("open");
   if (f === "tutto") { esportaTutto(); return; }
-  if (!S || !S.seq.length) { msg("Nessuna attività nel turno del " + S.data.split("-").reverse().join("/") + ": niente da esportare."); return; }
-  const base = "turno_" + S.data;
+  if (!S || !S.seq.length) { msg("Nessuna attività nel turno del " + dataIt(S.data) + ": niente da esportare."); return; }
+  const base = "turno_" + S.data.replace("~", "_");
   try {
     if (f === "json") { const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{[S.data]:JSON.parse(JSON.stringify(S))}, turni: PRG ? {[S.data]:PRG} : {}};
       condividi(base + ".json", new Blob([JSON.stringify(out, null, 1)], {type:"application/json"}), "application/json"); }
