@@ -326,7 +326,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 .sMenu button span{flex:1;display:flex;flex-direction:column}.sMenu button small{font-weight:400;font-size:12.5px;color:var(--mut);text-transform:none;letter-spacing:0}
 .sMenu button::after{content:"›";font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
 .sMenu h3,.sAcc h3{margin:14px 0 0;font:700 16px "Barlow Condensed",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.sAcc{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sAcc{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .sAcc .btns{margin-top:8px}
 .sPath{font-size:12.5px;color:var(--mut);margin:0 0 6px}
 .nTur{display:flex;gap:4px;margin-top:4px}.nTur button{flex:1;min-height:34px;padding:0 6px;font-size:12px}.nTur button.on{background:var(--yel);color:#0d1626;border-color:var(--yel)}
@@ -1563,7 +1563,6 @@ function disegnaSet(){
 }
 const disegnaSetTurno = e => { setErr = e || ""; disegnaSet(); }, disegnaSetInd = disegnaSetTurno; // ridisegna la pagina aperta
 function setRoot(C){
-  setMenu(C, [["norm", "Normativa", "Contratto e ruolo, riposo settimanale, notti, moduli di equipaggio"], ["retr", "Retributiva", "Straordinario, notturno, domenica e festivi, trasferta, assenza dalla residenza, turno"]]);
   // accordo aziendale: normativa e retributiva insieme (Cesare 14/12: "Importa accordo" accanto a "Esporta per i colleghi")
   const box = document.createElement("div"); box.className = "sAcc sI";
   const h = document.createElement("h3"); h.textContent = "Accordo aziendale"; box.append(h);
@@ -1581,6 +1580,8 @@ function setRoot(C){
   const be = document.createElement("button"); be.type = "button"; be.className = "sm"; be.textContent = "Esporta per i colleghi"; be.addEventListener("click", esportaAccordo);
   const bi = document.createElement("button"); bi.type = "button"; bi.className = "sm"; bi.textContent = "Importa accordo"; bi.addEventListener("click", ()=>$("fImp").click());
   ea.append(be, bi); box.append(ea); C.append(box);
+  // (14/12 sera, Cesare) Normativa e Retributiva sotto la scelta degli accordi
+  setMenu(C, [["norm", "Normativa", "Contratto e ruolo, riposo settimanale, notti, moduli di equipaggio"], ["retr", "Retributiva", "Straordinario, notturno, domenica e festivi, trasferta, assenza dalla residenza, turno"]]);
 }
 function setNumeri(C, righe){
   const box = document.createElement("div"); box.className = "sI";
