@@ -237,6 +237,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 /* (12/12, Cesare) etichetta della scheda aperta, in alto a sinistra (le schede ora sono in basso) */
 .head h1.etic,[data-skin=banco] .head h1.etic{flex:none;align-self:flex-end;margin:0 0 4px;padding:2px 0 2px 12px;border-left:6px solid var(--yel);color:var(--yel);font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,196,0,.35)}
 @media (max-width:380px){.head h1.etic,[data-skin=banco] .head h1.etic{font-size:28px}}
+.head h1.etic.lungo,[data-skin=banco] .head h1.etic.lungo{font-size:25px}
 .head .hico{justify-content:center}
 .lim .rifEd{display:inline-flex;align-items:center;gap:4px}.lim .rifT{width:auto;min-height:34px;padding:0 6px;font:600 15px "Barlow",sans-serif;border-radius:8px;border:1px solid var(--amb,var(--yel));background:var(--panel);color:var(--ink)}
 .head .torna{flex:none;align-self:flex-end;min-height:44px;width:44px;padding:0;margin:0 -2px 0 0;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--yel);background:transparent;border:0;box-shadow:none}
@@ -289,6 +290,45 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .prof{margin-bottom:6px}.iNota.benv{color:var(--ink);font-size:15px;border-left:3px solid var(--yel);padding-left:8px}
 .iFs{display:block;margin:4px 0 14px;padding:10px 12px;border:1px solid #36403b;border-radius:10px;background:#0b0f0d}
 .iFs span{display:block;font-size:13px;color:#8f998f;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}.iFs select{width:100%;min-height:46px;font-size:16px}
+/* (14/12, Cesare) voci 5-12: Anno, torte, RS e RFR nel Mese, SM a metà casella, impostazioni unificate */
+.mG.smo,[data-skin=banco] .mG.smo{background:linear-gradient(#1b2a6e 0 50%,transparent 50%);border-color:#3346a6}
+.mG .smT{display:flex;align-items:baseline;gap:3px;font:700 12.5px/1 "Barlow Condensed",sans-serif;color:#dfe3ff;white-space:nowrap;overflow:hidden}.mG .smT b{font-weight:700;color:#fff}
+.mG{overflow:visible}
+.mG.rsg,[data-skin=banco] .mG.rsg{background:#2c5a3a;border-color:#4f9a63}
+.mG .bds{position:absolute;left:-3px;right:-3px;bottom:2px;height:14px;pointer-events:none}
+.mG .bd{position:absolute;top:0;bottom:0;border-radius:3px;font:700 10.5px/14px "Barlow Condensed",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;padding:0 2px;text-shadow:0 0 2px #000}
+.mG .bd.rs{background:#3fae5f}.mG .bd.rfr{background:#8e44d6}
+.mG.split,[data-skin=banco] .mG.split{background:#1c5f8c;border-color:#3287bd;gap:0}
+.mG.split .n{color:#fff}
+.mG .hf .f{display:block;color:#fff}.mG .hf{display:block;font:700 13px/1.1 "Barlow Condensed",sans-serif;color:#ffd24d;white-space:nowrap;overflow:hidden;border-radius:3px;padding:0 1px}
+.mG .rl{display:block;height:13px;margin:1px -3px;background:#8e44d6;font:700 10px/13px "Barlow Condensed",sans-serif;color:#fff;text-align:center;letter-spacing:.05em}
+.mG .hf.sel{outline:2px solid #fff}
+.mG.rfrA{box-shadow:0 0 0 3px #b06cf0}.mG .hf.rfrA{outline:2px solid #b06cf0}
+.mBand{margin:8px 0 0;padding:8px 10px;border:1px solid #8e44d6;border-radius:10px;background:#1d1328;font-size:14px;display:flex;gap:8px;align-items:center}.mBand span{flex:1}
+.mBand button{min-height:38px;font-size:13px;padding:0 10px}
+h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--amb,var(--yel));text-transform:uppercase;letter-spacing:.04em}
+.torta{display:flex;gap:12px;align-items:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.torta svg{flex:0 0 132px;width:132px;height:132px}
+.torta ul{list-style:none;margin:0;padding:0;flex:1;font-size:13.5px;line-height:1.25}.torta li{display:flex;align-items:center;gap:6px;padding:2px 0}
+.torta li i{flex:0 0 12px;height:12px;border-radius:3px}.torta li span{flex:1}.torta li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.torta .vuota{color:var(--mut);font-size:14px}.torta .tu{display:block;font-size:11.5px;color:var(--mut);margin-top:4px}
+.yGr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.yM{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:64px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;font:inherit;box-shadow:none}
+[data-skin=banco] .yM{background:transparent;border:1px solid #2a322e;box-shadow:none;text-transform:none;letter-spacing:0}
+.yM .ym{font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--mut);text-transform:capitalize}.yM.cur .ym{color:var(--yel)}
+.yM .yh{font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}.yM .yp{font-size:12px;color:var(--mut)}
+.yM .yb{align-self:stretch;height:5px;border-radius:3px;background:#2a322e;overflow:hidden;display:flex;margin-top:3px}.yM .yb i{display:block;height:100%}
+.graf svg{display:block;width:100%;height:auto}.graf p{margin:4px 0 0;font-size:14px;color:var(--mut)}.graf p b{color:var(--ink)}.graf p .bad{color:var(--red)}.graf p .good{color:var(--grn)}
+.yRs{font-size:15px;margin-bottom:4px}.yRs b{font:700 24px "Barlow Condensed",sans-serif;color:var(--ink)}
+.yMI{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.imp .sBk{flex:none;min-height:40px;width:44px;padding:0;font:700 30px/1 "Barlow Condensed",sans-serif}
+.sMenu{display:grid;gap:8px;margin-top:6px}.sMenu button{min-height:58px;text-align:left;display:flex;align-items:center;gap:10px;padding:6px 14px}
+.sMenu button span{flex:1;display:flex;flex-direction:column}.sMenu button small{font-weight:400;font-size:12.5px;color:var(--mut);text-transform:none;letter-spacing:0}
+.sMenu button::after{content:"›";font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--mut)}
+.sMenu h3,.sAcc h3{margin:14px 0 0;font:700 16px "Barlow Condensed",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.sAcc{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sAcc .btns{margin-top:8px}
+.sPath{font-size:12.5px;color:var(--mut);margin:0 0 6px}
 /* (13/12, Cesare) B: Esporta chiede il formato */
 .espL{display:grid;gap:8px;margin-top:6px}.espL button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6px 14px}
 .espL button small{font-weight:400;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0}
@@ -303,8 +343,8 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 </head>
 <body>
 <div class="wrap">
-<nav class="tabs"><a href="#mese" id="tM">Mese</a><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><a href="#indennita" id="tI">Indennità</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
-<dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
+<nav class="tabs"><a href="#anno" id="tY">Anno</a><a href="#mese" id="tM">Mese</a><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
+<dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><button type="button" class="sm sBk" id="bSetB" hidden aria-label="Indietro">‹</button><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
 <dialog class="imp" id="dGio" aria-labelledby="dGioT"><div class="iTop"><h2 id="dGioT"></h2><button type="button" class="sm" id="bGioX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="dGioN"></p><div class="espL" id="dGioL"></div></div></dialog>
 <dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da mandare a Claude</small></button></div></div></dialog>
 <div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div id="hDd"><label for="dd">Turno del</label><input id="dd" type="date"></div></div>
@@ -334,8 +374,9 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 <section id="vM" hidden>
   <div class="mNav"><button type="button" class="sm" id="mPrev" aria-label="Mese precedente">‹</button><h2 id="mTit"></h2><button type="button" class="sm" id="mNext" aria-label="Mese successivo">›</button></div>
   <div class="mGr" id="mGr" role="grid"></div>
+  <div class="mBand" id="mBand" hidden><span id="mBandT"></span><button type="button" class="sm" id="mBandX">Annulla</button></div>
   <p class="mSel" id="mSel" aria-live="polite"></p>
-  <div id="mOrari"><p class="mRiep" id="mRiep"></p><div class="mLeg" id="mLeg"></div></div>
+  <div id="mOrari"><p class="mRiep" id="mRiep"></p><div class="mLeg" id="mLeg"></div><h3 class="yH">Attività del mese</h3><div class="torta" id="mTorta"></div></div>
   <div class="ind" id="mInd" hidden>
     <div class="iHd"><span class="iLb" id="iL2"></span><span class="iTot" id="iT2"></span></div>
     <div class="iSub" id="iS2"></div>
@@ -347,6 +388,27 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
   <p class="hint" id="mHint"></p>
 </section>
 
+<section id="vY" hidden>
+  <div class="mNav"><button type="button" class="sm" id="yPrev" aria-label="Anno precedente">‹</button><h2 id="yTit"></h2><button type="button" class="sm" id="yNext" aria-label="Anno successivo">›</button></div>
+  <div id="yOrari">
+    <div class="yGr" id="yGr"></div>
+    <p class="mRiep" id="yRiep"></p>
+    <h3 class="yH">Attività dell'anno</h3><div class="torta" id="yTorta"></div>
+    <h3 class="yH">Servizi notturni</h3><div class="graf" id="yNotti"></div>
+    <h3 class="yH">Riposi settimanali (RS)</h3><div class="yRs" id="yRsN"></div><div class="graf" id="yRs"></div>
+  </div>
+  <div class="ind" id="yInd" hidden>
+    <div class="iHd"><span class="iLb" id="iL3"></span><span class="iTot" id="iT3"></span></div>
+    <div class="iSub" id="iS3"></div>
+    <div class="yMI" id="yMI"></div>
+    <div class="iHd iM"><span class="iLb">Per voce</span></div>
+    <div class="bars" id="iB3"></div>
+    <div class="iTk" id="iK3"></div>
+    <p class="iNo">Somma delle indennità mensili dei turni svolti (giorni futuri esclusi). Tocca un mese per aprire le sue indennità.</p>
+  </div>
+  <div class="btns"><button type="button" class="sm" id="yOggi">Quest'anno</button></div>
+  <p class="hint" id="yHint"></p>
+</section>
 <section id="vT">
   <div class="modbar"><button id="bCal" class="sm" hidden>Vista calendario</button><button id="bOrig" class="sm" hidden>Turno originale</button><button id="bAnn" class="sm" hidden>Annulla</button><button id="bMod" class="sm">Modifica turno</button></div>
   <p class="hint" id="bozza" hidden></p>
@@ -403,7 +465,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
     <label class="iFs"><span>Trattamento fuori sede</span><select id="iFs"><option value="">Nessuno</option><option value="trasferta">Trasferta</option><option value="ar_senza">Assenza residenza senza RFR</option><option value="ar_con">Assenza residenza con RFR</option><option value="ar_notte">Accompagnamento notte</option></select></label>
     <div class="bars" id="iB1"></div>
     <div class="iTk" id="iK1"></div>
-    <p class="iNo">Stima con gli importi e le soglie delle Impostazioni indennità (ingranaggio), predefiniti dal CCNL. Le indennità del mese: tieni premuto il tasto Mese. Il ticket non entra nel netto.</p>
+    <p class="iNo">Stima con gli importi e le soglie delle Impostazioni (ingranaggio, Retributiva), predefiniti dal CCNL. Scorri a destra o a sinistra per cambiare giorno. Indennità del mese e dell'anno: tieni premuto il tasto Mese o Anno. Il ticket non entra nel netto.</p>
   </div>
 </section>
 <p class="hint" id="save">Salvataggio: in attesa.</p>
@@ -593,7 +655,10 @@ function moduliSez(sez, ruolo){ // minuti; [diurno 5-24, notturno 0-5]
   return [modSP("MEC1", [510,420], [390,390], [270,270]), modSP("MEC4", [510,420], [390,390], [270,270]), modSP("MEC2", [600,480], NN, [360,360])]; // SP3
 }
 // Predefinito = com'era prima (merci, MEC3 e MEC2): per chi usa già l'app non cambia niente.
-const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", predefinito:"MEC3", equipaggi:[
+// (14/12, Cesare) riposo settimanale (art. 27 p. 2.4): soglia 48 h (2.4.1; con accordo anche 35 h, 2.4.3) e 3.538 ore annue (2.4.2, verificato sul PDF a pag. 57);
+// servizi notturni: 79 per anno (2.7.x.5 c). Tutti impostabili (Normativa), vanno con l'accordo.
+const NORM_BASE = {rsOre:48, rsAnno:3538, nottiAnno:79};
+const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", ...NORM_BASE, predefinito:"MEC3", equipaggi:[
   modulo("MEC3", [510,420], [600,480], [390,330], NN), modulo("MEC2", [600,480], [660,540], NN, NN)]});
 function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un file importato): null se non valido
   if (!j || !Array.isArray(j.equipaggi) || !j.equipaggi.length) return null;
@@ -607,7 +672,8 @@ function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un 
   }
   const pd = eq.some(e=>e.nome===j.predefinito) ? j.predefinito : eq[0].nome;
   const sezione = SEZ[j.sezione] ? j.sezione : "SM", ruolo = ruoliDi(sezione).includes(j.ruolo) ? j.ruolo : "PDM"; // impostazioni vecchie (senza profilo) = merci, macchinista
-  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40),
+  const nv = (k, lo, hi) => typeof j[k] === "number" && isFinite(j[k]) && j[k] >= lo && j[k] <= hi ? j[k] : NORM_BASE[k];
+  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40), rsOre: nv("rsOre", 1, 240), rsAnno: nv("rsAnno", 0, 8784), nottiAnno: nv("nottiAnno", 0, 366),
           predefinito:pd, equipaggi:eq, aggiornato: j.aggiornato || null};
 }
 let IMP = (()=>{ try { return impNorm(JSON.parse(localStorage.getItem(IMP_KEY)||"null")) || IMP_BASE(); } catch(e) { return IMP_BASE(); } })();
@@ -1278,13 +1344,16 @@ $("bUn").addEventListener("click", ()=>{ if (!annulla) return; S.seq = JSON.pars
 
 function renderTutto(){
   document.querySelectorAll(".bmVelo").forEach(x=>x.remove());
-  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : location.hash === "#mese" ? "M" : "T";
-  $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I"; $("vM").hidden = vista!=="M";
-  $("tT").className = vista==="T" || vista==="A" ? "on" : ""; // (12/12, Cesare) niente tasto Attività: ci si arriva solo dal Turno, che resta acceso
-  $("tM").className = vista==="M" ? "on" : ""; $("stripw").hidden = $("lim").hidden = $("hDd").hidden = vista==="M";
-  if (vista==="M") { $("h1").textContent = meseInd ? "Indennità mensili" : "Mese"; $("hIco").innerHTML = ""; $("bTorna").hidden = true; $("tI").className = ""; $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderMese(); return; }
-  $("bTorna").hidden = vista!=="A"; $("tI").className = vista==="I" ? "on" : "";
-  if (vista==="I") { $("h1").textContent = "Indennità"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
+  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : location.hash === "#mese" ? "M" : location.hash === "#anno" ? "Y" : "T";
+  $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I"; $("vM").hidden = vista!=="M"; $("vY").hidden = vista!=="Y";
+  // (14/12, Cesare) barra in basso: Anno / Mese / Turno. "Indennità turno" (pressione lunga su Turno) e Attività tengono acceso il tasto Turno.
+  $("tT").className = vista==="T" || vista==="A" || vista==="I" ? "on" : "";
+  $("tM").className = vista==="M" ? "on" : ""; $("tY").className = vista==="Y" ? "on" : ""; $("stripw").hidden = $("lim").hidden = $("hDd").hidden = vista==="M" || vista==="Y";
+  if (vista!=="M" && rfrSel) rfrSel = null;
+  $("h1").classList.toggle("lungo", vista==="I");
+  if (vista==="M" || vista==="Y") { $("h1").textContent = vista==="M" ? (meseInd ? "Indennità mensili" : "Mese") : (annoInd ? "Indennità anno" : "Anno"); $("hIco").innerHTML = ""; $("bTorna").hidden = true; $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); if (vista==="M") renderMese(); else renderAnno(); return; }
+  $("bTorna").hidden = vista!=="A";
+  if (vista==="I") { $("h1").textContent = "Indennità turno"; $("hIco").innerHTML = ""; renderTesta(); $("guida").hidden = true; $("dock").hidden = true; document.body.classList.remove("conDock"); renderInd(); return; }
   $("h1").textContent = vista==="T" ? "Turno" : "Attività"; if (vista==="T" || !S.seq.length) $("hIco").innerHTML = vista==="T" ? LOCO : "";
   renderTesta(); renderGuida(); if (vista==="T") renderTurno(); else renderAtt();
 }
@@ -1435,26 +1504,135 @@ let bozzaImp = null, benvenuto = false;
 const doppio = (b, t) => { // conferma col secondo tocco entro 4 s (niente finestre del browser, che in claude.ai non funzionano)
   if (b.dataset.arm) return true; const t0 = b.textContent; b.dataset.arm = "1"; b.textContent = t;
   setTimeout(()=>{ delete b.dataset.arm; b.textContent = t0; }, 4000); return false; };
-function apriSet(){
-  const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : location.hash === "#mese" ? "M" : "T";
-  const C = $("dSetC"), F = $("dSetF"); C.innerHTML = ""; F.innerHTML = "";
-  const vInd = vista==="I" || (vista==="M" && meseInd); // (13/12 sera) indennità: dalla scheda Indennità e dal Mese in modalità indennità
-  $("dSetT").textContent = "Impostazioni " + (vInd ? "indennità" : vista==="T" ? "turno" : vista==="A" ? "attività" : "mese");
-  if (vInd) { bozzaInd = JSON.parse(JSON.stringify(INDS)); disegnaSetInd();
-    const bS = document.createElement("button"); bS.className = "go"; bS.textContent = "Salva"; bS.addEventListener("click", salvaSetInd);
-    const bA = document.createElement("button"); bA.textContent = "Annulla"; bA.addEventListener("click", ()=>$("dSet").close());
-    F.append(bA, bS); F.hidden = false; if ($("dSet").showModal) $("dSet").showModal(); else $("dSet").setAttribute("open", ""); return; }
-  if (vista !== "T") { C.innerHTML = '<p class="presto">In arrivo: qui ci saranno le impostazioni di questa scheda.</p>'; }
-  else { bozzaImp = JSON.parse(JSON.stringify(IMP)); disegnaSetTurno();
-    const bS = document.createElement("button"); bS.className = "go"; bS.textContent = "Salva"; bS.addEventListener("click", salvaSetTurno);
-    const bA = document.createElement("button"); bA.textContent = "Annulla"; bA.addEventListener("click", ()=>$("dSet").close());
-    F.append(bA, bS); }
-  F.hidden = vista !== "T";
-  if ($("dSet").showModal) $("dSet").showModal(); else $("dSet").setAttribute("open", "");
+// (14/12, Cesare) IMPOSTAZIONI UNIFICATE: un solo ingranaggio (barra in basso), su ogni scheda lo stesso pannello, fatto come il menu di un browser.
+// Due macrogruppi, Normativa e Retributiva, con i sottogruppi nell'ordine del CCNL. L'accordo aziendale le esporta e le importa insieme.
+// Le modifiche restano bozza (bozzaImp, bozzaInd) finché non si tocca Salva, che salva tutto insieme.
+let setPag = "root", setErr = "", setInfo = "";
+const SET_NORM = [
+  ["profilo", "Contratto e ruolo", "Sezione del CCNL (art. 27 p. 2.7), ruolo, impresa"],
+  ["rs", "Riposo settimanale", "Art. 27 p. 2.4: durata minima e ore annue di riposo"],
+  ["notti", "Lavoro notturno", "Art. 27 p. 2.5 e 2.7: servizi notturni per anno"],
+  ["moduli", "Moduli di equipaggio", "Art. 27 p. 2.7: lavoro massimo, fine servizio, condotta"]];
+const SET_NUM = {
+  rs: [["rsOre", "Durata minima del riposo settimanale", "h", "2.4.1: 48 ore consecutive; con accordo aziendale fino a 35 h (2.4.3 a). Ogni intervallo tra due turni lungo almeno così è un RS"],
+       ["rsAnno", "Ore annue di riposo", "h", "2.4.2: 3.538 ore. È l'obiettivo (linea verde) nel grafico dell'Anno"]],
+  notti: [["nottiAnno", "Servizi notturni per anno", "", "2.7 (A.5, B.5, C.5, D.5) c): 79. Servizio notturno = turno che tocca la fascia 0-5 (1.9). È il limite (linea rossa) nel grafico dell'Anno"]]};
+const apriDlg = d => { if (d.open) return; if (d.showModal) d.showModal(); else d.setAttribute("open", ""); };
+function apriSet(pag){
+  bozzaImp = JSON.parse(JSON.stringify(IMP)); bozzaInd = JSON.parse(JSON.stringify(INDS)); setErr = ""; setInfo = ""; setPag = typeof pag === "string" ? pag : "root";
+  const F = $("dSetF"); F.innerHTML = ""; F.hidden = false;
+  const bA = document.createElement("button"); bA.textContent = "Annulla"; bA.addEventListener("click", ()=>$("dSet").close());
+  const bS = document.createElement("button"); bS.className = "go"; bS.textContent = "Salva"; bS.addEventListener("click", salvaSet);
+  F.append(bA, bS); disegnaSet(); apriDlg($("dSet"));
 }
-function disegnaSetTurno(errore){
-  const C = $("dSetC"), Z = SEZ[bozzaImp.sezione] || SEZ.SM; C.innerHTML = "";
-  if (benvenuto) { const w = document.createElement("p"); w.className = "iNota benv"; w.textContent = "Benvenuto in FerroRegistro. Scegli il tuo contratto e il tuo ruolo: l'app carica i moduli di equipaggio e i limiti del CCNL. Puoi cambiarli quando vuoi da qui (ingranaggio nella scheda Turno)."; C.append(w); }
+const setSu = p => p === "root" ? null : p === "norm" || p === "retr" ? "root" : p.startsWith("n:") ? "norm" : "retr";
+function vaiSet(p){ setPag = p; setErr = ""; setInfo = ""; disegnaSet(); $("dSet").scrollTop = 0; }
+$("bSetB").addEventListener("click", ()=>{ const u = setSu(setPag); if (u) vaiSet(u); });
+function setMenu(C, voci){ const m = document.createElement("div"); m.className = "sMenu";
+  voci.forEach(([k, t, sub])=>{ const b = document.createElement("button"); b.type = "button"; const sp = document.createElement("span"); sp.textContent = t;
+    const sm = document.createElement("small"); sm.textContent = sub; sp.append(sm); b.append(sp); b.addEventListener("click", ()=>vaiSet(k)); m.append(b); });
+  C.append(m); return m; }
+function disegnaSet(){
+  const C = $("dSetC"), p = setPag; C.innerHTML = ""; $("bSetB").hidden = p === "root";
+  let tit = "Impostazioni", path = "";
+  if (p === "norm") tit = "Normativa"; else if (p === "retr") tit = "Retributiva";
+  else if (p.startsWith("n:")) { tit = (SET_NORM.find(x=>x[0]===p.slice(2))||[0,""])[1]; path = "Normativa"; }
+  else if (p.startsWith("r:")) { tit = (SET_IND[+p.slice(2)]||[""])[0]; path = "Retributiva"; }
+  $("dSetT").textContent = tit;
+  if (path) { const pp = document.createElement("p"); pp.className = "sPath"; pp.textContent = "Impostazioni › " + path; C.append(pp); }
+  if (p === "root") setRoot(C);
+  else if (p === "norm") { const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Regole dell'orario di lavoro (CCNL 22/05/2025, art. 27), nell'ordine del contratto. Le usano avvisi, fine servizio massima, Mese e Anno."; C.append(n);
+    setMenu(C, SET_NORM.map(([k, t, sub])=>["n:" + k, t, sub])); }
+  else if (p === "retr") { const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Importi e soglie delle indennità, nell'ordine del CCNL. Valgono per tutti i giorni, anche quelli già svolti."; C.append(n);
+    setMenu(C, SET_IND.map(([t, rr], i)=>["r:" + i, t, rr.map(r=>r[1]).slice(0,3).join(", ")]));
+    const az = document.createElement("div"); az.className = "btns"; const rp = document.createElement("button"); rp.type = "button"; rp.className = "sm"; rp.textContent = "Valori del CCNL";
+    rp.addEventListener("click", ()=>{ if (!doppio(rp, "Tocca ancora: rimetto gli importi del CCNL")) return; bozzaInd = conAccordo(bozzaInd, "CCNL", {}); disegnaSet(); });
+    az.append(rp); C.append(az); }
+  else if (p === "n:profilo") setProfilo(C);
+  else if (p === "n:moduli") setModuli(C);
+  else if (p === "n:rs" || p === "n:notti") setNumeri(C, SET_NUM[p.slice(2)]);
+  else if (p.startsWith("r:")) setGruppoInd(C, +p.slice(2));
+  if (setInfo) { const e = document.createElement("p"); e.className = "iNota benv"; e.setAttribute("role", "status"); e.textContent = setInfo; C.prepend(e); }
+  if (setErr) { const e = document.createElement("p"); e.className = "err"; e.setAttribute("role", "alert"); e.textContent = setErr; C.append(e); setTimeout(()=>e.scrollIntoView({block:"nearest"}), 0); }
+}
+const disegnaSetTurno = e => { setErr = e || ""; disegnaSet(); }, disegnaSetInd = disegnaSetTurno; // ridisegna la pagina aperta
+function setRoot(C){
+  setMenu(C, [["norm", "Normativa", "Contratto e ruolo, riposo settimanale, notti, moduli di equipaggio"], ["retr", "Retributiva", "Straordinario, notturno, domenica e festivi, trasferta, assenza dalla residenza, turno"]]);
+  // accordo aziendale: normativa e retributiva insieme (Cesare 14/12: "Importa accordo" accanto a "Esporta per i colleghi")
+  const box = document.createElement("div"); box.className = "sAcc sI";
+  const h = document.createElement("h3"); h.textContent = "Accordo aziendale"; box.append(h);
+  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Un accordo porta insieme normativa e retributiva e si scambia con i colleghi come file. Ruolo e retribuzione restano i tuoi."; box.append(n);
+  const ra = document.createElement("div"); ra.className = "r tx"; const la = document.createElement("label"); la.htmlFor = "sI_acc"; la.textContent = "Importi di partenza";
+  const sa = document.createElement("small"); sa.textContent = "Carica gli importi del CCNL o di un accordo già pronto"; la.append(sa);
+  const se = document.createElement("select"); se.id = "sI_acc"; const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Attuale: " + (bozzaInd.accordo || "CCNL"); se.append(o0);
+  Object.entries(ACCORDI).forEach(([k, x])=>{ const o = document.createElement("option"); o.value = k; o.textContent = "Carica " + x.nome; se.append(o); });
+  se.addEventListener("change", ()=>{ const x = ACCORDI[se.value]; if (!x) return; bozzaInd = conAccordo(bozzaInd, se.value, x.v); disegnaSet(); });
+  ra.append(la, se); box.append(ra);
+  const rn = document.createElement("div"); rn.className = "r tx"; const ln = document.createElement("label"); ln.htmlFor = "sI_accN"; ln.textContent = "Nome dell'accordo";
+  const inn = document.createElement("input"); inn.id = "sI_accN"; inn.type = "text"; inn.maxLength = 40; inn.value = bozzaInd._accordo != null ? bozzaInd._accordo : bozzaInd.accordo || ""; inn.addEventListener("input", ()=>{ bozzaInd._accordo = inn.value; });
+  rn.append(ln, inn); box.append(rn);
+  const ea = document.createElement("div"); ea.className = "btns";
+  const be = document.createElement("button"); be.type = "button"; be.className = "sm"; be.textContent = "Esporta per i colleghi"; be.addEventListener("click", esportaAccordo);
+  const bi = document.createElement("button"); bi.type = "button"; bi.className = "sm"; bi.textContent = "Importa accordo"; bi.addEventListener("click", ()=>$("fImp").click());
+  ea.append(be, bi); box.append(ea); C.append(box);
+}
+function setNumeri(C, righe){
+  const box = document.createElement("div"); box.className = "sI";
+  righe.forEach(([k, et, u, nota])=>{ const r = document.createElement("div"), id = "sN_" + k; r.className = "r";
+    const l = document.createElement("label"); l.htmlFor = id; l.textContent = et; if (nota) { const s = document.createElement("small"); s.textContent = nota; l.append(s); }
+    const i = document.createElement("input"); i.id = id; i.type = "text"; i.inputMode = "decimal"; i.value = bozzaImp["_" + k] != null ? bozzaImp["_" + k] : numIt(bozzaImp[k] != null ? bozzaImp[k] : NORM_BASE[k]);
+    i.addEventListener("input", ()=>{ bozzaImp["_" + k] = i.value; });
+    const sp = document.createElement("span"); sp.className = "u"; sp.textContent = u; r.append(l, i, sp); box.append(r); });
+  const az = document.createElement("div"); az.className = "btns"; const rp = document.createElement("button"); rp.type = "button"; rp.className = "sm"; rp.textContent = "Valori del CCNL";
+  rp.addEventListener("click", ()=>{ righe.forEach(([k])=>{ bozzaImp[k] = NORM_BASE[k]; delete bozzaImp["_" + k]; }); disegnaSet(); });
+  az.append(rp); box.append(az); C.append(box);
+}
+function setGruppoInd(C, gi){
+  const [, righe] = SET_IND[gi] || [null, []], box = document.createElement("div"); box.className = "sI";
+  righe.forEach(([k, et, u, nota])=>{ const r = document.createElement("div"), id = "sI_" + k; r.className = "r" + (u === "testo" ? " tx" : "");
+    const l = document.createElement("label"); l.htmlFor = id; l.textContent = et; if (nota) { const s = document.createElement("small"); s.textContent = nota; l.append(s); }
+    const i = document.createElement("input"); i.id = id; i.dataset.k = k;
+    if (u === "testo") { i.type = "text"; i.value = bozzaInd._festivi != null ? bozzaInd._festivi : bozzaInd.festivi.join(", "); i.addEventListener("input", ()=>{ bozzaInd._festivi = i.value; }); r.append(l, i); }
+    else { i.type = "text"; i.inputMode = "decimal"; i.value = bozzaInd["_" + k] != null ? bozzaInd["_" + k] : numIt(bozzaInd[k]); i.addEventListener("input", ()=>{ bozzaInd["_" + k] = i.value; });
+      const sp = document.createElement("span"); sp.className = "u"; sp.textContent = u; r.append(l, i, sp); }
+    box.append(r); });
+  C.append(box);
+}
+const gruppoDiInd = k => { const i = SET_IND.findIndex(([, rr])=>rr.some(r=>r[0]===k)); return i >= 0 ? "r:" + i : "retr"; };
+function leggiInd(){ // bozza retributiva -> {o} pronto da salvare, oppure {err, pag}
+  const b = bozzaInd, o = INDS_BASE(), et = {}; SET_IND.forEach(([, rr])=>rr.forEach(([k, e])=>{ et[k] = e; }));
+  for (const k of Object.keys(o)) { if (k === "versione" || k === "festivi" || k === "accordo") continue;
+    const raw = b["_" + k] != null ? b["_" + k] : String(b[k]); const v = Number(String(raw).trim().replace(/\s/g, "").replace(",", "."));
+    if (String(raw).trim() === "") { o[k] = 0; continue; }
+    if (!isFinite(v) || v < 0) return {err: "Valore non valido: " + (et[k] || k) + ".", pag: gruppoDiInd(k)};
+    o[k] = v; }
+  if (o.notteDa > 23 || o.notteA > 23) return {err: "La fascia notte va scritta in ore da 0 a 23.", pag: gruppoDiInd("notteDa")};
+  if (!o.divOra) return {err: "Il divisore orario non può essere 0.", pag: gruppoDiInd("divOra")};
+  const ft = b._festivi != null ? b._festivi : b.festivi.join(","), fv = [];
+  for (const x of ft.split(/[,;]+/).map(s=>s.trim()).filter(Boolean)) {
+    if (/^pasquetta$/i.test(x)) { fv.push("Pasquetta"); continue; }
+    const mm = /^(\d{1,2})[\/.-](\d{1,2})$/.exec(x); if (!mm || +mm[1] < 1 || +mm[1] > 31 || +mm[2] < 1 || +mm[2] > 12) return {err: "Giorno festivo non valido: " + x + " (scrivi gg/mm).", pag: gruppoDiInd("festivi")};
+    fv.push(pad(+mm[1]) + "/" + pad(+mm[2])); }
+  o.festivi = fv; o.accordo = String(b._accordo != null ? b._accordo : b.accordo || "").trim().slice(0,40) || "Personalizzato"; return {o};
+}
+function salvaSet(){
+  const b = bozzaImp, nomi = b.equipaggi.map(e=>(e.nome||"").trim()), err = (t, p) => { setPag = p; disegnaSetTurno(t); };
+  if (nomi.some(x=>!x)) return err("Ogni modulo deve avere un nome.", "n:moduli");
+  if (new Set(nomi.map(x=>x.toUpperCase())).size !== nomi.length) return err("Due moduli hanno lo stesso nome.", "n:moduli");
+  for (const e of b.equipaggi) for (const fa of ["diurno","notturno"]) { const x = e[fa];
+    if (!x.lavoro || !x.fine || (x.condotta != null && !x.condotta) || (x.continua != null && !x.continua)) return err("Manca un orario in " + e.nome + " (" + fa + ").", "n:moduli");
+    if (x.lavoro > x.fine) return err(e.nome + " " + fa + ": il lavoro massimo supera l'ora di fine servizio.", "n:moduli"); }
+  const lim = {rsOre:[1, 240], rsAnno:[0, 8784], nottiAnno:[0, 366]};
+  for (const [k, [lo, hi]] of Object.entries(lim)) { if (b["_" + k] == null) continue; const v = Number(String(b["_" + k]).trim().replace(",", "."));
+    if (!isFinite(v) || v < lo || v > hi) return err("Valore non valido: " + [...SET_NUM.rs, ...SET_NUM.notti].find(r=>r[0]===k)[1] + ".", k === "nottiAnno" ? "n:notti" : "n:rs");
+    b[k] = v; }
+  const n = impNorm(b); if (!n) return err("Valori non validi.", "n:moduli");
+  const ri = leggiInd(); if (ri.err) return err(ri.err, ri.pag);
+  impSalva(n); indsSalva(ri.o); benvenuto = false; $("dSet").close(); msg("Impostazioni salvate sul telefono."); if (S && S.data && !modifica) salva(); renderTutto(); // in Modifica turno il giorno resta bozza: si salva col suo Salva
+}
+function setProfilo(C){
+  const Z = SEZ[bozzaImp.sezione] || SEZ.SM;
+  if (benvenuto) { const w = document.createElement("p"); w.className = "iNota benv"; w.textContent = "Benvenuto in FerroRegistro. Scegli il tuo contratto e il tuo ruolo: l'app carica i moduli di equipaggio e i limiti del CCNL. Puoi cambiarli quando vuoi dall'ingranaggio in basso a destra (Normativa)."; C.append(w); }
   // (13/12 sera, Cesare) PROFILO: sezione del CCNL, ruolo, impresa
   const pf = document.createElement("div"); pf.className = "sI prof";
   const riga = (et, el, nota) => { const r = document.createElement("div"); r.className = "r tx"; const l = document.createElement("label"); l.textContent = et; el.id = "sP_" + et.replace(/\W+/g, ""); l.htmlFor = el.id;
@@ -1468,8 +1646,11 @@ function disegnaSetTurno(errore){
   ru.addEventListener("change", ()=>{ bozzaImp.ruolo = ru.value; ricarica(); disegnaSetTurno(); });
   const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. BLS Cargo, Trenord";
   im.addEventListener("input", ()=>{ bozzaImp.impresa = im.value; });
-  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli qui sotto tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
+  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli di equipaggio (Normativa › Moduli di equipaggio) tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
   C.append(pf);
+}
+function setModuli(C){
+  const Z = SEZ[bozzaImp.sezione] || SEZ.SM, ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; };
   const n = document.createElement("p"); n.className = "iNota";
   n.textContent = "Moduli di equipaggio e limiti (" + Z.nome + ") usati per fine servizio massima, deadline e avvisi. Diurno = fascia 5-24; notturno = turni che toccano la fascia 0-5. Il modulo del giorno si sceglie in Modifica turno; il predefinito vale per i giorni nuovi.";
   C.append(n);
@@ -1514,17 +1695,6 @@ function disegnaSetTurno(errore){
   const rp = document.createElement("button"); rp.type = "button"; rp.className = "sm"; rp.textContent = "Valori del CCNL";
   rp.addEventListener("click", ()=>{ if (!doppio(rp, "Tocca ancora: " + bozzaImp.equipaggi.length + " moduli tornano al CCNL")) return; ricarica(); disegnaSetTurno(); });
   az.append(ag, rp); C.append(az);
-  if (errore) { const p = document.createElement("p"); p.className = "err"; p.setAttribute("role", "alert"); p.textContent = errore; C.append(p); p.scrollIntoView({block:"nearest"}); }
-}
-function salvaSetTurno(){
-  const b = bozzaImp, nomi = b.equipaggi.map(e=>(e.nome||"").trim());
-  if (nomi.some(x=>!x)) return disegnaSetTurno("Ogni modulo deve avere un nome.");
-  if (new Set(nomi.map(x=>x.toUpperCase())).size !== nomi.length) return disegnaSetTurno("Due moduli hanno lo stesso nome.");
-  for (const e of b.equipaggi) for (const fa of ["diurno","notturno"]) { const x = e[fa];
-    if (!x.lavoro || !x.fine || (x.condotta != null && !x.condotta) || (x.continua != null && !x.continua)) return disegnaSetTurno("Manca un orario in " + e.nome + " (" + fa + ").");
-    if (x.lavoro > x.fine) return disegnaSetTurno(e.nome + " " + fa + ": il lavoro massimo supera l'ora di fine servizio."); }
-  const n = impNorm(b); if (!n) return disegnaSetTurno("Valori non validi.");
-  impSalva(n); benvenuto = false; $("dSet").close(); msg("Impostazioni salvate sul telefono."); if (S && S.data && !modifica) salva(); renderTutto(); // in Modifica turno il giorno resta bozza: si salva col suo Salva
 }
 // (13/12 sera, Cesare) L: Impostazioni indennità. Elenco approvato da Cesare; i valori di partenza sono quelli del CCNL 22/05/2025.
 let bozzaInd = null;
@@ -1533,68 +1703,25 @@ const SET_IND = [
   ["Straordinario (art. 74)", [["strFerDiu","Feriale diurno","%"], ["strFerNot","Feriale notturno","%"], ["strFesDiu","Festivo o domenica, diurno","%"], ["strFesNot","Festivo o domenica, notturno","%"], ["notteDa","Fascia notte: dalle ore","h","Vale per straordinario e notturno"], ["notteA","Fascia notte: alle ore","h"]]],
   ["Notturno (art. 75)", [["notturno","Notturno","€/h","Ore nella fascia notte, sommate nel mese; oltre 30' = ora intera"], ["pernott","Pernottazione","€/g","Con assenza dalla residenza di notte, non con la trasferta"]]],
   ["Domenica e festivi (art. 76)", [["domenicale","Domenicale","€","Intero oltre la soglia, metà fino alla soglia"], ["sogliaDom","Soglia domenicale","h"], ["pasqua","Domenica di Pasqua","€"], ["festivoPct","Festivo orario","%","Della retribuzione oraria, per ogni ora nel festivo; si somma al domenicale"], ["festivi","Giorni festivi","testo","gg/mm separati da virgola; Pasquetta = lunedì dopo Pasqua"]]],
-  ["Turno e ticket", [["turno","Indennità di turno","€/g","Per giornata di presenza (art. 81 b)"], ["ticket","Ticket","€/turno"]]],
   ["Trasferta (art. 77)", [["trasferta","Trasferta","€/g","Turno oltre la soglia lunga"], ["sogliaTrasf","Soglia lunga","h"], ["forfait","Forfait","€","Turno oltre la soglia breve"], ["sogliaForf","Soglia breve","h"], ["pasto","Pasto, rimborso massimo","€","Non ancora usato"]]],
   ["Assenza dalla residenza (art. 77)", [["arSenza","Senza RFR","€/h"], ["arCon","Con RFR","€/h"], ["arNotte","Accompagnamento notte","€/h"], ["sogliaAR","Assenza minima","h"], ["arConfSenza","Confine/estero senza RFR","€/h","Non ancora usati (per ora niente scelta confine)"], ["arConfCon","Confine/estero con RFR","€/h"], ["arConfNotte","Confine/estero accompagnamento notte","€/h"]]],
+  ["Turno e ticket (art. 81)", [["turno","Indennità di turno","€/g","Per giornata di presenza (art. 81 b)"], ["ticket","Ticket","€/turno"]]],
   ["Ferie e mutua", [["oreAssenza","Ore per giorno","h","38/5 = 7,6 h"]]]];
 const numIt = v => String(Math.round(v*100)/100).replace(".", ",");
-function disegnaSetInd(errore){
-  const C = $("dSetC"); C.innerHTML = ""; const box = document.createElement("div"); box.className = "sI";
-  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Importi e soglie delle indennità. Valgono per tutti i giorni, anche quelli già svolti. Si salvano sul telefono e vanno anche in Esporta."; box.append(n);
-  // (13/12 sera) accordo aziendale: scelta, nome, esporta per i colleghi (si importa col tasto Importa file in fondo alla pagina)
-  const ha = document.createElement("h3"); ha.textContent = "Accordo aziendale"; box.append(ha);
-  const ra = document.createElement("div"); ra.className = "r tx"; const la = document.createElement("label"); la.htmlFor = "sI_acc"; la.textContent = "Importi di partenza";
-  const sa = document.createElement("small"); sa.textContent = "Carica il CCNL o un accordo: la retribuzione resta la tua"; la.append(sa);
-  const se = document.createElement("select"); se.id = "sI_acc"; const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Attuale: " + (bozzaInd.accordo || "CCNL"); se.append(o0);
-  Object.entries(ACCORDI).forEach(([k, x])=>{ const o = document.createElement("option"); o.value = k; o.textContent = "Carica " + x.nome; se.append(o); });
-  se.addEventListener("change", ()=>{ const x = ACCORDI[se.value]; if (!x) return; bozzaInd = conAccordo(bozzaInd, se.value, x.v); disegnaSetInd(); });
-  ra.append(la, se); box.append(ra);
-  const rn = document.createElement("div"); rn.className = "r tx"; const ln = document.createElement("label"); ln.htmlFor = "sI_accN"; ln.textContent = "Nome dell'accordo";
-  const inn = document.createElement("input"); inn.id = "sI_accN"; inn.type = "text"; inn.maxLength = 40; inn.value = bozzaInd.accordo || ""; inn.addEventListener("input", ()=>{ bozzaInd._accordo = inn.value; });
-  rn.append(ln, inn); box.append(rn);
-  const ea = document.createElement("div"); ea.className = "btns"; const be = document.createElement("button"); be.type = "button"; be.className = "sm"; be.textContent = "Esporta accordo per i colleghi";
-  be.addEventListener("click", esportaAccordo); ea.append(be); box.append(ea);
-  SET_IND.forEach(([tit, righe])=>{ const h3 = document.createElement("h3"); h3.textContent = tit; box.append(h3);
-    righe.forEach(([k, et, u, nota])=>{ const r = document.createElement("div"), id = "sI_" + k; r.className = "r" + (u === "testo" ? " tx" : "");
-      const l = document.createElement("label"); l.htmlFor = id; l.textContent = et; if (nota) { const s = document.createElement("small"); s.textContent = nota; l.append(s); }
-      const i = document.createElement("input"); i.id = id; i.dataset.k = k;
-      if (u === "testo") { i.type = "text"; i.value = bozzaInd.festivi.join(", "); i.addEventListener("input", ()=>{ bozzaInd._festivi = i.value; }); r.append(l, i); }
-      else { i.type = "text"; i.inputMode = "decimal"; i.value = numIt(bozzaInd[k]); i.addEventListener("input", ()=>{ bozzaInd["_" + k] = i.value; });
-        const sp = document.createElement("span"); sp.className = "u"; sp.textContent = u; r.append(l, i, sp); }
-      box.append(r); }); });
-  const az = document.createElement("div"); az.className = "btns"; const rp = document.createElement("button"); rp.type = "button"; rp.className = "sm"; rp.textContent = "Valori del CCNL";
-  rp.addEventListener("click", ()=>{ if (!doppio(rp, "Tocca ancora: rimetto i valori del CCNL")) return; bozzaInd = conAccordo(bozzaInd, "CCNL", {}); disegnaSetInd(); });
-  az.append(rp); box.append(az); C.append(box);
-  if (errore) { const p = document.createElement("p"); p.className = "err"; p.setAttribute("role", "alert"); p.textContent = errore; C.append(p); p.scrollIntoView({block:"nearest"}); }
-}
-function salvaSetInd(){
-  const b = bozzaInd, o = INDS_BASE(), et = {}; SET_IND.forEach(([, rr])=>rr.forEach(([k, e])=>{ et[k] = e; }));
-  for (const k of Object.keys(o)) { if (k === "versione" || k === "festivi" || k === "accordo") continue;
-    const raw = b["_" + k] != null ? b["_" + k] : String(b[k]); const v = Number(String(raw).trim().replace(/\s/g, "").replace(",", "."));
-    if (String(raw).trim() === "" ) { o[k] = 0; continue; }
-    if (!isFinite(v) || v < 0) return disegnaSetInd("Valore non valido: " + (et[k] || k) + ".");
-    o[k] = v; }
-  if (o.notteDa > 23 || o.notteA > 23) return disegnaSetInd("La fascia notte va scritta in ore da 0 a 23.");
-  if (!o.divOra) return disegnaSetInd("Il divisore orario non può essere 0.");
-  const ft = b._festivi != null ? b._festivi : b.festivi.join(","), fv = [];
-  for (const x of ft.split(/[,;]+/).map(s=>s.trim()).filter(Boolean)) {
-    if (/^pasquetta$/i.test(x)) { fv.push("Pasquetta"); continue; }
-    const mm = /^(\d{1,2})[\/.-](\d{1,2})$/.exec(x); if (!mm || +mm[1] < 1 || +mm[1] > 31 || +mm[2] < 1 || +mm[2] > 12) return disegnaSetInd("Giorno festivo non valido: " + x + " (scrivi gg/mm).");
-    fv.push(pad(+mm[1]) + "/" + pad(+mm[2])); }
-  o.festivi = fv; o.accordo = String(b._accordo != null ? b._accordo : b.accordo || "").trim().slice(0,40) || "Personalizzato"; indsSalva(o); $("dSet").close(); msg("Impostazioni indennità salvate sul telefono."); renderTutto();
-}
 function esportaAccordo(){ // solo importi e regole: niente retribuzione
   const v = {}; Object.entries(INDS).forEach(([k, x])=>{ if (!PERSONALI.includes(k) && !["versione","aggiornato","accordo"].includes(k)) v[k] = x; });
   const nome = INDS.accordo || "accordo", f = "accordo_" + nome.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".json";
-  condividi(f, new Blob([JSON.stringify({app:"ferroregistro-accordo", versione:1, nome, valori:v}, null, 1)], {type:"application/json"}), "application/json");
-  msg("Accordo esportato con gli importi salvati (non quelli ancora da salvare). Il collega lo carica con Importa file.");
+  // (14/12, Cesare) l'accordo porta anche la normativa: contratto, riposi, notti e moduli (i moduli valgono per lo stesso ruolo)
+  const normativa = {sezione:IMP.sezione, ruolo:IMP.ruolo, impresa:IMP.impresa, rsOre:IMP.rsOre, rsAnno:IMP.rsAnno, nottiAnno:IMP.nottiAnno, predefinito:IMP.predefinito, equipaggi:IMP.equipaggi};
+  condividi(f, new Blob([JSON.stringify({app:"ferroregistro-accordo", versione:2, nome, valori:v, normativa}, null, 1)], {type:"application/json"}), "application/json");
+  msg("Accordo esportato con le impostazioni salvate (non quelle ancora da salvare). Il collega lo carica con Importa accordo (ingranaggio).");
 }
-$("bSet").addEventListener("click", apriSet);
+$("bSet").addEventListener("click", ()=>apriSet());
 // (13/12 sera, Cesare) primo avvio di un collega: nessuna impostazione e nessun turno sul telefono = si apre il profilo.
 // Chiuso senza salvare: restano i valori predefiniti (merci, MEC3), salvati per non richiederlo a ogni apertura.
 $("dSet").addEventListener("close", ()=>{ if (!benvenuto) return; benvenuto = false; if (!localStorage.getItem(IMP_KEY)) impSalva(IMP); });
 if (!IN_CLAUDE) { try { if (!localStorage.getItem(IMP_KEY) && !Object.keys(localStorage).some(k=>k.startsWith("turno.v2.") || k.startsWith("turno.prog.")))
-  { benvenuto = true; setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriSet(); }, 400); } } catch(e) {} }
+  { benvenuto = true; setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriSet("n:profilo"); }, 400); } } catch(e) {} }
 $("bSetX").addEventListener("click", ()=>$("dSet").close());
 
 // (13/12, Cesare) SCHEDA MESE: tutti i giorni del mese a colpo d'occhio, si cambia mese con ‹ ›.
@@ -1625,7 +1752,7 @@ function caricaMeseDb(mese){ // solo su claude.ai: i giorni stanno nell'archivio
   Promise.all(Array.from({length:n}, (_, i)=>{ const k = mese + "-" + pad(i+1); MD[k] = MD[k] || {};
     return Promise.all([db.collection("servizi").doc(k).get().then(x=>{ if (x.exists) MD[k].s = x.data(); }).catch(()=>{}),
                         db.collection("turni").doc(k).get().then(x=>{ if (x.exists) MD[k].p = x.data(); }).catch(()=>{})]); }))
-    .then(()=>{ if (location.hash === "#mese" && meseV === mese) renderMese(); });
+    .then(()=>{ if (location.hash === "#mese" && meseV === mese) renderMese(); else if (location.hash === "#anno" && annoV === mese.slice(0,4)) renderAnno(); });
 }
 const ICO_FESTA = '<svg class="fe" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.4L12 16.4l-5.8 3.4 1.6-6.4-5-4.3 6.6-.5z"/></svg>';
 const nomeAss = a => a === "ferie" ? "Ferie" : "Mutua";
@@ -1634,42 +1761,144 @@ function smontoDi(k){ // turno del giorno prima che finisce dopo la mezzanotte d
   const [y, m, g] = k.split("-").map(Number), ieri = new Date(y, m-1, g-1), kI = ieri.getFullYear() + "-" + pad(ieri.getMonth()+1) + "-" + pad(ieri.getDate()), iI = giornoInfo(kI);
   return iI && iI.fin && stessoG(iI.fin, new Date(y, m-1, g)) && iI.fin > new Date(y, m-1, g) ? iI : null;
 }
+// (14/12, Cesare) dati di più giorni per Mese e Anno: ogni turno come intervallo (inizio-fine). Per i turni conclusi gli orari effettivi, per gli altri i programmati.
+// Ferie e mutua occupano tutto il giorno (non sono riposo). Interpretazione di Claude: l'intervallo tra un turno e un giorno di ferie/mutua conta solo fino a quel giorno.
+const kDi = d => d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+const d0Di = k => { const [y, m, g] = k.split("-").map(Number); return new Date(y, m-1, g); };
+const kPiu = (k, n) => { const d = d0Di(k); d.setDate(d.getDate() + n); return kDi(d); };
+const concT = T => !!T && !T.assenza && Array.isArray(T.seq) && T.seq.length > 0 && (!!T.chiuso || T.seq.every(a=>a.stato==="fatta"));
+function bloccoDi(k){ // {k, ini, fin (per riposi e notti), pIni, pFin (programmati, per il calendario), ass, conc}
+  const info = giornoInfo(k); if (!info) return null;
+  if (info.assenza) { const a = d0Di(k), b = new Date(a); b.setDate(b.getDate()+1); return {k, ini:a, fin:b, pIni:a, pFin:b, ass:info.assenza}; }
+  const {s} = giornoDati(k), conc = concT(s); let ini = info.ini, fin = info.fin;
+  if (conc) { let i = null, f = null; for (const a of s.seq) { const x = D(a.inizio), y = D(a.fine); if (x && (!i || x < i)) i = x; if (y && (!f || y > f)) f = y; } if (i && f && f > i) { ini = i; fin = f; } }
+  if (!ini || !fin || fin <= ini) return null;
+  return {k, ini, fin, pIni: info.ini || ini, pFin: info.fin || fin, conc, codice: info.codice};
+}
+function blocchi(k0, k1){ const out = []; for (let k = k0; k <= k1; k = kPiu(k, 1)) { const b = bloccoDi(k); if (b) out.push(b); } return out.sort((a, b)=>a.ini - b.ini); }
+// RFR tra due turni (Cesare 14/12): collegamento fatto a mano (pressione lunga, "Collega con RFR"). Si salva a parte (turno.rfr) e va in Esporta.
+// Se uno dei due turni sparisce (Togli, svuotato, ferie/mutua) il collegamento si cancella con lui.
+const RFR_KEY = "turno.rfr";
+let RFR = (()=>{ try { const v = JSON.parse(localStorage.getItem(RFR_KEY)||"[]"); return Array.isArray(v) ? v.filter(x=>Array.isArray(x) && x.length===2) : []; } catch(e) { return []; } })();
+const rfrSalva = () => { try { localStorage.setItem(RFR_KEY, JSON.stringify(RFR)); } catch(e) {} };
+let rfrSel = null, rfrCand = null;
+function rfrValidi(){
+  const ok = RFR.filter(([a, b])=>{ const x = giornoInfo(a), y = giornoInfo(b); return x && y && !x.assenza && !y.assenza; });
+  if (ok.length !== RFR.length && !IN_CLAUDE) { RFR = ok; rfrSalva(); } // su claude.ai i giorni arrivano dall'archivio un po' dopo: lì non si cancella niente
+  return ok; }
+const rfrDi = k => RFR.find(([a, b])=>a===k || b===k);
+function rfrCollega(k1, k2){
+  const b1 = bloccoDi(k1), b2 = bloccoDi(k2); if (!b1 || !b2 || b1.ass || b2.ass || k1 === k2) return false;
+  const [A, B] = b1.ini < b2.ini ? [b1, b2] : [b2, b1]; if (B.ini <= A.fin) return false;
+  RFR = RFR.filter(([a, b])=>a !== A.k && b !== B.k); RFR.push([A.k, B.k]); rfrSalva(); return true; }
+// intervalli tra turni consecutivi: RFR (collegati) e RS (almeno IMP.rsOre ore). Oltre 7 giorni senza turni = dati mancanti, non si conta.
+function intervalli(blk){
+  const out = [], soglia = IMP.rsOre*3600000, lk = new Set(rfrValidi().map(([a, b])=>a + "|" + b)); let A = null;
+  for (const B of blk) { if (A && B.ini > A.fin) { const ms = B.ini - A.fin, rfr = !A.ass && !B.ass && lk.has(A.k + "|" + B.k), rs = !rfr && ms >= soglia && ms <= 7*24*3600000;
+      if (rfr || rs) out.push({da:A.fin, a:B.ini, ore:ms/3600000, rfr, rs, A, B}); }
+    if (!A || B.fin > A.fin) A = B; }
+  return out; }
+// servizio notturno (1.9): turno che tocca la fascia 0-5
+function notturno(b){ if (b.ass) return false; const g = new Date(b.ini); g.setHours(0,0,0,0);
+  for (; g < b.fin; g.setDate(g.getDate()+1)) { const c = new Date(g); c.setHours(5); if (sovrap(b.ini, b.fin, g, c) > 0) return true; } return false; }
+const oreIt = h => (Math.round(h*10)/10).toLocaleString("it-IT") + " h";
+
+// TORTA delle attività (Cesare 14/12): solo turni conclusi (niente in corso né futuri). Doppio tocco = ore, minuti, percentuale.
+const TORTA_G = [["treno","Condotta treno","#2E6FB7"],["loco","Accessorie locomotiva","#8FB8E0"],["scorta","Scorta","#3F8F99"],["brief","Briefing/debriefing","#b5bcc9"],["attesa","Attesa e soste","#6f7d91"],
+  ["pausa","Pausa","#F3E3A1"],["auto","Auto","#9a9a9a"],["vettura","Vettura","#c07fd6"],["aula","Scuola/ufficio","#c9a26b"]];
+const TORTA_U = ["ore","minuti","%"];
+let tortaU = (()=>{ try { return TORTA_U.includes(localStorage.getItem("turno.tortaU")) ? localStorage.getItem("turno.tortaU") : "ore"; } catch(e) { return "ore"; } })();
+function minutiAttivita(keys){ const m = {}; let n = 0;
+  keys.forEach(k=>{ const {s} = giornoDati(k); if (!concT(s)) return; n++;
+    s.seq.forEach(a=>{ const i = D(a.inizio), f = D(a.fine); if (!i || !f || f <= i) return; const g = gruppo(a.tipo); m[g] = (m[g]||0) + (f - i)/M; }); });
+  return {m, n}; }
+function torta(el, keys, quando){
+  el.textContent = ""; el._keys = keys; el._quando = quando; const {m, n} = minutiAttivita(keys), tot = Object.values(m).reduce((a, b)=>a + b, 0);
+  if (!tot) { const p = document.createElement("p"); p.className = "vuota"; p.textContent = "Nessun turno concluso " + quando + "."; el.append(p); return; }
+  const fmt = v => tortaU === "minuti" ? Math.round(v) + "'" : tortaU === "%" ? (Math.round(v/tot*1000)/10).toLocaleString("it-IT") + " %" : oreMin(Math.round(v));
+  const R = 60, r = 36, c = 66; let ang = -Math.PI/2, svg = `<svg viewBox="0 0 132 132" role="img" aria-label="Attività ${quando}">`;
+  const voci = TORTA_G.filter(([g])=>m[g] > 0);
+  voci.forEach(([g, , col])=>{ const a = m[g]/tot*2*Math.PI;
+    if (a >= 2*Math.PI - 1e-6) svg += `<circle cx="${c}" cy="${c}" r="${(R+r)/2}" fill="none" stroke="${col}" stroke-width="${R-r}"/>`;
+    else { const p = (rr, t) => (c + rr*Math.cos(t)).toFixed(2) + " " + (c + rr*Math.sin(t)).toFixed(2), l = a > Math.PI ? 1 : 0;
+      svg += `<path d="M${p(R, ang)} A${R} ${R} 0 ${l} 1 ${p(R, ang + a)} L${p(r, ang + a)} A${r} ${r} 0 ${l} 0 ${p(r, ang)}Z" fill="${col}" stroke="#111413" stroke-width="1"/>`; }
+    ang += a; });
+  svg += `<text x="${c}" y="${c-2}" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">${tortaU === "%" ? "100 %" : fmt(tot)}</text><text x="${c}" y="${c+14}" text-anchor="middle" fill="#93a097" font-size="10.5">${n} ${n===1 ? "turno" : "turni"}</text></svg>`;
+  el.insertAdjacentHTML("beforeend", svg); const ul = document.createElement("ul");
+  voci.sort((a, b)=>m[b[0]] - m[a[0]]).forEach(([g, nome, col])=>{ const li = document.createElement("li"); li.innerHTML = `<i style="background:${col}"></i>`; const sp = document.createElement("span"); sp.textContent = nome; const b = document.createElement("b"); b.textContent = fmt(m[g]); li.append(sp, b); ul.append(li); });
+  const tu = document.createElement("span"); tu.className = "tu"; tu.textContent = "Doppio tocco: ore, minuti, percentuale"; ul.append(tu); el.append(ul);
+}
+function tortaTocchi(el){ let t0 = 0; el.addEventListener("click", ()=>{ const t = Date.now(); if (t - t0 < 400) { t0 = 0; tortaU = TORTA_U[(TORTA_U.indexOf(tortaU) + 1) % 3];
+  try { localStorage.setItem("turno.tortaU", tortaU); } catch(e) {} document.querySelectorAll(".torta").forEach(x=>{ if (x._keys) torta(x, x._keys, x._quando); }); } else t0 = t; }); }
+tortaTocchi($("mTorta")); tortaTocchi($("yTorta"));
+
+// fasce RS (verde) e RFR (viola) nelle caselle del Mese: all'ora esatta, attraverso i giorni; ogni giorno solare tutto dentro un RS si colora di verde chiaro
+function fasce(cella, k, iv){
+  const g0 = d0Di(k), g1 = new Date(g0); g1.setDate(g1.getDate()+1); let box = null, pieno = false;
+  iv.forEach(x=>{ const a = Math.max(x.da, g0), b = Math.min(x.a, g1); if (b <= a) return; if (x.rs && x.da <= g0 && x.a >= g1) pieno = true;
+    if (x.rfr && stessoG(x.da, x.a) && stessoG(x.da, g0) && cella.classList.contains("split")) return; // stesso giorno: la riga viola sta tra le due metà
+    if (!box) { box = document.createElement("span"); box.className = "bds"; box.setAttribute("aria-hidden", "true"); cella.append(box); }
+    const s = document.createElement("i"); s.className = "bd " + (x.rfr ? "rfr" : "rs"); s.style.left = ((a - g0)/864e5*100) + "%"; s.style.width = ((b - a)/864e5*100) + "%";
+    if (!x._et && ((b - a) >= 864e5*0.35 || x.a <= g1)) { s.textContent = (x.rfr ? "RFR " : "RS ") + Math.round(x.ore) + "h"; x._et = true; }
+    box.append(s); });
+  return pieno;
+}
 function renderMese(){
   if (!meseV) meseV = (S && S.data || oggi()).slice(0,7);
   const [y, m] = meseV.split("-").map(Number), n = new Date(y, m, 0).getDate(), primo = (new Date(y, m-1, 1).getDay() + 6) % 7; // lunedì = 0
-  caricaMeseDb(meseV);
+  caricaMeseDb(meseV); const kP = meseV + "-01", kU = meseV + "-" + pad(n);
   $("mTit").textContent = MESI[m-1] + " " + y;
   const IM = meseInd ? indMese(meseV) : null;
+  const BL = blocchi(kPiu(kP, -10), kPiu(kU, 10)), IV = meseInd ? [] : intervalli(BL);
   const gr = $("mGr"); gr.textContent = "";
   ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach((w,i)=>{ const d = document.createElement("div"); d.className = "wd" + (i===6 ? " dom" : ""); d.textContent = w; d.setAttribute("role","columnheader"); gr.append(d); });
   for (let i = 0; i < primo; i++) { const v = document.createElement("div"); v.className = "mG fuori"; gr.append(v); }
   let nLav = 0, nFe = 0, nMu = 0, minTot = 0; const td = oggi();
   for (let g = 1; g <= n; g++) {
-    const k = meseV + "-" + pad(g), info = giornoInfo(k), dow = (primo + g - 1) % 7, fes = eFestivo(new Date(y, m-1, g));
-    const smo = info ? null : smontoDi(k), cl = info ? (info.assenza ? " " + info.assenza : " lav") : smo ? " smo" : "";
-    const b = document.createElement("button"); b.type = "button"; b.className = "mG" + (dow===6 ? " dom" : "") + (fes ? " fes" : "") + cl + (k===td ? " oggi" : "") + (selMese===k ? " sel" : "");
+    const k = meseV + "-" + pad(g), g0 = d0Di(k), g1 = new Date(y, m-1, g+1), dow = (primo + g - 1) % 7, fes = eFestivo(g0);
+    // ogni turno sta nel giorno in cui inizia; due turni che iniziano lo stesso giorno (RFR corto) dividono la casella in due metà (Cesare 14/12)
+    const ass = BL.find(b=>b.ass && b.k===k), tur = ass ? [] : BL.filter(b=>!b.ass && b.pIni >= g0 && b.pIni < g1).slice(0, 2);
+    const smo = !ass && !tur.length ? BL.find(b=>!b.ass && b.pIni < g0 && b.pFin > g0) : null;
+    const chiavi = tur.length ? tur.map(b=>b.k) : [k];
+    const cl = ass ? " " + ass.ass : tur.length === 2 ? " split" : tur.length ? " lav" : smo ? " smo" : "";
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "mG" + (dow===6 ? " dom" : "") + (fes ? " fes" : "") + cl + (k===td ? " oggi" : "") + (tur.length < 2 && chiavi.includes(selMese) ? " sel" : "") + (tur.length < 2 && (chiavi.includes(rfrSel) || chiavi.includes(rfrCand)) ? " rfrA" : "");
     const nn = document.createElement("span"); nn.className = "n"; nn.textContent = g; b.append(nn);
     if (fes) b.insertAdjacentHTML("beforeend", ICO_FESTA);
     let et = giornoIt(k) + (fes ? ", festivo" : "");
-    const riga = (cls, t) => { const s = document.createElement("span"); s.className = cls; s.textContent = t; b.append(s); };
-    if (info && info.assenza) { info.assenza === "ferie" ? nFe++ : nMu++; riga("sm", nomeAss(info.assenza)); if (!meseInd) riga("o f", oreMin(Math.round(INDS.oreAssenza*60))); et += ": " + nomeAss(info.assenza); }
-    else if (meseInd) { const x = IM.giorni[k]; if (x) { riga("o", x.tot.toFixed(2).replace(".", ",")); et += ": indennità " + eur(x.tot); } else if (info) et += ": turno"; else et += smo ? ": smonto notte" : ": nessun turno"; }
-    else if (info) { nLav++;
-      if (info.ini && info.fin) { minTot += (info.fin - info.ini)/M; riga("o", hm(info.ini)); riga("o f", hm(info.fin)); et += ": turno " + hm(info.ini) + "-" + hm(info.fin); } else et += ": turno";
-      if (info.codice) b.title = info.codice; }
-    else if (smo) { riga("sm", "Smonto notte"); riga("o f", hm(smo.fin)); et += ": smonto notte fino alle " + hm(smo.fin); }
+    const riga = (cls, t) => { const s = document.createElement("span"); s.className = cls; s.textContent = t; b.append(s); return s; };
+    if (ass) { ass.ass === "ferie" ? nFe++ : nMu++; riga("sm", nomeAss(ass.ass)); if (!meseInd) riga("o f", oreMin(Math.round(INDS.oreAssenza*60))); et += ": " + nomeAss(ass.ass); }
+    else if (tur.length === 2) { // casella divisa: turno 1 sopra, riga viola RFR (se collegati), turno 2 sotto
+      tur.forEach((t, i)=>{ nLav++; minTot += (t.pFin - t.pIni)/M; const x = meseInd ? IM.giorni[t.k] : null;
+        const h = riga("hf" + (t.k===selMese ? " sel" : "") + (t.k===rfrSel || t.k===rfrCand ? " rfrA" : ""), meseInd ? (x ? x.tot.toFixed(2).replace(".", ",") : "—") : hm(t.pIni)); if (!meseInd) { const f = document.createElement("span"); f.className = "f"; f.textContent = hm(t.pFin); h.append(f); } h.dataset.k = t.k;
+        if (i === 0 && !meseInd) { const lk = RFR.some(([a, z])=>a===tur[0].k && z===tur[1].k); if (lk) riga("rl", "RFR"); else riga("rl", "").style.background = "transparent"; } });
+      et += ": due turni, " + tur.map(t=>hm(t.pIni) + "-" + hm(t.pFin)).join(" e "); }
+    else if (meseInd) { const x = tur.length ? IM.giorni[tur[0].k] : null; if (x) { riga("o", x.tot.toFixed(2).replace(".", ",")); et += ": indennità " + eur(x.tot); } else if (tur.length) et += ": turno"; else et += smo ? ": smonto notte" : ": nessun turno"; }
+    else if (tur.length) { const t = tur[0]; nLav++; minTot += (t.pFin - t.pIni)/M; riga("o", hm(t.pIni)); riga("o f", hm(t.pFin)); et += ": turno " + hm(t.pIni) + "-" + hm(t.pFin); if (t.codice) b.title = t.codice; }
+    else if (smo) { const s = document.createElement("span"); s.className = "smT"; s.innerHTML = "<b>SM</b>"; s.append(document.createTextNode(hm(smo.pFin))); b.append(s); et += ": smonto notte fino alle " + hm(smo.pFin); }
     else et += ": nessun turno";
+    if (!meseInd && fasce(b, k, IV) && !cl) { b.classList.add("rsg"); et += ", riposo settimanale"; }
     b.setAttribute("aria-label", et);
-    premiLungo(b, ()=>apriGiorno(k), ()=>{ // (13/12 sera, Cesare) doppio tocco: apre il turno, o in modalità indennità l'indennità di quel turno
-      const t = Date.now(), doppioT = ultimoTocco.k === k && t - ultimoTocco.t < 450; ultimoTocco = doppioT ? {k:null, t:0} : {k, t};
-      if (doppioT) { if (meseInd) { selMese = k; $("dd").value = k; location.hash = "indennita"; if (!S || S.data !== k) carica(k); else renderTutto(); } else vaiTurno(k); return; }
-      selMese = k; if (!S || S.data !== k) { $("dd").value = k; carica(k); } else renderMese(); });
+    const chiave = e => { const h = e && e.target && e.target.closest && e.target.closest(".hf"); return h ? h.dataset.k : tur.length === 2 && e && e.clientY != null ? (e.clientY - b.getBoundingClientRect().top < b.offsetHeight/2 ? tur[0].k : tur[1].k) : chiavi[0]; };
+    premiLungo(b, e=>{ const kk = chiave(e);
+      if (rfrSel) { if (kk === rfrSel) { rfrSel = rfrCand = null; renderMese(); return; } // tenere premuto il secondo turno conferma il collegamento
+        if (rfrCollega(rfrSel, kk)) msg("Collegati con RFR: " + giornoIt(rfrSel) + " e " + giornoIt(kk) + "."); else msg("Non posso collegare: servono due turni, il secondo dopo la fine del primo.");
+        rfrSel = rfrCand = null; renderMese(); return; }
+      apriGiorno(kk); }, e=>{ // tocco; (13/12 sera, Cesare) doppio tocco: apre il turno, o in modalità indennità l'indennità di quel turno
+      const kk = chiave(e);
+      if (rfrSel) { if (kk !== rfrSel && giornoInfo(kk) && !giornoInfo(kk).assenza) rfrCand = kk; renderMese(); return; }
+      const t = Date.now(), doppioT = ultimoTocco.k === kk && t - ultimoTocco.t < 450; ultimoTocco = doppioT ? {k:null, t:0} : {k:kk, t};
+      if (doppioT) { if (meseInd) { selMese = kk; $("dd").value = kk; location.hash = "indennita"; if (!S || S.data !== kk) carica(kk); else renderTutto(); } else vaiTurno(kk); return; }
+      selMese = kk; if (!S || S.data !== kk) { $("dd").value = kk; carica(kk); } else renderMese(); });
     gr.append(b);
   }
+  // collegamento RFR in corso
+  const bd = $("mBand"); bd.hidden = !rfrSel;
+  if (rfrSel) $("mBandT").textContent = "RFR dopo il turno di " + giornoIt(rfrSel) + ": tocca il secondo turno, poi tienilo premuto per collegarli." + (rfrCand ? " Scelto: " + giornoIt(rfrCand) + "." : "");
   // giorno selezionato (G)
-  const ks = selMese && selMese.startsWith(meseV) ? selMese : null, iS = ks ? giornoInfo(ks) : null, sS = ks && !iS ? smontoDi(ks) : null;
+  const ks = selMese && selMese.startsWith(meseV) ? selMese : null, iS = ks ? giornoInfo(ks) : null, sS = ks && !iS ? smontoDi(ks) : null, lk = ks && rfrDi(ks);
   $("mSel").innerHTML = ""; if (ks) { const b = document.createElement("b"); b.textContent = giornoIt(ks); $("mSel").append(b, document.createTextNode(": " +
-    (iS && iS.assenza ? nomeAss(iS.assenza) : iS ? "turno " + (iS.ini ? hm(iS.ini) + "-" + hm(iS.fin) : "") + (iS.codice ? " · " + iS.codice : "") + ". Il tasto Turno lo apre." : sS ? "smonto notte fino alle " + hm(sS.fin) : "nessun turno") +
+    (iS && iS.assenza ? nomeAss(iS.assenza) : iS ? "turno " + (iS.ini ? hm(iS.ini) + "-" + hm(iS.fin) : "") + (iS.codice ? " · " + iS.codice : "") + (lk ? " · RFR " + (lk[0]===ks ? "dopo" : "prima") : "") + ". Il tasto Turno lo apre." : sS ? "smonto notte fino alle " + hm(sS.fin) : "nessun turno") +
     (meseInd && IM.giorni[ks] ? " Indennità " + eur(IM.giorni[ks].tot) + "." : ""))); }
   $("mOrari").hidden = meseInd; $("mInd").hidden = !meseInd;
   if (meseInd) { const t = IM.tot;
@@ -1679,19 +1908,22 @@ function renderMese(){
       turno: t.n + " GG", trasferta: t.gT ? t.gT + " GG" : "", assenza: t.gA ? t.gA + " GG" : "", straord: t.strM ? oreMin(t.strM) + " h" : ""});
     $("iK2").textContent = t.n ? "Più ticket " + eur(t.ticket) + " (non entra nel netto)." + notaBase(t) : "";
     $("iN2").textContent = "Importi in € dei turni svolti (per il giorno scelto anche la stima). Notturno e assenza dalla residenza: ore sommate nel mese, frazioni oltre 30' a ora intera.";
-    $("mHint").textContent = "Indennità del mese: tieni premuto il tasto Mese (o usa Indietro) per tornare agli orari. Importi e soglie nell'ingranaggio.";
+    $("mHint").textContent = "Indennità del mese: tieni premuto il tasto Mese (o usa Indietro) per tornare agli orari. Importi e soglie nell'ingranaggio (Retributiva).";
   } else {
+    const nRs = IV.filter(x=>x.rs && x.a > d0Di(kP) && x.da < new Date(y, m, 1)).length;
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
-      (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "");
-    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#1b2a6e"></i>smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span><i style="background:#8a2820"></i>mutua</span><span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
-    $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare o inserire il turno, ferie o mutua. Tieni premuto il tasto Mese per le indennità del mese.";
+      (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
+    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:linear-gradient(#1b2a6e 0 50%,#2a3856 50%)"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span><i style="background:#8a2820"></i>mutua</span>' +
+      '<span><i style="background:#3fae5f"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h)</span><span><i style="background:#2c5a3a;border:1px solid #4f9a63"></i>giorno intero di RS</span><span><i style="background:#8e44d6"></i>RFR</span><span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
+    torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
+    $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare o inserire il turno, ferie o mutua, o collegare due turni con un RFR. Tieni premuto il tasto Mese per le indennità del mese.";
   }
 }
 // pressione lunga (H, O): dopo 550 ms parte lunga(); un tocco breve fa tocco(). Il click che segue una pressione lunga viene ignorato.
 function premiLungo(el, lunga, tocco){
   let tm = null, x0 = 0, y0 = 0, fatta = false;
   el.addEventListener("pointerdown", e=>{ fatta = false; x0 = e.clientX; y0 = e.clientY; clearTimeout(tm);
-    tm = setTimeout(()=>{ fatta = true; try { navigator.vibrate && navigator.vibrate(30); } catch(_) {} lunga(); }, 550); });
+    tm = setTimeout(()=>{ fatta = true; try { navigator.vibrate && navigator.vibrate(30); } catch(_) {} lunga(e); }, 550); });
   el.addEventListener("pointermove", e=>{ if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) clearTimeout(tm); });
   ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev, ()=>clearTimeout(tm)));
   el.addEventListener("contextmenu", e=>e.preventDefault());
@@ -1720,10 +1952,14 @@ function apriGiorno(k){
   if (!info) voce("Inserisci turno", "Apre questo giorno vuoto in modifica per scrivere le attività", ()=>vaiTurno(k, true));
   if (info && info.assenza) voce("Togli " + nomeAss(info.assenza).toLowerCase(), "Il giorno torna com'era prima", ()=>setAssenza(k, null), "stop");
   if (!(info && info.assenza === "ferie")) voce("Ferie", "Giorno di ferie: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "ferie"));
+  if (info && !info.assenza) { const lk = rfrDi(k); // (14/12, Cesare) RFR tra due turni, collegati a mano
+    if (lk) voce("Scollega RFR", "Toglie il riposo fuori residenza tra " + giornoIt(lk[0]) + " e " + giornoIt(lk[1]), ()=>{ RFR = RFR.filter(x=>x!==lk); rfrSalva(); chiudiGio(); renderMese(); });
+    else voce("Collega con RFR", "Poi tocca il secondo turno e tienilo premuto per confermare", ()=>{ rfrSel = k; rfrCand = null; chiudiGio(); renderMese(); }); }
   if (!(info && info.assenza === "mutua")) voce("Mutua", "Giorno di malattia: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "mutua"));
   renderMese(); const d = $("dGio"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
 $("bGioX").addEventListener("click", chiudiGio);
+$("mBandX").addEventListener("click", ()=>{ rfrSel = rfrCand = null; renderMese(); });
 const cambiaMese = d => { const [y, m] = (meseV || oggi().slice(0,7)).split("-").map(Number), x = new Date(y, m-1+d, 1); meseV = x.getFullYear() + "-" + pad(x.getMonth()+1); renderMese(); };
 $("mPrev").addEventListener("click", ()=>cambiaMese(-1)); $("mNext").addEventListener("click", ()=>cambiaMese(1));
 $("mOggi").addEventListener("click", ()=>{ meseV = oggi().slice(0,7); renderMese(); });
@@ -1731,12 +1967,118 @@ $("mOggi").addEventListener("click", ()=>{ meseV = oggi().slice(0,7); renderMese
 premiLungo($("tM"), ()=>{ meseInd = !(location.hash === "#mese" && meseInd); meseV = (S && S.data || oggi()).slice(0,7); if (location.hash !== "#mese") location.hash = "mese"; else renderTutto(); },
   ()=>{ meseInd = false; meseV = (S && S.data || oggi()).slice(0,7); if (location.hash === "#mese") renderTutto(); });
 // F e O: il tasto Indietro di Android (nativo.js) chiede prima alla pagina
-window.indietroApp = () => { if (location.hash === "#mese" && meseInd) { meseInd = false; renderTutto(); return true; } return false; };
+window.indietroApp = () => { if (location.hash === "#mese" && rfrSel) { rfrSel = rfrCand = null; renderTutto(); return true; }
+  if (location.hash === "#mese" && meseInd) { meseInd = false; renderTutto(); return true; }
+  if (location.hash === "#anno" && annoInd) { annoInd = false; renderTutto(); return true; }
+  if (location.hash === "#anno") { location.replace(location.pathname + location.search + "#mese"); return true; } // (14/12) dall'Anno si torna al Mese
+  return false; };
 // scorrere col dito a destra/sinistra cambia mese
 (()=>{ let x0 = null, y0 = null; const gr = $("mGr");
   gr.addEventListener("touchstart", e=>{ const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive:true});
   gr.addEventListener("touchend", e=>{ if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2*Math.abs(dy)) cambiaMese(dx < 0 ? 1 : -1); }, {passive:true}); })();
+// (14/12, Cesare) SCHEDA ANNO (tasto a sinistra di Mese). Tocco: 12 mesi con le ore lavorate, torta delle attività dell'anno, servizi notturni cumulati
+// con proiezione e limite (rosso), ore di riposo settimanale cumulate con proiezione e obiettivo (verde), contatore RS. Pressione lunga: "Indennità anno".
+// Sempre anno solare (1/1-31/12). Fatti = turni conclusi o già passati; programmati = quelli futuri già caricati; proiezione = stesso ritmo dal primo dato dell'anno.
+var annoV = null, annoInd = false;
+function grafico(el, o){ // o: {y, punti:[{t, v, fatto}], lim, col, etLim, u}
+  const W = 340, H = 190, L = 34, R = 10, T = 12, B = 22, x0 = new Date(o.y, 0, 1), x1 = new Date(o.y + 1, 0, 1);
+  const X = t => L + (t - x0)/(x1 - x0)*(W - L - R);
+  const P = o.punti, ult = P.length ? P[P.length-1] : null, inizio = o.da;
+  let proj = null, rate = 0;
+  if (ult && inizio && ult.t - inizio >= 14*864e5 && ult.t < x1) { rate = ult.v/(ult.t - inizio); proj = ult.v + rate*(x1 - ult.t); }
+  const yMax = Math.max(o.lim || 0, proj || 0, ult ? ult.v : 0, 1)*1.1, Y = v => T + (1 - v/yMax)*(H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">`;
+  for (let mm = 0; mm < 12; mm++) { const t = new Date(o.y, mm, 1), xx = X(t); s += `<line x1="${xx}" y1="${T}" x2="${xx}" y2="${H-B}" stroke="#2a322e"/><text x="${xx + (X(new Date(o.y, mm+1, 1)) - xx)/2}" y="${H-6}" fill="#93a097" font-size="10" text-anchor="middle">${"GFMAMGLASOND"[mm]}</text>`; }
+  const passo = [1,2,5,10,20,25,50,100,200,250,500,1000].find(p=>yMax/p <= 5) || 2000;
+  for (let v = 0; v <= yMax; v += passo) s += `<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#222a26"/><text x="${L-4}" y="${Y(v)+3.5}" fill="#93a097" font-size="10" text-anchor="end">${v.toLocaleString("it-IT")}</text>`;
+  if (o.lim) s += `<line x1="${L}" y1="${Y(o.lim)}" x2="${W-R}" y2="${Y(o.lim)}" stroke="${o.col}" stroke-width="2"/><text x="${L+4}" y="${Y(o.lim)-4}" fill="${o.col}" font-size="11" font-weight="700">${o.etLim}</text>`;
+  const linea = (pp, stile) => pp.length > 1 ? `<polyline fill="none" points="${pp.map(p=>X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ")}" ${stile}/>` : "";
+  const scala = pp => { const out = []; pp.forEach((p, i)=>{ if (i) out.push({t:p.t, v:pp[i-1].v}); out.push(p); }); return out; }; // a gradini
+  const base = inizio ? [{t:inizio, v:0}] : [], fatti = base.concat(P.filter(p=>p.fatto)), lf = fatti.length ? fatti[fatti.length-1] : null;
+  s += linea(scala(fatti), 'stroke="#ffc400" stroke-width="2.4"');
+  if (P.some(p=>!p.fatto)) s += linea(scala((lf ? [lf] : base).concat(P.filter(p=>!p.fatto))), 'stroke="#ffc400" stroke-width="2" stroke-dasharray="5 4" opacity=".75"');
+  if (proj != null) s += linea([ult, {t:x1, v:proj}], 'stroke="#cfd6cc" stroke-width="1.6" stroke-dasharray="2 4"');
+  const ora = new Date(); if (ora >= x0 && ora < x1) s += `<line x1="${X(ora)}" y1="${T}" x2="${X(ora)}" y2="${H-B}" stroke="#93a097" stroke-dasharray="1 3"/>`;
+  s += "</svg>"; el.innerHTML = s;
+  // quando si passa la linea (reale, programmata o in proiezione)
+  let quando = null, come = "";
+  const pas = P.find(p=>p.v >= o.lim); if (o.lim && pas) { quando = pas.t; come = pas.fatto ? "fatto" : "prog"; }
+  else if (o.lim && proj != null && proj >= o.lim && rate > 0) { quando = new Date(ult.t.getTime() + (o.lim - ult.v)/rate); come = "proiez"; }
+  const anno = rate && inizio && inizio - x0 > 14*864e5 ? rate*(x1 - x0) : null; // dati solo da metà anno: a quel ritmo, su un anno intero
+  return {proj, quando, come, ult, anno};
+}
+const dataBreve = d => pad(d.getDate()) + "/" + pad(d.getMonth()+1);
+// dati solo da una parte dell'anno: il giudizio si dà sul ritmo esteso a un anno intero (sopra il limite = rosso; obiettivo raggiunto = verde)
+const suAnno = (r, f, lim, obiettivo) => r.anno == null ? "" : " A questo ritmo, su un anno intero: <span class=\"" + ((r.anno >= lim) === !!obiettivo ? "good" : "bad") + "\"><b>" + f(r.anno) + "</b></span>.";
+function renderAnno(){
+  if (!annoV) annoV = (S && S.data || oggi()).slice(0,4);
+  const y = +annoV, kP = y + "-01-01", kU = y + "-12-31", ora = new Date(); $("yTit").textContent = y;
+  for (let mm = 1; mm <= 12; mm++) caricaMeseDb(y + "-" + pad(mm));
+  $("yOrari").hidden = annoInd; $("yInd").hidden = !annoInd;
+  const gr = $("yGr"), mi = $("yMI"); gr.textContent = ""; mi.textContent = "";
+  const curM = oggi().slice(0,7);
+  if (annoInd) { // INDENNITÀ ANNO: somma delle indennità mensili
+    const tot = {v:zeroV(), tot:0, ticket:0, n:0}, mesi = []; let max = 0;
+    for (let mm = 1; mm <= 12; mm++) { const r = indMese(y + "-" + pad(mm)).tot; mesi.push(r); max = Math.max(max, r.tot); tot.tot += r.tot; tot.ticket += r.ticket; tot.n += r.n; VOCI.forEach(([k])=>{ tot.v[k] += r.v[k]; }); }
+    Object.keys(tot.v).forEach(k=>{ tot.v[k] = r2(tot.v[k]); });
+    mesi.forEach((r, i)=>{ const b = document.createElement("button"); b.type = "button"; b.className = "yM" + (y + "-" + pad(i+1) === curM ? " cur" : "");
+      b.innerHTML = `<span class="ym">${MESI[i].slice(0,3)}</span><span class="yh">${r.tot ? Math.round(r.tot).toLocaleString("it-IT") + " €" : "—"}</span><span class="yp">${r.n ? r.n + (r.n===1 ? " turno" : " turni") : ""}</span><span class="yb"><i style="width:${max ? r.tot/max*100 : 0}%;background:#4cb782"></i></span>`;
+      b.addEventListener("click", ()=>{ meseV = y + "-" + pad(i+1); meseInd = true; location.hash = "mese"; }); mi.append(b); });
+    $("iL3").textContent = "Anno " + y; $("iT3").textContent = eur(tot.tot); $("iS3").textContent = tot.n ? tot.n + (tot.n===1 ? " turno svolto" : " turni svolti") : "Nessun turno svolto in quest'anno";
+    barre($("iB3"), tot, {}, 0); $("iK3").textContent = tot.n ? "Più ticket " + eur(tot.ticket) + " (non entra nel netto)." : "";
+    $("yHint").textContent = "Tieni premuto il tasto Anno (o usa Indietro) per tornare alle ore. Scorri a destra o a sinistra per cambiare anno.";
+    return; }
+  const BL = blocchi(kPiu(kP, -10), kPiu(kU, 10)), x0 = new Date(y, 0, 1), x1 = new Date(y + 1, 0, 1);
+  // 12 mesi: ore lavorate (fatte) e programmate
+  const oreM = Array.from({length:12}, ()=>({f:0, p:0, n:0, ass:0}));
+  BL.forEach(b=>{ if (!b.k.startsWith(annoV)) return; const q = oreM[+b.k.slice(5,7) - 1]; if (b.ass) { q.ass++; return; } q.n++;
+    const h = (b.fin - b.ini)/3600000; if (b.conc || b.fin <= ora) q.f += h; else q.p += h; });
+  const maxH = Math.max(1, ...oreM.map(q=>q.f + q.p)); let totF = 0, totP = 0, totN = 0;
+  oreM.forEach((q, i)=>{ totF += q.f; totP += q.p; totN += q.n; const b = document.createElement("button"); b.type = "button"; b.className = "yM" + (y + "-" + pad(i+1) === curM ? " cur" : "");
+    b.innerHTML = `<span class="ym">${MESI[i].slice(0,3)}</span><span class="yh">${q.f || q.p ? oreMin(Math.round((q.f + q.p)*60)) : "—"}</span><span class="yp">${q.p && q.f ? oreMin(Math.round(q.f*60)) + " fatte" : q.p ? "programmate" : q.n ? q.n + (q.n===1 ? " turno" : " turni") : ""}${q.ass ? " · " + q.ass + " ass." : ""}</span><span class="yb"><i style="width:${q.f/maxH*100}%;background:#2E6FB7"></i><i style="width:${q.p/maxH*100}%;background:#8FB8E0;opacity:.6"></i></span>`;
+    b.setAttribute("aria-label", MESI[i] + ": " + oreMin(Math.round(q.f*60)) + " ore fatte, " + oreMin(Math.round(q.p*60)) + " programmate");
+    b.addEventListener("click", ()=>{ meseV = y + "-" + pad(i+1); meseInd = false; location.hash = "mese"; }); gr.append(b); });
+  $("yRiep").innerHTML = totN ? `<b>${totN}</b> turni · <b>${oreMin(Math.round(totF*60))}</b> h lavorate` + (totP ? ` · <b>${oreMin(Math.round(totP*60))}</b> h programmate` : "") : "Nessun turno in quest'anno.";
+  // torta dell'anno
+  const tutti = []; for (let k = kP; k <= kU; k = kPiu(k, 1)) tutti.push(k); torta($("yTorta"), tutti, "nel " + y);
+  const primoDato = BL.find(b=>b.ini >= x0 && b.ini < x1), da = primoDato ? d0Di(kDi(primoDato.ini)) : null, notaDa = da && (da - x0) > 864e5 ? " Dati dal " + dataBreve(da) + ": la proiezione segue il ritmo da lì." : "";
+  // servizi notturni cumulati
+  let cn = 0; const pn = BL.filter(b=>b.ini >= x0 && b.ini < x1 && notturno(b)).map(b=>({t:b.ini, v:++cn, fatto: b.conc || b.fin <= ora}));
+  const rn = grafico($("yNotti"), {y, punti:pn, da, lim:IMP.nottiAnno, col:"#e2231a", etLim:"Limite " + IMP.nottiAnno, aria:"Servizi notturni cumulati"});
+  const nf = pn.filter(p=>p.fatto).length, pN = document.createElement("p");
+  pN.innerHTML = `<b>${cn}</b> servizi notturni (${nf} fatti, ${cn - nf} programmati) su ${IMP.nottiAnno} per anno.` + (rn.proj != null ? ` Proiezione al 31/12: <b>${Math.round(rn.proj)}</b>.` : "") +
+    (rn.quando ? ` <span class="bad">${rn.come === "fatto" ? "Limite superato il " : rn.come === "prog" ? "Limite superato dal programmato il " : "Lo supereresti verso il "}${dataBreve(rn.quando)}.</span>` : cn && rn.anno == null ? ' <span class="good">Entro il limite.</span>' : "") + suAnno(rn, v=>Math.round(v), IMP.nottiAnno, false) + notaDa;
+  $("yNotti").append(pN);
+  // riposi settimanali: ore cumulate (ogni RS conta quando finisce; si tiene solo la parte dentro l'anno)
+  const rs = intervalli(BL).filter(x=>x.rs && x.a > x0 && x.da < x1); let cr = 0;
+  const pr = rs.map(x=>{ const h = (Math.min(x.a, x1) - Math.max(x.da, x0))/3600000; cr += h; return {t: x.a < x1 ? x.a : new Date(x1 - 1), v:cr, fatto: x.a <= ora}; });
+  const rr = grafico($("yRs"), {y, punti:pr, da, lim:IMP.rsAnno, col:"#2e9b57", etLim:"Obiettivo " + IMP.rsAnno.toLocaleString("it-IT") + " h", aria:"Ore di riposo settimanale cumulate"});
+  const rf = rs.filter(x=>x.a <= ora);
+  $("yRsN").innerHTML = `<b>${rs.length}</b> RS · <b>${oreIt(cr)}</b> di riposo settimanale` + (rs.length ? ` <span style="color:var(--mut)">(${rf.length} fatti, ${rs.length - rf.length} programmati; soglia ${numIt(IMP.rsOre)} h)</span>` : "");
+  const pR = document.createElement("p");
+  pR.innerHTML = `Obiettivo ${IMP.rsAnno.toLocaleString("it-IT")} h annue (art. 27 p. 2.4.2).` + (rr.proj != null ? ` Proiezione al 31/12: <b>${oreIt(rr.proj)}</b>.` : "") +
+    (rr.quando ? ` <span class="good">${rr.come === "proiez" ? "Lo raggiungeresti verso il " : "Raggiunto il "}${dataBreve(rr.quando)}.</span>` : rr.proj != null && rr.anno == null ? ` <span class="bad">Non raggiunto: mancherebbero ${oreIt(IMP.rsAnno - rr.proj)}.</span>` : "") + suAnno(rr, oreIt, IMP.rsAnno, true) + notaDa;
+  $("yRs").append(pR);
+  $("yHint").textContent = "Tocca un mese per aprirlo. Scorri a destra o a sinistra per cambiare anno. Tieni premuto il tasto Anno per le indennità dell'anno. Limite notti, soglia e obiettivo RS: ingranaggio, Normativa.";
+}
+const cambiaAnno = d => { annoV = String((+annoV || new Date().getFullYear()) + d); renderAnno(); };
+$("yPrev").addEventListener("click", ()=>cambiaAnno(-1)); $("yNext").addEventListener("click", ()=>cambiaAnno(1));
+$("yOggi").addEventListener("click", ()=>{ annoV = oggi().slice(0,4); renderAnno(); });
+// tasto Anno: tocco = ore, pressione lunga = Indennità anno (come il tasto Mese)
+premiLungo($("tY"), ()=>{ annoInd = !(location.hash === "#anno" && annoInd); annoV = (S && S.data || oggi()).slice(0,4); if (location.hash !== "#anno") location.hash = "anno"; else renderTutto(); },
+  ()=>{ annoInd = false; annoV = (S && S.data || oggi()).slice(0,4); if (location.hash === "#anno") renderTutto(); });
+// tasto Turno: pressione lunga = Indennità turno (stessa scheda di prima, Cesare 14/12); un'altra pressione lunga torna al turno
+premiLungo($("tT"), ()=>{ location.hash = location.hash === "#indennita" ? "turno" : "indennita"; }, null);
+// scorrere col dito: Anno cambia anno; Turno e Indennità turno cambiano giorno (Cesare 14/12; la casella data in alto resta)
+function swipe(el, fn, salta){ let x0 = null, y0 = null;
+  el.addEventListener("touchstart", e=>{ if (e.touches.length !== 1 || (salta && salta(e))) { x0 = null; return; } const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive:true});
+  el.addEventListener("touchend", e=>{ if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2*Math.abs(dy)) fn(dx < 0 ? 1 : -1); }, {passive:true}); }
+swipe($("vY"), d=>cambiaAnno(d));
+function cambiaGiorno(d){ if (!S || !S.data) return; const k = kPiu(S.data, d); $("dd").value = k; selMese = k; msg(""); carica(k); window.scrollTo({top:0}); }
+const noSwipe = e => modifica || drag || calDrag || regolando || !!e.target.closest(".blk,.bm,.ins,.man,input,select,textarea,.slitta,details[open]");
+swipe($("vT"), cambiaGiorno, noSwipe); swipe($("vI"), cambiaGiorno, e=>!!e.target.closest("select,input"));
 carica($("dd").value);
 setInterval(()=>{ if (premuto || drag || regolando || calDrag) return; if (!$("vA").contains(document.activeElement) || document.activeElement.tagName==="BUTTON") renderTutto(); }, 30000);
 const to = setTimeout(()=>{ if (!db) $("save").textContent = "Salvataggio: solo su questo telefono (archivio non raggiungibile)."; }, 10000);
@@ -1748,7 +2090,14 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
     if (j && j.app === "ferroregistro-accordo" && j.valori) { // (13/12 sera) accordo di un collega: sostituisce importi e regole, non la retribuzione
       const v = {}; Object.entries(j.valori).forEach(([k, x])=>{ if (!PERSONALI.includes(k)) v[k] = x; });
       const n = indsNorm(conAccordo(INDS, String(j.nome||"Accordo importato"), v)); if (!n) throw new Error("accordo");
-      indsSalva(n); renderTutto(); msg("Accordo \"" + n.accordo + "\" caricato nelle impostazioni indennità."); return; }
+      let ni = null; const jn = j.normativa;
+      if (jn && typeof jn === "object") { // (14/12) normativa dell'accordo: il ruolo resta il mio; i moduli si prendono solo se l'accordo è dello stesso ruolo
+        const sez = SEZ[jn.sezione] ? jn.sezione : IMP.sezione, ruolo = ruoliDi(sez).includes(IMP.ruolo) ? IMP.ruolo : "PDM", stessi = jn.ruolo === ruolo && Array.isArray(jn.equipaggi);
+        ni = impNorm(Object.assign({}, IMP, {sezione:sez, ruolo, impresa: jn.impresa || IMP.impresa, rsOre:jn.rsOre, rsAnno:jn.rsAnno, nottiAnno:jn.nottiAnno},
+          stessi ? {equipaggi:jn.equipaggi, predefinito:jn.predefinito} : sez !== IMP.sezione || ruolo !== IMP.ruolo ? {equipaggi:moduliSez(sez, ruolo), predefinito:null} : {})); }
+      indsSalva(n); if (ni) impSalva(ni);
+      if ($("dSet").open) { bozzaImp = JSON.parse(JSON.stringify(IMP)); bozzaInd = JSON.parse(JSON.stringify(INDS)); setInfo = "Accordo \"" + n.accordo + "\" caricato e salvato" + (ni ? ": normativa e retributiva." : ": retributiva."); disegnaSet(); }
+      renderTutto(); msg("Accordo \"" + n.accordo + "\" caricato nelle impostazioni" + (ni ? " (normativa e retributiva)." : " (retributiva).")); return; }
     const turni = Array.isArray(j) ? j : j.turni ? (Array.isArray(j.turni) ? j.turni : Object.values(j.turni)) : j.attivita ? [j] : [];
     turni.forEach(x=>{ if (x && x.data && x.attivita) { nt++; ops.push(dest.collection("turni").doc(x.data).set(x)); if (dest !== LOCALE) LOCALE.collection("turni").doc(x.data).set(x); } });
     Object.entries(j.servizi||{}).forEach(([d, v])=>{ if (!v || !v.seq) return;
@@ -1759,6 +2108,8 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
     if (imp) { if (!IMP.aggiornato || (imp.aggiornato && imp.aggiornato > IMP.aggiornato)) { impSalva(imp); IMP.aggiornato = imp.aggiornato; try { localStorage.setItem(IMP_KEY, JSON.stringify(IMP)); } catch(e) {} ni = 1; } else saltati++; }
     const ii = indsNorm(j.indennita); // (13/12 sera) impostazioni indennità: si prende il file solo se è più recente
     if (ii) { if (!INDS.aggiornato || (ii.aggiornato && ii.aggiornato > INDS.aggiornato)) { INDS = ii; try { localStorage.setItem(INDS_KEY, JSON.stringify(INDS)); } catch(e) {} ni = 1; } else saltati++; }
+    if (Array.isArray(j.rfr)) j.rfr.forEach(x=>{ if (Array.isArray(x) && x.length === 2 && !RFR.some(z=>z[0]===x[0] && z[1]===x[1])) { RFR = RFR.filter(z=>z[0]!==x[0] && z[1]!==x[1]); RFR.push([String(x[0]), String(x[1])]); ni = 1; } });
+    rfrSalva();
     if (!nt && !ns && !ni && !saltati) throw new Error("vuoto");
     return Promise.all(ops).then(()=>{ msg("Importati: " + nt + " turni programmati, " + ns + " giorni effettivi" + (ni ? ", impostazioni" : "") + (saltati ? " (" + saltati + " lasciati com'erano perché più recenti qui)" : "") + "."); meseCache.mese = null; carica($("dd").value); });
   }).catch(()=>msg("File non valido: serve il file dei turni preparato da Claude o un file esportato da qui."));
@@ -1932,7 +2283,7 @@ function xlsxTurno(){
     ["xl/worksheets/sheet1.xml", foglio]]);
 }
 function esportaTutto(){
-  const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{}, turni:{}, impostazioni:IMP, indennita:INDS};
+  const out = {app:"dashboard-attivita", versione:1, esportato:new Date().toISOString(), servizi:{}, turni:{}, impostazioni:IMP, indennita:INDS, rfr:RFR};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); let v; try { v = JSON.parse(localStorage.getItem(k)); } catch(e) { continue; }
     if (k.startsWith("turno.v2.")) out.servizi[k.slice(9)] = v; else if (k.startsWith("turno.prog.")) out.turni[k.slice(11)] = v; }
   const nome = "dashboard_" + oggi() + ".json";
