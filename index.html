@@ -773,9 +773,11 @@ function voci(){ // orari di ogni attività per il calendario: quelle senza orar
 }
 function renderCal(){
   const cal = $("cal"); cal.textContent = ""; const V = voci().filter(v=>v.ini);
-  if (!V.length) { cal.textContent = "Nessun orario: apri un'attività e scrivi l'inizio programmato."; cal.style.height = "auto"; return; }
-  const lm = limiti(), fineUlt = Math.max(...V.map(v=>v.fin.getTime()));
-  const t0 = new Date(Math.min(...V.map(v=>v.ini.getTime())) - 30*M); t0.setMinutes(0,0,0);
+  // (14/12, bug segnalato da Cesare) un giorno vuoto o senza orari restava nella vecchia lista a blocchi: ora il calendario c'è sempre,
+  // con tutta la giornata; tenendo premuto in un punto si inserisce lì la prima attività
+  const g0 = new Date(S.data + "T00:00");
+  const lm = limiti(), fineUlt = V.length ? Math.max(...V.map(v=>v.fin.getTime())) : g0.getTime() + 21*3600000;
+  const t0 = V.length ? new Date(Math.min(...V.map(v=>v.ini.getTime())) - 30*M) : new Date(g0); t0.setMinutes(0,0,0);
   const t1 = new Date(Math.max(fineUlt + 3*3600000, lm ? lm.fine_max.getTime() + 30*M : 0)); t1.setMinutes(60,0,0); // oltre la fine: margine per lo straordinario
   // (12/12, bug segnalato da Cesare) le attività brevi (5', 20') a 1,4 px/min sarebbero alte pochi pixel: con l'altezza minima sbordavano sulla successiva.
   // Ora la scala è "elastica": ogni attività ha almeno MINH px e il tempo intorno si allarga solo lì; ore, linee e trascinamento usano la stessa scala.
@@ -938,11 +940,11 @@ function renderTurno(){
     else { const dx = document.createElement("div"); dx.className = "dx"; bd.remove(); dx.append(bd, bApri); it.append(dx); li.append(it); ol.append(li); } // vista compatta: solo Apri
   });
   if (S.seq.length && modifica) ol.append(varco(S.seq.length));
-  const cv = modifica && vistaCal && voci().some(v=>v.ini); /* senza nessun orario resta la lista */ ol.hidden = cv; $("cal").hidden = !cv; $("calH").hidden = !cv; $("bCal").hidden = true; /* (10/12) in modifica c'è solo il calendario */ $("bCal").textContent = vistaCal ? "Vista lista" : "Vista calendario";
+  const cv = modifica && vistaCal; /* (14/12, Cesare) in modifica sempre il calendario a trascinamento, anche col giorno vuoto */ ol.hidden = cv; $("cal").hidden = !cv; $("calH").hidden = !cv; $("bCal").hidden = true; /* (10/12) in modifica c'è solo il calendario */ $("bCal").textContent = vistaCal ? "Vista lista" : "Vista calendario";
   if (cv) renderCal(); else { $("slitta").hidden = true; }
   $("bAnn").hidden = !modifica; $("bOrig").hidden = !modifica; mostraBozza();
   ol.classList.toggle("mod", modifica); ol.classList.toggle("chiuso", concluso()); $("bMod").textContent = modifica ? "Salva" : "Modifica turno"; $("bMod").className = modifica ? "sm go" : "sm"; $("bMod").hidden = !S.seq.length && !modifica; /* (10/12) turno svuotato in modifica: Salva resta */
-  $("addEnd").hidden = S.seq.length>0;
+  $("addEnd").hidden = S.seq.length>0 || cv; // in calendario si aggiunge tenendo premuto
   $("bFine").disabled = !S.seq.length || inCorso()>=0; $("bFine").textContent = S.chiuso ? "Servizio chiuso (riapri)" : "Fine servizio";
 }
 
