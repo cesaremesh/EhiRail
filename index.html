@@ -269,7 +269,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mG .o{font:700 16px/1.1 "Barlow Condensed",sans-serif;color:#ffd24d;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
 .mG .o.f{color:#fff}
 .mG .sm{font:600 12px/1.05 "Barlow Condensed",sans-serif;color:#dfe3ff;text-transform:uppercase;letter-spacing:.02em}
-.mG .mu{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.mG .n .mu{display:inline-block;width:14px;height:14px;margin-left:4px;vertical-align:-1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 .mG .fe{position:absolute;top:3px;right:3px;width:16px;height:16px;color:#ffd24d;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
 .mG.oggi .n{background:var(--yel);color:#111;border-radius:4px;padding:1px 4px;align-self:flex-start}
 .mG.sel{outline:3px solid #fff;outline-offset:-1px}
@@ -1944,7 +1944,7 @@ function renderMese(){
     b.className = "mG" + (rip ? " rip" : "") + (dow===6 ? " dom" : "") + (fes ? " fes" : "") + cl + (k===td ? " oggi" : "") + (tur.length < 2 && chiavi.includes(selMese) ? " sel" : "") + (tur.length < 2 && (chiavi.includes(rfrSel) || chiavi.includes(rfrCand)) ? " rfrA" : "");
     const nn = document.createElement("span"); nn.className = "n"; nn.textContent = g; b.append(nn);
     if (fes) b.insertAdjacentHTML("beforeend", ICO_FESTA);
-    if (ass && ass.ass === "mutua") b.insertAdjacentHTML("beforeend", ICO_MUTUA);
+    if (ass && ass.ass === "mutua") nn.insertAdjacentHTML("beforeend", ICO_MUTUA); // (15/12 sera, Cesare) accanto al numero del giorno
     let et = giornoIt(k) + (fes ? ", festivo" : "");
     const riga = (cls, t) => { const s = document.createElement("span"); s.className = cls; s.textContent = t; b.append(s); return s; };
     if (ass) { ass.ass === "ferie" ? nFe++ : ass.ass === "permesso" ? nPe++ : ass.ass === "festivo" ? nFs++ : nMu++; riga("sm", nomeAss(ass.ass)); if (!meseInd && oreAss(ass.ass)) riga("o f", oreMin(Math.round(oreAss(ass.ass)*60))); et += ": " + nomeAss(ass.ass); }
