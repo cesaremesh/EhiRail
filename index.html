@@ -1995,7 +1995,6 @@ function setAssenza(k, tipo){ // ferie/mutua: il giorno vale INDS.oreAssenza ore
 }
 // (15/12, Cesare) Elimina turno: il giorno resta vuoto (svuotato), il programmato non si cancella e torna con "Turno originale" in Modifica
 function eliminaTurno(k){
-  if (!confirm("Eliminare il turno di " + giornoIt(k) + "?")) return;
   const usa = S && S.data === k;
   let T = usa ? S : null; if (!T) { try { T = JSON.parse(localStorage.getItem(KEY(k))||"null"); } catch(e) {} }
   if (!T && MD[k] && MD[k].s) T = JSON.parse(JSON.stringify(MD[k].s)); if (!T) T = vuoto(k);
@@ -2030,7 +2029,8 @@ function apriGiorno(k){
   { const dg = dataDi(k), g0 = d0Di(k), fe = eFestivo(g0), cal = eFestivoCal(g0);
     voce(fe ? "Togli festivo" : "Festivo", fe ? "Il giorno torna feriale" + (cal ? " (è nell'elenco dei festivi delle impostazioni)" : "") + ": può far parte del riposo settimanale" : "Giorno festivo (es. Santo Patrono): indennità festiva se lavorato, mai riposo settimanale",
       ()=>{ if (!fe === cal) delete FESTG[dg]; else FESTG[dg] = !fe; festgSalva(); chiudiGio(); msg(giornoIt(dataDi(k)) + (fe ? ": non più festivo." : ": festivo.")); renderTutto(); }); }
-  if (info && !info.assenza && !due) voce("Elimina turno", "Toglie il turno di questo giorno; il programmato torna con Turno originale in Modifica", ()=>eliminaTurno(k), "stop");
+  if (info && !info.assenza && !due) voce("Elimina turno", "Toglie il turno di questo giorno; il programmato torna con Turno originale in Modifica", e=>{ // doppia conferma nel menu stesso (confirm() non va ovunque)
+    const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.firstChild.textContent = "Tocca di nuovo per eliminare"; return; } eliminaTurno(k); }, "stop");
   renderMese(); const d = $("dGio"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
 $("bGioX").addEventListener("click", chiudiGio);
