@@ -1787,7 +1787,7 @@ function caricaMeseDb(mese){ // solo su claude.ai: i giorni stanno nell'archivio
 // (15/12, Cesare) "Escludi riposi": niente striscia RS/RFR e niente colori dei riposi, per una vista più pulita. Si ricorda sul telefono.
 let escRip = (()=>{ try { return localStorage.getItem("turno.escludiRiposi") === "1"; } catch(e) { return false; } })();
 const ICO_FESTA = '<svg class="fe" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.4L12 16.4l-5.8 3.4 1.6-6.4-5-4.3 6.6-.5z"/></svg>';
-const nomeAss = a => a === "ferie" ? "Ferie" : a === "permesso" ? "Permesso" : a === "festivo" ? "Festivo" : "Mutua";
+const nomeAss = a => a === "ferie" ? "Ferie" : a === "permesso" ? "Permesso" : a === "festivo" ? "Rec. festivo" : "Mutua";
 const oreAss = a => a === "festivo" ? 0 : INDS.oreAssenza; // (15/12) il giorno di riposo per festività non vale ore // (15/12) permesso = ex festività (art. 29 p. 4)
 const giornoIt = k => { const [y, m, g] = dataDi(k).split("-").map(Number), d = new Date(y, m-1, g); return GIORNI[d.getDay()] + " " + g + " " + MESI[m-1] + (nTurno(k) === 2 ? " (2° turno)" : ""); };
 function smontoDi(k){ // turno del giorno prima che finisce dopo la mezzanotte di k
@@ -1956,11 +1956,11 @@ function renderMese(){
   } else {
     const nRs = IVt.filter(x=>x.rs && x.a > d0Di(kP) && x.da < new Date(y, m, 1)).length;
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
-      (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "festivo" : "festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
-    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span><i style="background:#8a2820"></i>mutua</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>festivo (riposo)</span>' +
+      (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "recupero festivo" : "recuperi festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
+    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span><i style="background:#8a2820"></i>mutua</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
       (escRip ? '' : '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span><span><i style="background:#8e44d6"></i>RFR</span>') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
     torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
-    $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire o eliminare il turno, segnare ferie, mutua, permesso o festivo, o collegare due turni con un RFR. Tieni premuto il tasto Mese per le indennità del mese.";
+    $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire o eliminare il turno, segnare ferie, mutua, permesso o recupero festivo, o collegare due turni con un RFR. Tieni premuto il tasto Mese per le indennità del mese.";
   }
 }
 // pressione lunga (H, O): dopo 550 ms parte lunga(); un tocco breve fa tocco(). Il click che segue una pressione lunga viene ignorato.
@@ -2020,7 +2020,7 @@ function apriGiorno(k){
   if (!due && !(info && info.assenza === "mutua")) voce("Mutua", "Giorno di malattia: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "mutua"));
   if (!due && !(info && info.assenza === "permesso")) { const yy = +dataDi(k).slice(0,4), np = permessiAnno(yy);
     voce("Permesso", "Ex festività (art. 29 p. 4), giornata intera: " + oreMin(Math.round(INDS.oreAssenza*60)) + " h · già usati " + np + " di 4 nel " + yy + (np >= 4 ? " (oltre i 4 del CCNL)" : "") + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "permesso")); }
-  if (!due && !(info && info.assenza === "festivo")) voce("Festivo", "Giornata di riposo per festività (art. 29 p. 2): non è riposo settimanale e non conta ore" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "festivo"));
+  if (!due && !(info && info.assenza === "festivo")) voce("Recupero festivo", "Giornata di riposo a recupero di una festività (art. 29 p. 2): non è riposo settimanale e non conta ore" + (info && !info.assenza ? "; il turno si mette da parte" : ""), ()=>setAssenza(k, "festivo"));
   if (info && !info.assenza && !due) voce("Elimina turno", "Toglie il turno di questo giorno; il programmato torna con Turno originale in Modifica", e=>{ // doppia conferma nel menu stesso (confirm() non va ovunque)
     const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.firstChild.textContent = "Tocca di nuovo per eliminare"; return; } eliminaTurno(k); }, "stop");
   renderMese(); const d = $("dGio"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
