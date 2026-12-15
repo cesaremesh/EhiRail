@@ -269,7 +269,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mG .o{font:700 16px/1.1 "Barlow Condensed",sans-serif;color:#ffd24d;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
 .mG .o.f{color:#fff}
 .mG .sm{font:600 12px/1.05 "Barlow Condensed",sans-serif;color:#dfe3ff;text-transform:uppercase;letter-spacing:.02em}
-.mG .n .mu{display:inline-block;width:14px;height:14px;margin-left:4px;vertical-align:-1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.mG .n .mu{display:inline-block;width:14px;height:14px;margin-left:3px;vertical-align:-1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 .mG .fe{position:absolute;top:3px;right:3px;width:16px;height:16px;color:#ffd24d;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
 .mG.oggi .n{background:var(--yel);color:#111;border-radius:4px;padding:1px 4px;align-self:flex-start}
 .mG.sel{outline:3px solid #fff;outline-offset:-1px}
@@ -1816,6 +1816,9 @@ let RIP = (()=>{ try { const v = localStorage.getItem("turno.riposi"); if (v != 
 const tipoRip = x => x.rfr ? "rfr" : x.rs ? "rs" : "rg";
 // (15/12 sera, Cesare) mutua: croce rossa con i bracci arrotondati, su un tondo bianco perché il giorno è già rosso
 const ICO_MUTUA = '<svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 6.2v11.6M6.2 12h11.6" stroke="#d62828" stroke-width="4.4" stroke-linecap="round"/></svg>';
+// (15/12 sera, Cesare) accanto al numero del giorno: sole = turno diurno, luna = turno notturno (tocca la fascia 0-5)
+const ICO_SOLE = '<svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#ffc93c"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M5.1 18.9l2.1-2.1M16.8 7.2l2.1-2.1" stroke="#ffc93c" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const ICO_LUNA = '<svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 2.8A9.4 9.4 0 1 0 21.2 15 7.6 7.6 0 0 1 15.6 2.8z" fill="#dfe6ff"/></svg>';
 const ICO_FESTA = '<svg class="fe" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.4L12 16.4l-5.8 3.4 1.6-6.4-5-4.3 6.6-.5z"/></svg>';
 const nomeAss = a => a === "ferie" ? "Ferie" : a === "permesso" ? "Permesso" : a === "festivo" ? "Rec. festivo" : "Mutua";
 const oreAss = a => a === "festivo" ? 0 : INDS.oreAssenza; // (15/12) il giorno di riposo per festività non vale ore // (15/12) permesso = ex festività (art. 29 p. 4)
@@ -1944,7 +1947,8 @@ function renderMese(){
     b.className = "mG" + (rip ? " rip" : "") + (dow===6 ? " dom" : "") + (fes ? " fes" : "") + cl + (k===td ? " oggi" : "") + (tur.length < 2 && chiavi.includes(selMese) ? " sel" : "") + (tur.length < 2 && (chiavi.includes(rfrSel) || chiavi.includes(rfrCand)) ? " rfrA" : "");
     const nn = document.createElement("span"); nn.className = "n"; nn.textContent = g; b.append(nn);
     if (fes) b.insertAdjacentHTML("beforeend", ICO_FESTA);
-    if (ass && ass.ass === "mutua") nn.insertAdjacentHTML("beforeend", ICO_MUTUA); // (15/12 sera, Cesare) accanto al numero del giorno
+    if (ass && ass.ass === "mutua") nn.insertAdjacentHTML("beforeend", ICO_MUTUA);
+    tur.forEach(t=>nn.insertAdjacentHTML("beforeend", notturno(t) ? ICO_LUNA : ICO_SOLE)); // (15/12 sera, Cesare) accanto al numero del giorno
     let et = giornoIt(k) + (fes ? ", festivo" : "");
     const riga = (cls, t) => { const s = document.createElement("span"); s.className = cls; s.textContent = t; b.append(s); return s; };
     if (ass) { ass.ass === "ferie" ? nFe++ : ass.ass === "permesso" ? nPe++ : ass.ass === "festivo" ? nFs++ : nMu++; riga("sm", nomeAss(ass.ass)); if (!meseInd && oreAss(ass.ass)) riga("o f", oreMin(Math.round(oreAss(ass.ass)*60))); et += ": " + nomeAss(ass.ass); }
@@ -1993,7 +1997,7 @@ function renderMese(){
     const nRs = IVt.filter(x=>x.rs && x.a > d0Di(kP) && x.da < new Date(y, m, 1)).length;
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
       (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "recupero festivo" : "recuperi festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
-    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span>' + ICO_MUTUA.replace(' class="mu"', '') + 'mutua</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
+    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span>' + ICO_MUTUA.replace(' class="mu"', '') + 'mutua</span><span>' + ICO_SOLE.replace(' class="mu"', '') + 'turno diurno</span><span>' + ICO_LUNA.replace(' class="mu"', '') + 'turno notturno</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
       (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
     torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
     $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire o eliminare il turno, segnare ferie, mutua, permesso o recupero festivo, o collegare due turni con un RFR. Tieni premuto il tasto Mese per le indennità del mese.";
