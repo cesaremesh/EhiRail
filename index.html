@@ -327,7 +327,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mChk>span{flex-basis:100%;font-size:13px;color:var(--mut)}
 .mChk label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:700}
 .mChk input{width:22px;height:22px;margin:0;accent-color:var(--yel)}
-.mG .bd.rg{background:#5d7891}
+.mG .bd.rg{background:#8fd6a3;color:#10301b;text-shadow:none}
 @media (max-width:420px){.mG.rip{min-height:80px;padding-bottom:20px}.mG .smT{font-size:12.5px}.mG .smT b{font-size:10px}}
 .mBand{margin:8px 0 0;padding:8px 10px;border:1px solid #8e44d6;border-radius:10px;background:#1d1328;font-size:14px;display:flex;gap:8px;align-items:center}.mBand span{flex:1}
 .mBand button{min-height:38px;font-size:13px;padding:0 10px}
@@ -1969,7 +1969,7 @@ function renderMese(){
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
       (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "recupero festivo" : "recuperi festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
     $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span><i style="background:#8a2820"></i>mutua</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
-      (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#5d7891"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
+      (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
     torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
     $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire o eliminare il turno, segnare ferie, mutua, permesso o recupero festivo, o collegare due turni con un RFR. Tieni premuto il tasto Mese per le indennità del mese.";
   }
