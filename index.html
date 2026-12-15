@@ -1935,7 +1935,7 @@ function renderMese(){
     const smo = !ass && !tur.length ? BL.find(b=>!b.ass && b.pIni < g0 && b.pFin > g0) : null;
     const chiavi = tur.length ? tur.map(b=>b.k) : [k];
     // (15/12) turno notturno (tocca la fascia 0-5) in indaco; smonto: seconda metà nel colore RS se da lì parte un RS che copre il resto del giorno
-    const smRs = smo && IV.some(x=>x.rs && x.da >= g0 && x.da < g1 && x.a >= g1);
+    const smRs = false; // (15/12 sera, Cesare) niente più metà verde dello smonto: l'RS resta nella striscia
     const cl = ass ? " " + ass.ass : tur.length === 2 ? " split" : tur.length ? " lav" + (notturno(tur[0]) ? " not" : "") : smo ? " smo" + (smRs ? " smrs" : "") : "";
     const b = document.createElement("button"); b.type = "button";
     b.className = "mG" + (rip ? " rip" : "") + (dow===6 ? " dom" : "") + (fes ? " fes" : "") + cl + (k===td ? " oggi" : "") + (tur.length < 2 && chiavi.includes(selMese) ? " sel" : "") + (tur.length < 2 && (chiavi.includes(rfrSel) || chiavi.includes(rfrCand)) ? " rfrA" : "");
@@ -1953,7 +1953,7 @@ function renderMese(){
     else if (tur.length) { const t = tur[0]; nLav++; minTot += (t.pFin - t.pIni)/M; riga("o", hm(t.pIni)); riga("o f", hm(t.pFin)); et += ": turno " + hm(t.pIni) + "-" + hm(t.pFin); if (t.codice) b.title = t.codice; }
     else if (smo) { const s = document.createElement("span"); s.className = "smT"; s.innerHTML = "<b>SM</b>"; s.append(document.createTextNode(hm(smo.pFin))); b.append(s); et += ": smonto notte fino alle " + hm(smo.pFin) + (smRs ? ", poi riposo settimanale" : ""); }
     else et += ": nessun turno";
-    if (rip && fasce(b, k, IV) && !cl) { b.classList.add("rsg"); et += ", riposo settimanale"; }
+    if (rip && fasce(b, k, IV) && !cl) et += ", riposo settimanale"; // (15/12 sera, Cesare) i giorni di RS non si colorano più: l'RS si vede solo nella striscia riposi
     b.setAttribute("aria-label", et);
     const chiave = e => { const h = e && e.target && e.target.closest && e.target.closest(".hf"); return h ? h.dataset.k : tur.length === 2 && e && e.clientY != null ? (e.clientY - b.getBoundingClientRect().top < b.offsetHeight/2 ? tur[0].k : tur[1].k) : chiavi[0]; };
     premiLungo(b, e=>{ const kk = chiave(e);
