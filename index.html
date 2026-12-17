@@ -1686,6 +1686,7 @@ function setRoot(C){
   // (17/12) primo avvio guidato: si riapre da qui, con i suggerimenti da capo
   const bv = document.createElement("div"); bv.className = "btns"; const bb = document.createElement("button"); bb.type = "button"; bb.className = "sm"; bb.textContent = "Rivedi il benvenuto e i suggerimenti";
   bb.addEventListener("click", ()=>{ try { localStorage.removeItem("turno.suggerimenti"); } catch(e) {} $("dSet").close(); apriBenv(); }); bv.append(bb); C.append(bv);
+  const pv = document.createElement("p"); pv.className = "iNota"; pv.append("I dati restano solo sul telefono. "); const al = document.createElement("a"); al.href = "https://cesaremesh.github.io/FerroRegistro/privacy.html"; al.target = "_blank"; al.rel = "noopener"; al.textContent = "Informativa sulla privacy"; pv.append(al); C.append(pv);
 }
 function setNumeri(C, righe){
   const box = document.createElement("div"); box.className = "sI";

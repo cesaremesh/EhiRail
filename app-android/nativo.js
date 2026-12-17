@@ -65,6 +65,10 @@
       if (p.display !== "granted") p = await LN.requestPermissions();
       if (p.display !== "granted") { avviso("Senza il permesso per le notifiche l'app non può avvisarti a schermo spento."); return false; }
       await LN.createChannel({ id: CANALE, name: "Avvisi del turno", description: "Fine servizio massima, deadline e 6 ore", importance: 5, visibility: 1, vibration: true });
+      // (17/12) versione Play Store: l'ora esatta (anche a schermo spento) va permessa in "Sveglie e promemoria"; lo chiedo una volta sola
+      if (window.FR_STORE && LN.checkExactNotificationSetting) { try { const x = await LN.checkExactNotificationSetting();
+        if (x.exact_alarm !== "granted" && !localStorage.getItem("turno.chiestoEsatto")) { localStorage.setItem("turno.chiestoEsatto", "1");
+          avviso("Per avere gli avvisi del turno all'ora esatta permetti a FerroRegistro \"Sveglie e promemoria\"."); await LN.changeExactNotificationSetting(); } } catch (e) {} }
       return true;
     } catch (e) { console.warn(e); return false; }
   }
@@ -139,6 +143,7 @@
   // 5) nuova versione dell'app su GitHub: un avviso in basso con il tasto per scaricarla
   async function controllaVersione() {
     const mia = window.EHIRAIL_APK; if (!mia || mia === "sviluppo") return;
+    if (window.FR_STORE) return; // (17/12) versione del Play Store: si aggiorna solo dal Play Store (regola di Google), niente avviso per scaricare l'APK
     try {
       const r = await fetch("https://api.github.com/repos/cesaremesh/FerroRegistro/releases/latest", { cache: "no-store" }); if (!r.ok) return;
       const j = await r.json(), ult = String(j.tag_name || "").replace(/^v/, ""), apk = (j.assets || []).find(a => /\.apk$/.test(a.name));
