@@ -274,6 +274,12 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mG.oggi .n{background:var(--yel);color:#111;border-radius:4px;padding:1px 4px;align-self:flex-start}
 .mG.sel{outline:3px solid #fff;outline-offset:-1px}
 .mG.fuori{visibility:hidden}
+/* (17/12) giorno che non rispetta una regola CCNL tra più giorni: bordo rosso (sopra i colori del turno) */
+.mG.vio,[data-skin=banco] .mG.vio{box-shadow:inset 0 0 0 2px #ff4f45;border-color:#ff4f45}
+.mRiep b.bad{color:#ff7b72}.mAvv{display:block;color:#ff9d95;margin-top:3px}.mVio{margin:6px 0 2px}.mVio div{font-weight:600}.mVio div+div{margin-top:6px}.mVio small{display:block;font-weight:500;opacity:.9}
+.gGio{margin:0 0 10px}.gGio:empty{display:none}
+.yM .yv{color:#ff7b72;font-weight:700}
+.yNM{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:6px 0 2px;text-align:center;font-size:12px}.yNM span{display:flex;flex-direction:column;padding:3px 0;border-radius:5px;background:var(--panel);color:var(--mut)}.yNM b{font-size:14px;color:var(--ink)}.yNM .sup{background:#5a1f1c}.yNM .sup b{color:#ff9d95}
 /* (16/12, Cesare) sposta e copia i turni nel Mese */
 .mG.trSrc{opacity:.45;outline:2px dashed #fff;outline-offset:-2px}.mG.trPr{outline:3px solid var(--yel);outline-offset:-1px}
 .mG.trDst{outline:3px dashed var(--yel);outline-offset:-1px;filter:brightness(1.25)}
@@ -377,6 +383,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 .mLegD{margin-top:8px}.mLegD summary{cursor:pointer;color:var(--mut);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:4px 10px}.mLegD summary::-webkit-details-marker{display:none}.mLegD summary::after{content:"▾"}.mLegD[open] summary::after{content:"▴"}.mLegD .mLeg{margin-top:6px}
 /* G6: grafici dell'Anno: valori al tocco */
 .graf{position:relative;touch-action:pan-y}.gTip{position:absolute;top:2px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.gTip b{color:var(--amb,var(--yel))}.gCur{position:absolute;top:12px;width:0;border-left:1.5px solid var(--amb,var(--yel));pointer-events:none}.gTip[hidden],.gCur[hidden]{display:none}
+.yM.vio,[data-skin=banco] .yM.vio{border-color:#ff4f45;box-shadow:inset 0 0 0 1px #ff4f45}
 /* G7: transizioni leggere tra le schede e nello scorrere */
 @keyframes entraD{from{opacity:.35;transform:translateX(18px)}to{opacity:1;transform:none}}@keyframes entraS{from{opacity:.35;transform:translateX(-18px)}to{opacity:1;transform:none}}
 .entraD{animation:entraD .2s ease-out}.entraS{animation:entraS .2s ease-out}
@@ -429,6 +436,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
   <div class="mBand ann" id="mAnn" hidden><span id="mAnnT"></span><button type="button" class="sm" id="mAnnB">Annulla</button></div>
   <div id="mTrHold" aria-hidden="true"></div>
   <p class="mSel" id="mSel" aria-live="polite"></p>
+  <div class="gMP mVio" id="mVio"></div>
   <div id="mOrari"><p class="mRiep" id="mRiep"></p><details class="mLegD" id="mLegD"><summary>Legenda dei colori</summary><div class="mLeg" id="mLeg"></div></details><h3 class="yH">Attività del mese</h3><div class="torta" id="mTorta"></div></div>
   <div class="ind" id="mInd" hidden>
     <div class="iHd"><span class="iLb" id="iL2"></span><span class="iTot" id="iT2"></span></div>
@@ -466,6 +474,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 <section id="vT">
   <div class="modbar"><button id="bCal" class="sm" hidden>Vista calendario</button><button id="bOrig" class="sm" hidden>Turno originale</button><button id="bAnn" class="sm" hidden>Annulla</button><button id="bMod" class="sm">Modifica turno</button></div>
   <p class="hint" id="bozza" hidden></p>
+  <div class="gMP gGio" id="gGio" role="status"></div>
   <ol class="seq" id="seq"></ol>
   <div class="slitta" id="slitta" hidden></div>
   <div class="cal" id="cal" hidden></div>
@@ -705,7 +714,22 @@ function moduliSez(sez, ruolo){ // minuti; [diurno 5-24, notturno 0-5]
 // (14/12, Cesare) riposo settimanale (art. 27 p. 2.4): soglia 48 h (2.4.1; con accordo anche 35 h, 2.4.3) e 3.538 ore annue (2.4.2, verificato sul PDF a pag. 57);
 // servizi notturni: 79 per anno (2.7.x.5 c). Tutti impostabili (Normativa), vanno con l'accordo.
 const NORM_BASE = {rsOre:48, rsAnno:3538, nottiAnno:79, ferieAnno:20, permAnno:4};
-const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", ...NORM_BASE, predefinito:"MEC3", equipaggi:[
+// (17/12, Cesare: "Vai così") CONTROLLI SU PIÙ GIORNI (P5). Limiti per sezione, verificati sul testo del CCNL 22/05/2025 (art. 27 p. 2.7, pag. 58-67):
+// riposo giornaliero in residenza (x.2 a): SP 14 h dopo turno diurno, SM 16 h (D.2 a, 14 solo con accordo D.2 b); 18 h dopo turno che tocca 0-5;
+// SM: 22 h dopo ciascuno di 2 servizi notturni consecutivi non intervallati da RS, 18 h se il 2° è seguito da RFR (D.2 a, 3° alinea).
+// RFR (x.3): almeno 7 h che toccano 0-5 (SP2, SP3: anche 6 h se almeno 4 h stanno in 0-5); max 2 tra due RS e 5 al mese (SP2 capotreno 4);
+// assenza dalla residenza andata + RFR + ritorno max 24 h; lavoro complessivo andata + ritorno (x.1 a): SM 16 h, SP1 17, SP2 16, SP3 17.
+// Servizi notturni (x.5): SP 2 tra due RS e 11 al mese; SM 3 tra due RS (il 3° non consecutivo al precedente e non più di 1 h in 0-5) e 12 al mese.
+// Ripresa dopo l'RS (1.11 e 2.4.4): se il turno prima dell'RS finisce tra le 0 e le 6, il turno dopo non inizia prima delle 6.
+const GIORNI_VOCI = [["rgD","h"],["rgN","h"],["rg2N","h"],["rg2NR","h"],["rfrMin","h"],["rfrTraRS",""],["rfrMese",""],["assMax","h"],["rfrSomma","h"],["nTraRS",""],["nMese",""]];
+function giorniSez(sez, ruolo){
+  const sm = sez === "SM";
+  return {rgD: sm ? 16 : 14, rgN: 18, rg2N: sm ? 22 : 0, rg2NR: sm ? 18 : 0, rfrMin: 7, rfrTraRS: 2, rfrMese: sez === "SP2" && ruolo === "PDB" ? 4 : 5,
+          assMax: 24, rfrSomma: sez === "SM" || sez === "SP2" ? 16 : 17, nTraRS: sm ? 3 : 2, nMese: sm ? 12 : 11};
+}
+function giorniNorm(g, sez, ruolo){ const b = giorniSez(sez, ruolo), o = {};
+  GIORNI_VOCI.forEach(([k])=>{ const v = g && g[k]; o[k] = typeof v === "number" && isFinite(v) && v >= 0 && v <= 99 ? v : b[k]; }); return o; }
+const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", ...NORM_BASE, giorni: giorniSez("SM", "PDM"), predefinito:"MEC3", equipaggi:[
   modulo("MEC3", [510,420], [600,480], [390,330], NN), modulo("MEC2", [600,480], [660,540], NN, NN)]});
 function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un file importato): null se non valido
   if (!j || !Array.isArray(j.equipaggi) || !j.equipaggi.length) return null;
@@ -720,7 +744,7 @@ function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un 
   const pd = eq.some(e=>e.nome===j.predefinito) ? j.predefinito : eq[0].nome;
   const sezione = SEZ[j.sezione] ? j.sezione : "SM", ruolo = ruoliDi(sezione).includes(j.ruolo) ? j.ruolo : "PDM"; // impostazioni vecchie (senza profilo) = merci, macchinista
   const nv = (k, lo, hi) => typeof j[k] === "number" && isFinite(j[k]) && j[k] >= lo && j[k] <= hi ? j[k] : NORM_BASE[k];
-  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40), rsOre: nv("rsOre", 1, 240), rsAnno: nv("rsAnno", 0, 8784), nottiAnno: nv("nottiAnno", 0, 366), ferieAnno: nv("ferieAnno", 0, 60), permAnno: nv("permAnno", 0, 20),
+  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40), rsOre: nv("rsOre", 1, 240), rsAnno: nv("rsAnno", 0, 8784), nottiAnno: nv("nottiAnno", 0, 366), ferieAnno: nv("ferieAnno", 0, 60), permAnno: nv("permAnno", 0, 20), giorni: giorniNorm(j.giorni, sezione, ruolo),
           predefinito:pd, equipaggi:eq, aggiornato: j.aggiornato || null};
 }
 let IMP = (()=>{ try { return impNorm(JSON.parse(localStorage.getItem(IMP_KEY)||"null")) || IMP_BASE(); } catch(e) { return IMP_BASE(); } })();
@@ -1063,9 +1087,16 @@ function renderTurno(){
   $("bAnn").hidden = !modifica; $("bOrig").hidden = !modifica; mostraBozza();
   ol.classList.toggle("mod", modifica); ol.classList.toggle("chiuso", concluso()); $("bMod").textContent = modifica ? "Salva" : "Modifica turno"; $("bMod").className = modifica ? "sm go" : "sm"; $("bMod").hidden = !S.seq.length && !modifica; /* (10/12) turno svuotato in modifica: Salva resta */
   $("addEnd").hidden = S.seq.length>0;
+  renderGio();
   $("bFine").disabled = !S.seq.length || inCorso()>=0; $("bFine").textContent = S.chiuso ? "Servizio chiuso (riapri)" : "Fine servizio";
 }
 
+// (17/12, Cesare) avviso subito, anche mentre rimoduli: regole tra più giorni che toccano questo turno (riposo prima e dopo, RFR, notti)
+function renderGio(){ const el = $("gGio"); el.textContent = ""; if (!S || !S.data || S.assenza || !S.seq.length) return;
+  let V = []; try { V = controlliDi(S.data).filter(v=>v.k === S.data || v.a === S.data); } catch(e) { return; }
+  V.forEach(v=>{ const d = document.createElement("div"), sm = document.createElement("small");
+    d.textContent = v.k === S.data ? v.t : /^Riposo prima del turno/.test(v.t) ? v.t.replace("Riposo prima del turno", "Riposo dopo questo turno, fino a quello di " + giornoIt(v.k)).replace(/ \(fine del turno prima alle [^)]*\)/, "") : "Turno di " + giornoIt(v.k) + ": " + v.t;
+    sm.textContent = " · " + v.cit; d.append(sm); el.append(d); }); }
 function renderAtt(){
   if (!S.seq.length) { $("vA").querySelector(".board").hidden = true; return; }
   $("vA").querySelector(".board").hidden = false;
@@ -1574,6 +1605,7 @@ const SET_NORM = [
   ["profilo", "Contratto e ruolo", "Sezione del CCNL (art. 27 p. 2.7), ruolo, impresa"],
   ["rs", "Riposo settimanale", "Art. 27 p. 2.4: durata minima e ore annue di riposo"],
   ["notti", "Lavoro notturno", "Art. 27 p. 2.5 e 2.7: servizi notturni per anno"],
+  ["giorni", "Riposi e notti tra più giorni", "Art. 27 p. 2.7: riposo in residenza, RFR, notti tra due RS e al mese"],
   ["assenze", "Ferie e permessi", "Art. 30 e art. 29 p. 4: giorni spettanti ogni anno"],
   ["moduli", "Moduli di equipaggio", "Art. 27 p. 2.7: lavoro massimo, fine servizio, condotta"]];
 const SET_NUM = {
@@ -1615,6 +1647,7 @@ function disegnaSet(){
     az.append(rp); C.append(az); }
   else if (p === "n:profilo") setProfilo(C);
   else if (p === "n:moduli") setModuli(C);
+  else if (p === "n:giorni") setGiorni(C);
   else if (p === "n:rs" || p === "n:notti" || p === "n:assenze") setNumeri(C, SET_NUM[p.slice(2)]);
   else if (p.startsWith("r:")) setGruppoInd(C, +p.slice(2));
   if (setInfo) { const e = document.createElement("p"); e.className = "iNota benv"; e.setAttribute("role", "status"); e.textContent = setInfo; C.prepend(e); }
@@ -1692,6 +1725,9 @@ function salvaSet(){
   for (const [k, [lo, hi]] of Object.entries(lim)) { if (b["_" + k] == null) continue; const v = Number(String(b["_" + k]).trim().replace(",", "."));
     if (!isFinite(v) || v < lo || v > hi) return err("Valore non valido: " + Object.values(SET_NUM).flat().find(r=>r[0]===k)[1] + ".", "n:" + Object.keys(SET_NUM).find(g=>SET_NUM[g].some(r=>r[0]===k)));
     b[k] = v; }
+  for (const [k] of GIORNI_VOCI) { const raw = b["_g_" + k]; if (raw == null) continue; const v = Number(String(raw).trim().replace(",", "."));
+    if (String(raw).trim() === "" || !isFinite(v) || v < 0 || v > 99) return err("Valore non valido: " + giorniEt(b.sezione)[k][0] + ".", "n:giorni");
+    b.giorni[k] = v; delete b["_g_" + k]; }
   const n = impNorm(b); if (!n) return err("Valori non validi.", "n:moduli");
   const ri = leggiInd(); if (ri.err) return err(ri.err, ri.pag);
   impSalva(n); indsSalva(ri.o); benvenuto = false; $("dSet").close(); msg("Impostazioni salvate sul telefono."); if (S && S.data && !modifica) salva(); renderTutto(); // in Modifica turno il giorno resta bozza: si salva col suo Salva
@@ -1706,14 +1742,41 @@ function setProfilo(C){
   const sz = document.createElement("select"); Object.entries(SEZ).forEach(([k, z])=>{ const o = document.createElement("option"); o.value = k; o.textContent = z.nome; sz.append(o); }); sz.value = bozzaImp.sezione || "SM";
   const ru = document.createElement("select"); ruoliDi(sz.value).forEach(k=>{ const o = document.createElement("option"); o.value = k; o.textContent = RUOLI[k]; ru.append(o); });
   ru.value = ruoliDi(sz.value).includes(bozzaImp.ruolo) ? bozzaImp.ruolo : "PDM";
-  const ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; };
+  const ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; bozzaImp.giorni = giorniSez(bozzaImp.sezione, bozzaImp.ruolo); GIORNI_VOCI.forEach(([k])=>delete bozzaImp["_g_" + k]); };
   sz.addEventListener("change", ()=>{ bozzaImp.sezione = sz.value; if (!ruoliDi(sz.value).includes(bozzaImp.ruolo)) bozzaImp.ruolo = "PDM"; 
     ricarica(); disegnaSetTurno(); });
   ru.addEventListener("change", ()=>{ bozzaImp.ruolo = ru.value; ricarica(); disegnaSetTurno(); });
   const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. BLS Cargo, Trenord";
   im.addEventListener("input", ()=>{ bozzaImp.impresa = im.value; });
-  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli di equipaggio (Normativa › Moduli di equipaggio) tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
+  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli di equipaggio e i limiti tra più giorni (Normativa) tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
   C.append(pf);
+}
+// (17/12) riposi, RFR e notti tra più giorni: etichetta e riferimento per sezione. 0 = controllo spento.
+function giorniEt(sez){ const X = (SEZ[sez] || SEZ.SM).rif, sm = sez === "SM", c3 = sez === "SP3";
+  return {rgD:["Riposo in residenza dopo un turno diurno", X + ".2 a): " + (sm ? "16 ore (14 solo con accordo aziendale, D.2 b)" : "14 ore") + ", dopo un turno nella fascia 5-24"],
+    rgN:["Riposo in residenza dopo un turno notturno", X + ".2 a): 18 ore, dopo un turno che tocca la fascia 0-5"],
+    rg2N:["Riposo dopo ciascuna di due notti consecutive", sm ? "D.2 a): 22 ore, se tra le due notti non c'è un riposo settimanale" : "Non previsto nel passeggeri (0 = spento)"],
+    rg2NR:["Riposo tra le due notti se la 2ª è seguita da RFR", sm ? "D.2 a): le 22 ore si riducono a 18" : "Non previsto nel passeggeri (0 = spento)"],
+    rfrMin:["Durata minima dell'RFR", X + ".3 a): 7 ore che toccano la fascia 0-5" + (sez === "SP2" || c3 ? " (" + X + ".3 " + (c3 ? "b" : "a") + "): anche 6 ore se almeno 4 stanno in 0-5)" : "")],
+    rfrTraRS:["RFR tra due riposi settimanali", X + ".3 " + (c3 ? "c" : "b") + "): 2" + (sm ? " (3 solo con accordo aziendale)" : "")],
+    rfrMese:["RFR al mese", X + ".3 " + (c3 ? "c" : "b") + "): " + (sez === "SP2" ? "5 per il macchinista, 4 per il capotreno" : "5")],
+    assMax:["Assenza dalla residenza con RFR", X + ".3 " + (c3 ? "d" : "c") + "): andata + RFR + ritorno, al massimo 24 ore"],
+    rfrSomma:["Lavoro di andata + ritorno con RFR", X + ".1 a): " + (sm || sez === "SP2" ? "16" : "17") + " ore in tutto"],
+    nTraRS:["Servizi notturni tra due riposi settimanali", X + ".5 a): " + (sm ? "3, purché il 3° non sia consecutivo al precedente e tocchi la fascia 0-5 per non più di 1 ora" : "2")],
+    nMese:["Servizi notturni al mese", X + ".5 b): " + (sm ? "12" : "11")]}; }
+function setGiorni(C){
+  const sez = bozzaImp.sezione, et = giorniEt(sez), g = bozzaImp.giorni = bozzaImp.giorni || giorniSez(sez, bozzaImp.ruolo);
+  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Controlli tra un turno e l'altro (" + (SEZ[sez] || SEZ.SM).nome + "). Valgono i turni salvati nel telefono: orari effettivi per quelli conclusi, programmati per gli altri. Un giorno che non li rispetta ha il bordo rosso nel Mese. 0 = controllo spento."; C.append(n);
+  const box = document.createElement("div"); box.className = "sI";
+  GIORNI_VOCI.forEach(([k, u])=>{ if (sez !== "SM" && (k === "rg2N" || k === "rg2NR") && !g[k] && bozzaImp["_g_" + k] == null) return;
+    const r = document.createElement("div"), id = "sG_" + k; r.className = "r";
+    const l = document.createElement("label"); l.htmlFor = id; l.textContent = et[k][0]; const sm = document.createElement("small"); sm.textContent = et[k][1]; l.append(sm);
+    const i = document.createElement("input"); i.id = id; i.type = "text"; i.inputMode = "decimal"; i.value = bozzaImp["_g_" + k] != null ? bozzaImp["_g_" + k] : numIt(g[k]);
+    i.addEventListener("input", ()=>{ bozzaImp["_g_" + k] = i.value; });
+    const sp = document.createElement("span"); sp.className = "u"; sp.textContent = u; r.append(l, i, sp); box.append(r); });
+  const az = document.createElement("div"); az.className = "btns"; const rp = document.createElement("button"); rp.type = "button"; rp.className = "sm"; rp.textContent = "Valori del CCNL";
+  rp.addEventListener("click", ()=>{ bozzaImp.giorni = giorniSez(sez, bozzaImp.ruolo); GIORNI_VOCI.forEach(([k])=>delete bozzaImp["_g_" + k]); disegnaSet(); });
+  az.append(rp); box.append(az); C.append(box);
 }
 function setModuli(C){
   const Z = SEZ[bozzaImp.sezione] || SEZ.SM, ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; };
@@ -1778,7 +1841,7 @@ function esportaAccordo(){ // solo importi e regole: niente retribuzione
   const v = {}; Object.entries(INDS).forEach(([k, x])=>{ if (!PERSONALI.includes(k) && !["versione","aggiornato","accordo"].includes(k)) v[k] = x; });
   const nome = INDS.accordo || "accordo", f = "accordo_" + nome.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".json";
   // (14/12, Cesare) l'accordo porta anche la normativa: contratto, riposi, notti e moduli (i moduli valgono per lo stesso ruolo)
-  const normativa = {sezione:IMP.sezione, ruolo:IMP.ruolo, impresa:IMP.impresa, rsOre:IMP.rsOre, rsAnno:IMP.rsAnno, nottiAnno:IMP.nottiAnno, predefinito:IMP.predefinito, equipaggi:IMP.equipaggi};
+  const normativa = {sezione:IMP.sezione, ruolo:IMP.ruolo, impresa:IMP.impresa, rsOre:IMP.rsOre, rsAnno:IMP.rsAnno, nottiAnno:IMP.nottiAnno, giorni:IMP.giorni, predefinito:IMP.predefinito, equipaggi:IMP.equipaggi};
   condividi(f, new Blob([JSON.stringify({app:"ferroregistro-accordo", versione:2, nome, valori:v, normativa}, null, 1)], {type:"application/json"}), "application/json");
   msg("Accordo esportato con le impostazioni salvate (non quelle ancora da salvare). Il collega lo carica con Importa accordo (ingranaggio).");
 }
@@ -1888,6 +1951,61 @@ function intervalli(blk){
 function notturno(b){ if (b.ass) return false; const g = new Date(b.ini); g.setHours(0,0,0,0);
   for (; g < b.fin; g.setDate(g.getDate()+1)) { const c = new Date(g); c.setHours(5); if (sovrap(b.ini, b.fin, g, c) > 0) return true; } return false; }
 const oreIt = h => (Math.round(h*10)/10).toLocaleString("it-IT") + " h";
+// (17/12, Cesare: "Vai così") CONTROLLI SU PIÙ GIORNI. Limiti in IMP.giorni (Normativa › Riposi e notti tra più giorni), regole e riferimenti in giorniSez().
+// Il turno aperto conta com'è adesso (anche mentre lo rimoduli): per ogni attività l'orario effettivo se c'è, altrimenti il programmato.
+function bloccoVivo(b){
+  if (!S || !b || b.ass || b.k !== S.data || S.assenza || !S.seq || !S.seq.length) return b;
+  let i = null, f = null; for (const a of S.seq) { const x = D(a.inizio) || D(a.p_ini), y = D(a.fine) || fineProg(a) || (x && a.dur ? new Date(x.getTime() + a.dur*M) : null);
+    if (x && (!i || x < i)) i = x; if (y && (!f || y > f)) f = y; }
+  return i && f && f > i ? Object.assign({}, b, {ini:i, fin:f}) : b; }
+const blocchiCtl = (k0, k1) => blocchi(k0, k1).map(bloccoVivo).sort((a, b)=>a.ini - b.ini);
+function in05(da, a){ let m = 0; const g = new Date(da); g.setHours(0,0,0,0); // minuti dentro la fascia 0-5
+  for (; g < a; g.setDate(g.getDate()+1)) { const c = new Date(g); c.setHours(5); m += sovrap(da, a, g, c)/M; } return m; }
+const durIt = ms => { const m = Math.round(ms/M); return Math.floor(m/60) + " h" + (m%60 ? " " + pad(m%60) + "'" : ""); };
+const meseDi = b => dataDi(b.k).slice(0,7);
+function controlli(BL){ // -> [{k (turno), g (giorno della casella), t (testo), cit}]
+  const G = IMP.giorni || giorniSez(IMP.sezione, IMP.ruolo), Z = sezDi(), X = Z.rif, sez = IMP.sezione, c3 = sez === "SP3", out = [], H = 3600000;
+  const add = (b, t, cit, a) => out.push({k:b.k, g:dataDi(b.k), t, cit: "CCNL 22/05/2025, " + cit, a: a ? a.k : null}); // a = turno prima (riposo dopo di lui)
+  const T = BL.filter(b=>!b.ass), ASS = BL.filter(b=>b.ass), IV = intervalli(BL), lk = new Set(rfrValidi().map(([a, b])=>a + "|" + b));
+  const rel = T.map((A, i)=>{ const B = T[i+1]; if (!B) return null; // legame tra un turno e il successivo
+    const gap = B.ini - A.fin, sep = gap > 7*24*H || gap < 0 || ASS.some(x=>x.ini < B.ini && x.fin > A.fin);
+    const rfr = !sep && lk.has(A.k + "|" + B.k), rs = !sep && !rfr && IV.some(x=>x.rs && x.B === B);
+    return {gap, sep, rfr, rs}; });
+  const nt = T.map(notturno);
+  T.forEach((A, i)=>{ const r = rel[i], B = T[i+1]; if (!r || r.sep) return;
+    if (!r.rfr && !r.rs) { // riposo giornaliero in residenza
+      let req = nt[i] ? G.rgN : G.rgD, perche = nt[i] ? "dopo un turno notturno" : "dopo un turno diurno";
+      if (G.rg2N && nt[i]) { const pr = rel[i-1], secondo = i > 0 && nt[i-1] && pr && !pr.sep && !pr.rs && !pr.rfr, primo = nt[i+1];
+        if (secondo || primo) { const dopoRfr = primo && !secondo && rel[i+1] && rel[i+1].rfr; req = Math.max(req, dopoRfr ? G.rg2NR : G.rg2N); perche = "tra due notti consecutive" + (dopoRfr ? ", la 2ª seguita da RFR" : ""); } }
+      if (req && r.gap < req*H - 30000) add(B, "Riposo prima del turno: " + durIt(r.gap) + ", minimo " + numIt(req) + " h " + perche + " (fine del turno prima alle " + hm(A.fin) + ")", "2.7." + X + ".2 a)", A);
+    }
+    if (r.rs && A.fin.getHours() < 6 && B.ini.getHours() < 6) add(B, "Dopo il riposo settimanale il turno inizia alle " + hm(B.ini) + ": il turno prima è finito alle " + hm(A.fin) + ", quindi non si riprende prima delle 6", "art. 27 p. 1.11 e 2.4.4", A);
+    if (r.rfr) {
+      const n05 = in05(A.fin, B.ini), corto = (sez === "SP2" || c3) && r.gap >= 6*H && n05 >= 240;
+      if (G.rfrMin && !corto && (r.gap < G.rfrMin*H - 30000 || n05 <= 0)) add(A, "RFR di " + durIt(r.gap) + (n05 <= 0 ? " che non tocca la fascia 0-5" : ", minimo " + numIt(G.rfrMin) + " h"), "2.7." + X + ".3 a)");
+      if (G.assMax && B.fin - A.ini > G.assMax*H + 30000) add(A, "Assenza dalla residenza con RFR: " + durIt(B.fin - A.ini) + " (" + hm(A.ini) + " → " + hm(B.fin) + " del " + B.fin.getDate() + "), massimo " + numIt(G.assMax) + " h", "2.7." + X + ".3 " + (c3 ? "d)" : "c)"));
+      const lav = (A.fin - A.ini) + (B.fin - B.ini); if (G.rfrSomma && lav > G.rfrSomma*H + 30000) add(A, "Lavoro di andata e ritorno con RFR: " + durIt(lav) + ", massimo " + numIt(G.rfrSomma) + " h", "2.7." + X + ".1 a)");
+    }
+  });
+  // tra due riposi settimanali: notti e RFR
+  let nN = 0, nR = 0, ultN = -9;
+  T.forEach((A, i)=>{ const pr = rel[i-1]; if (i === 0 || !pr || pr.sep || pr.rs) { nN = 0; nR = 0; ultN = -9; }
+    if (pr && pr.rfr && !pr.sep) { nR++; if (G.rfrTraRS && nR > G.rfrTraRS) add(T[i-1], nR + "° RFR tra due riposi settimanali (massimo " + numIt(G.rfrTraRS) + ")", "2.7." + X + ".3 " + (c3 ? "c)" : "b)")); }
+    if (!nt[i]) return; nN++;
+    if (G.nTraRS && nN > G.nTraRS) add(A, nN + "° servizio notturno tra due riposi settimanali (massimo " + numIt(G.nTraRS) + ")", "2.7." + X + ".5 a)");
+    else if (sez === "SM" && nN === 3 && G.nTraRS === 3) {
+      if (ultN === i - 1 && !(pr && pr.rfr)) add(A, "3° servizio notturno tra due RS subito dopo la notte precedente: il 3° non può essere consecutivo", "2.7.D.5 a)");
+      else if (in05(A.ini, A.fin) > 60) add(A, "3° servizio notturno tra due RS con " + Math.round(in05(A.ini, A.fin)) + "' nella fascia 0-5 (massimo 1 ora)", "2.7.D.5 a)"); }
+    ultN = i; });
+  // al mese
+  const perM = {}, rfrM = {};
+  T.forEach((A, i)=>{ const m = meseDi(A);
+    if (nt[i]) { perM[m] = (perM[m]||0) + 1; if (G.nMese && perM[m] > G.nMese) add(A, perM[m] + "° servizio notturno nel mese (massimo " + numIt(G.nMese) + ")", "2.7." + X + ".5 b)"); }
+    const r = rel[i]; if (r && r.rfr && !r.sep) { rfrM[m] = (rfrM[m]||0) + 1; if (G.rfrMese && rfrM[m] > G.rfrMese) add(A, rfrM[m] + "° RFR nel mese (massimo " + numIt(G.rfrMese) + ")", "2.7." + X + ".3 " + (c3 ? "c)" : "b)")); } });
+  return out; }
+// controlli attorno a un giorno: 6 settimane intorno, così i conteggi tra due RS e del mese sono completi
+function controlliDi(k){ const g = dataDi(k), m0 = g.slice(0,7) + "-01", d = d0Di(m0); d.setMonth(d.getMonth()+1); d.setDate(0);
+  return controlli(blocchiCtl(kPiu(m0, -21), kPiu(kDi(d), 21))); }
 
 // TORTA delle attività (Cesare 14/12): solo turni conclusi (niente in corso né futuri). Doppio tocco = ore, minuti, percentuale.
 const TORTA_G = [["treno","Condotta treno","#2E6FB7"],["loco","Accessorie locomotiva","#8FB8E0"],["scorta","Scorta","#3F8F99"],["brief","Briefing/debriefing","#b5bcc9"],["attesa","Attesa e soste","#6f7d91"],
@@ -1940,6 +2058,7 @@ function renderMese(){
   $("mTit").textContent = MESI[m-1] + " " + y;
   const IM = meseInd ? indMese(meseV) : null;
   const BL = blocchi(kPiu(kP, -10), kPiu(kU, 10)), IVt = meseInd ? [] : intervalli(BL), IV = IVt.filter(x=>RIP.has(tipoRip(x))), rip = !meseInd && RIP.size > 0;
+  const BLc = meseInd ? [] : blocchiCtl(kPiu(kP, -21), kPiu(kU, 21)), VIO = meseInd ? [] : controlli(BLc); // (17/12) controlli su più giorni
   $("mChkL").hidden = meseInd; document.querySelectorAll("#mChkL input").forEach(i=>{ i.checked = RIP.has(i.dataset.r); });
   const gr = $("mGr"); if (mTr && mTr.el && gr.contains(mTr.el)) $("mTrHold").append(mTr.el); gr.textContent = ""; // (16/12) la casella trascinata resta viva (eventi del dito)
   ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach((w,i)=>{ const d = document.createElement("div"); d.className = "wd" + (i===6 ? " dom" : ""); d.textContent = w; d.setAttribute("role","columnheader"); gr.append(d); });
@@ -1972,7 +2091,8 @@ function renderMese(){
     else if (tur.length) { const t = tur[0]; nLav++; minTot += (t.pFin - t.pIni)/M; riga("o", hm(t.pIni)); riga("o f", hm(t.pFin)); et += ": turno " + hm(t.pIni) + "-" + hm(t.pFin); if (t.codice) b.title = t.codice; }
     else if (smo) { const s = document.createElement("span"); s.className = "smT"; s.innerHTML = "<b>SM</b>"; s.append(document.createTextNode(hm(smo.pFin))); b.append(s); et += ": smonto notte fino alle " + hm(smo.pFin) + (smRs ? ", poi riposo settimanale" : ""); }
     else et += ": nessun turno";
-    if (rip && fasce(b, k, IV) && !cl) et += ", riposo settimanale"; // (15/12 sera, Cesare) i giorni di RS non si colorano più: l'RS si vede solo nella striscia riposi
+    if (rip && fasce(b, k, IV) && !cl) et += ", riposo settimanale";
+    const vv = VIO.filter(v=>v.g === k); if (vv.length) { b.classList.add("vio"); et += ", " + (vv.length === 1 ? "una regola CCNL non rispettata" : vv.length + " regole CCNL non rispettate"); } // (15/12 sera, Cesare) i giorni di RS non si colorano più: l'RS si vede solo nella striscia riposi
     b.setAttribute("aria-label", et);
     const chiave = e => { const h = e && e.target && e.target.closest && e.target.closest(".hf"); return h ? h.dataset.k : tur.length === 2 && e && e.clientY != null ? (e.clientY - b.getBoundingClientRect().top < b.offsetHeight/2 ? tur[0].k : tur[1].k) : chiavi[0]; };
     premiMese(b, chiave, e=>{ const kk = chiave(e);
@@ -1997,6 +2117,8 @@ function renderMese(){
   $("mSel").innerHTML = ""; if (ks) { const b = document.createElement("b"); b.textContent = giornoIt(ks); $("mSel").append(b, document.createTextNode(": " +
     (iS && iS.assenza ? nomeAss(iS.assenza) : iS ? "turno " + (iS.ini ? hm(iS.ini) + "-" + hm(iS.fin) : "") + (iS.codice ? " · " + iS.codice : "") + (lk ? " · RFR " + (lk[0]===ks ? "dopo" : "prima") : "") + ". Il tasto Turno lo apre." : sS ? "smonto notte fino alle " + hm(sS.fin) : "nessun turno") +
     (meseInd && IM.giorni[ks] ? " Indennità " + eur(IM.giorni[ks].tot) + "." : ""))); }
+  const mV = $("mVio"); mV.textContent = ""; if (ks) VIO.filter(v=>v.g === dataDi(ks)).forEach(v=>{ const d = document.createElement("div"), sm = document.createElement("small");
+    d.textContent = (nTurno(v.k) === 2 ? "2° turno: " : "") + v.t; sm.textContent = v.cit; d.append(sm); mV.append(d); });
   $("mOrari").hidden = meseInd; $("mInd").hidden = !meseInd;
   if (meseInd) { const t = IM.tot;
     $("iL2").textContent = MESI[m-1] + " " + y; $("iT2").textContent = eur(t.tot);
@@ -2010,8 +2132,12 @@ function renderMese(){
     const nRs = IVt.filter(x=>x.rs && x.a > d0Di(kP) && x.da < new Date(y, m, 1)).length;
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
       (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "recupero festivo" : "recuperi festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
+    // (17/12) notti del mese col limite e giorni fuori regola
+    const nNo = BLc.filter(x=>!x.ass && meseDi(x) === meseV && notturno(x)).length, G = IMP.giorni || {}, gV = new Set(VIO.filter(v=>v.g.startsWith(meseV)).map(v=>v.g)).size;
+    if (nNo) $("mRiep").insertAdjacentHTML("beforeend", ` · <b${G.nMese && nNo > G.nMese ? ' class="bad"' : ""}>${nNo}</b> ${nNo === 1 ? "notte" : "notti"}` + (G.nMese ? " su " + G.nMese : ""));
+    if (gV) $("mRiep").insertAdjacentHTML("beforeend", ` · <b class="bad">${gV}</b> ${gV === 1 ? "giorno" : "giorni"} col bordo rosso: toccalo per sapere quale regola`);
     $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span>' + ICO_MUTUA.replace(' class="mu"', '') + 'mutua</span><span>' + ICO_SOLE.replace(' class="mu"', '') + 'turno diurno</span><span>' + ICO_LUNA.replace(' class="mu"', '') + 'turno notturno</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
-      (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
+      (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff4f45"></i>regola CCNL tra più giorni non rispettata (riposo, RFR, notti)</span>';
     torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
     $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire, copiare, incollare o eliminare il turno, segnare ferie, mutua, permesso o recupero festivo, o collegare due turni con un RFR. Per spostare un turno tienilo premuto e trascinalo su un altro giorno (sulle frecce del mese per cambiare mese). Tieni premuto il tasto Mese per le indennità del mese.";
   }
@@ -2138,7 +2264,10 @@ function operaG(ks, fn, testo, arrivo){
   if (S && tutti.includes(S.data)) { if (modifica) { modifica = false; base = null; sporco = false; } S = null; PRG = null; } // si rilegge dall'archivio (carica qui sotto)
   fn(); [...new Set(tutti.map(dataDi))].forEach(g=>ordinaG(g, mappa)); rfrPuliti(tutti);
   mAnnulla = {f, sel: selMese}; $("mAnnT").textContent = testo; $("mAnn").hidden = false; clearTimeout(mAnnT); mAnnT = setTimeout(()=>{ $("mAnn").hidden = true; mAnnulla = null; }, 20000);
-  chiudiGio(); msg(""); selMese = mappa.arrivo; carica(mappa.arrivo); }
+  chiudiGio(); msg(""); selMese = mappa.arrivo; carica(mappa.arrivo);
+  // (17/12, Cesare) avviso subito se lo spostamento rompe un riposo o un limite tra più giorni (il giorno ha anche il bordo rosso)
+  try { const ar = mappa.arrivo, V = controlliDi(ar).filter(v=>v.k === ar || v.a === ar);
+    if (V.length) { const w = document.createElement("b"); w.className = "mAvv"; w.textContent = " Attenzione: " + (V[0].k === ar ? V[0].t : giornoIt(V[0].k) + ": " + V[0].t) + (V.length > 1 ? " (e altre " + (V.length - 1) + ")" : "") + "."; $("mAnnT").append(w); } } catch(e) {} }
 $("mAnnB").addEventListener("click", ()=>{ if (!mAnnulla) return; const a = mAnnulla; mAnnulla = null; clearTimeout(mAnnT); $("mAnn").hidden = true;
   if (S && a.f.g[S.data] && modifica) { modifica = false; base = null; sporco = false; } rimettiG(a.f); selMese = a.sel; carica(a.sel || S.data); msg("Fatto: tutto com'era prima."); });
 function spostaTurno(da, a){ // a = chiave libera (giorno o 2° turno)
@@ -2296,8 +2425,11 @@ function renderAnno(){
   BL.forEach(b=>{ if (!b.k.startsWith(annoV)) return; const q = oreM[+b.k.slice(5,7) - 1]; if (b.ass) { q.ass++; return; } q.n++;
     const h = (b.fin - b.ini)/3600000; if (b.conc || b.fin <= ora) q.f += h; else q.p += h; });
   const maxH = Math.max(1, ...oreM.map(q=>q.f + q.p)); let totF = 0, totP = 0, totN = 0;
+  // (17/12) giorni fuori regola (controlli su più giorni) e servizi notturni di ogni mese
+  const VY = controlli(blocchiCtl(kPiu(kP, -21), kPiu(kU, 21))), vM = Array.from({length:12}, (_, i)=>new Set(VY.filter(v=>v.g.startsWith(y + "-" + pad(i+1))).map(v=>v.g)).size);
   oreM.forEach((q, i)=>{ totF += q.f; totP += q.p; totN += q.n; const b = document.createElement("button"); b.type = "button"; b.className = "yM" + (y + "-" + pad(i+1) === curM ? " cur" : "");
-    b.innerHTML = `<span class="ym">${MESI[i].slice(0,3)}</span><span class="yh">${q.f || q.p ? oreMin(Math.round((q.f + q.p)*60)) : "—"}</span><span class="yp">${q.p && q.f ? oreMin(Math.round(q.f*60)) + " fatte" : q.p ? "programmate" : q.n ? q.n + (q.n===1 ? " turno" : " turni") : ""}${q.ass ? " · " + q.ass + " ass." : ""}</span><span class="yb"><i style="width:${q.f/maxH*100}%;background:#2E6FB7"></i><i style="width:${q.p/maxH*100}%;background:#8FB8E0;opacity:.6"></i></span>`;
+    if (vM[i]) b.classList.add("vio");
+    b.innerHTML = `<span class="ym">${MESI[i].slice(0,3)}</span><span class="yh">${q.f || q.p ? oreMin(Math.round((q.f + q.p)*60)) : "—"}</span><span class="yp">${q.p && q.f ? oreMin(Math.round(q.f*60)) + " fatte" : q.p ? "programmate" : q.n ? q.n + (q.n===1 ? " turno" : " turni") : ""}${q.ass ? " · " + q.ass + " ass." : ""}${vM[i] ? ` · <span class="yv">${vM[i]} fuori regola</span>` : ""}</span><span class="yb"><i style="width:${q.f/maxH*100}%;background:#2E6FB7"></i><i style="width:${q.p/maxH*100}%;background:#8FB8E0;opacity:.6"></i></span>`;
     b.setAttribute("aria-label", MESI[i] + ": " + oreMin(Math.round(q.f*60)) + " ore fatte, " + oreMin(Math.round(q.p*60)) + " programmate");
     b.addEventListener("click", ()=>{ meseV = y + "-" + pad(i+1); meseInd = false; location.hash = "mese"; }); gr.append(b); });
   $("yRiep").innerHTML = totN ? `<b>${totN}</b> turni · <b>${oreMin(Math.round(totF*60))}</b> h lavorate` + (totP ? ` · <b>${oreMin(Math.round(totP*60))}</b> h programmate` : "") : "Nessun turno in quest'anno.";
@@ -2311,6 +2443,10 @@ function renderAnno(){
   pN.innerHTML = `<b>${cn}</b> su ${IMP.nottiAnno}` + (cn - nf ? ` (${cn - nf} programmati)` : "") + (rn.proj != null ? ` · al 31/12 circa <b>${Math.round(rn.proj)}</b>.` : ".") +
     (rn.quando ? ` <span class="bad">${rn.come === "fatto" ? "Limite superato il " : rn.come === "prog" ? "Limite superato dal programmato il " : "Lo supereresti verso il "}${dataBreve(rn.quando)}.</span>` : cn && rn.anno == null ? ' <span class="good">Entro il limite.</span>' : "") + suAnno(rn, v=>Math.round(v), IMP.nottiAnno, false);
   $("yNotti").append(pN);
+  { const nM = IMP.giorni && IMP.giorni.nMese, row = document.createElement("div"); row.className = "yNM"; row.setAttribute("aria-label", "Servizi notturni per mese" + (nM ? ", massimo " + nM : ""));
+    for (let i = 0; i < 12; i++) { const c = BL.filter(b=>!b.ass && b.k.startsWith(y + "-" + pad(i+1)) && notturno(b)).length, sp = document.createElement("span");
+      if (nM && c > nM) sp.className = "sup"; sp.innerHTML = `<b>${c || "·"}</b>${MESI[i].slice(0,1).toUpperCase()}`; sp.title = MESI[i] + ": " + c + (nM ? " su " + nM : ""); row.append(sp); }
+    const pm = document.createElement("p"); pm.innerHTML = "Per mese" + (nM ? ": massimo <b>" + nM + "</b>" : "") + " (Normativa › Riposi e notti tra più giorni)."; $("yNotti").append(row, pm); }
   // riposi settimanali: ore cumulate (ogni RS conta quando finisce; si tiene solo la parte dentro l'anno)
   const rs = intervalli(BL).filter(x=>x.rs && x.a > x0 && x.da < x1); let cr = 0;
   const pr = rs.map(x=>{ const h = (Math.min(x.a, x1) - Math.max(x.da, x0))/3600000; cr += h; return {t: x.a < x1 ? x.a : new Date(x1 - 1), v:cr, fatto: x.a <= ora}; });
@@ -2367,7 +2503,7 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
       let ni = null; const jn = j.normativa;
       if (jn && typeof jn === "object") { // (14/12) normativa dell'accordo: il ruolo resta il mio; i moduli si prendono solo se l'accordo è dello stesso ruolo
         const sez = SEZ[jn.sezione] ? jn.sezione : IMP.sezione, ruolo = ruoliDi(sez).includes(IMP.ruolo) ? IMP.ruolo : "PDM", stessi = jn.ruolo === ruolo && Array.isArray(jn.equipaggi);
-        ni = impNorm(Object.assign({}, IMP, {sezione:sez, ruolo, impresa: jn.impresa || IMP.impresa, rsOre:jn.rsOre, rsAnno:jn.rsAnno, nottiAnno:jn.nottiAnno},
+        ni = impNorm(Object.assign({}, IMP, {sezione:sez, ruolo, impresa: jn.impresa || IMP.impresa, rsOre:jn.rsOre, rsAnno:jn.rsAnno, nottiAnno:jn.nottiAnno, giorni: jn.giorni || (sez !== IMP.sezione ? giorniSez(sez, ruolo) : IMP.giorni)},
           stessi ? {equipaggi:jn.equipaggi, predefinito:jn.predefinito} : sez !== IMP.sezione || ruolo !== IMP.ruolo ? {equipaggi:moduliSez(sez, ruolo), predefinito:null} : {})); }
       indsSalva(n); if (ni) impSalva(ni);
       if ($("dSet").open) { bozzaImp = JSON.parse(JSON.stringify(IMP)); bozzaInd = JSON.parse(JSON.stringify(INDS)); setInfo = "Accordo \"" + n.accordo + "\" caricato e salvato" + (ni ? ": normativa e retributiva." : ": retributiva."); disegnaSet(); }
