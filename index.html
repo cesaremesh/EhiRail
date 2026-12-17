@@ -384,6 +384,11 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 /* G6: grafici dell'Anno: valori al tocco */
 .graf{position:relative;touch-action:pan-y}.gTip{position:absolute;top:2px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.gTip b{color:var(--amb,var(--yel))}.gCur{position:absolute;top:12px;width:0;border-left:1.5px solid var(--amb,var(--yel));pointer-events:none}.gTip[hidden],.gCur[hidden]{display:none}
 .yM.vio,[data-skin=banco] .yM.vio{border-color:#ff4f45;box-shadow:inset 0 0 0 1px #ff4f45}
+/* (17/12) primo avvio guidato, suggerimenti e dati di esempio */
+.ben .iCorpo{padding-bottom:8px}.ben .bPas{font:600 13px Barlow,sans-serif;color:var(--mut)}.ben .bIntro{font-size:16px;line-height:1.45;margin:6px 0 12px}
+.ben .bPunti{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}.ben .bPunti i{width:8px;height:8px;border-radius:50%;background:var(--line)}.ben .bPunti i.on{background:var(--yel)}
+.tip{display:flex;gap:10px;align-items:center;margin:4px 0 10px;padding:10px 12px;border-radius:10px;background:#1f2a3a;border:1px solid #3d5a80;color:var(--ink);font-size:15px;line-height:1.35}.tip span{flex:1}.tip .sm{flex:none}
+.mBand.es{background:#3a3110;border-color:#a8871d}
 /* G7: transizioni leggere tra le schede e nello scorrere */
 @keyframes entraD{from{opacity:.35;transform:translateX(18px)}to{opacity:1;transform:none}}@keyframes entraS{from{opacity:.35;transform:translateX(-18px)}to{opacity:1;transform:none}}
 .entraD{animation:entraD .2s ease-out}.entraS{animation:entraS .2s ease-out}
@@ -400,6 +405,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 <div class="wrap">
 <nav class="tabs"><a href="#anno" id="tY">Anno</a><a href="#mese" id="tM">Mese</a><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><button type="button" class="sm sBk" id="bSetB" hidden aria-label="Indietro">‹</button><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
+<dialog class="imp ben" id="dBen" aria-labelledby="dBenT"><div class="iTop"><button type="button" class="sm sBk" id="bBenB" hidden aria-label="Indietro">‹</button><h2 id="dBenT">Benvenuto</h2><span class="bPas" id="bBenP"></span></div><div class="iCorpo" id="dBenC"></div><div class="iFoot" id="dBenF"></div></dialog>
 <dialog class="imp" id="dGio" aria-labelledby="dGioT"><div class="iTop"><h2 id="dGioT"></h2><button type="button" class="sm" id="bGioX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="dGioN"></p><div class="espL" id="dGioL"></div></div></dialog>
 <dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da mandare a Claude</small></button></div></div></dialog>
 <div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div id="hDd"><label for="dd">Turno del</label><input id="dd" type="date"><div class="nTur" id="nTur" hidden><button type="button" class="sm" data-n="1">1° turno</button><button type="button" class="sm" data-n="2">2° turno</button></div></div></div>
@@ -423,6 +429,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
   <div class="undo" id="undo" hidden><span id="uT"></span><span class="uB"><button class="sm" data-d="-5">−5'</button><button class="sm" data-d="-1">−1'</button><button class="sm" data-d="1">+1'</button><button class="sm" id="bUn">Annulla</button></span></div>
 </div>
 
+<div class="tip" id="tip" hidden role="note"><span id="tipT"></span><button type="button" class="sm" id="tipX">Ho capito</button></div>
 <div class="dock" id="dock" hidden><div class="dIn" id="dIn"></div></div>
 <script>(function(){ const d = document.getElementById("dIn"), r = document.createElement("div"); r.className = "dRow"; // (12/12, Cesare) Fuori programma accanto ad Avanti
   r.append(document.getElementById("fuori"), document.getElementById("bAv")); d.append(document.getElementById("avv1"), document.getElementById("undo"), r); })();</script>
@@ -433,6 +440,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
   <div class="mChk" id="mChkL"><span>Riposi nella striscia</span><label><input type="checkbox" data-r="rs">RS</label><label><input type="checkbox" data-r="rg">RG</label><label><input type="checkbox" data-r="rfr">RFR</label></div>
   <div class="mBand" id="mBand" hidden><span id="mBandT"></span><button type="button" class="sm" id="mBandX">Annulla</button></div>
   <div class="mBand app" id="mApp" hidden><span id="mAppT"></span><button type="button" class="sm" id="mAppX">Svuota</button></div>
+  <div class="mBand es" id="mEs" hidden><span>Stai guardando un mese di esempio: i turni sono finti.</span><button type="button" class="sm" id="mEsX">Cancella esempio</button></div>
   <div class="mBand ann" id="mAnn" hidden><span id="mAnnT"></span><button type="button" class="sm" id="mAnnB">Annulla</button></div>
   <div id="mTrHold" aria-hidden="true"></div>
   <p class="mSel" id="mSel" aria-live="polite"></p>
@@ -1445,6 +1453,7 @@ function renderTutto(){
   document.querySelectorAll(".bmVelo").forEach(x=>x.remove());
   const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : location.hash === "#mese" ? "M" : location.hash === "#anno" ? "Y" : "T";
   { const ord = {Y:0, M:1, T:2, A:2, I:2}; if (vistaPrima && vistaPrima !== vista && ord[vistaPrima] !== ord[vista]) anima($("v" + vista), ord[vista] > ord[vistaPrima] ? 1 : -1); vistaPrima = vista; }
+  setTimeout(()=>{ try { suggerisci(vista); } catch(e) {} }, 0); // (17/12) suggerimenti del primo avvio
   $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I"; $("vM").hidden = vista!=="M"; $("vY").hidden = vista!=="Y";
   // (14/12, Cesare) barra in basso: Anno / Mese / Turno. "Indennità turno" (pressione lunga su Turno) e Attività tengono acceso il tasto Turno.
   $("tT").className = vista==="T" || vista==="A" || vista==="I" ? "on" : "";
@@ -1674,6 +1683,9 @@ function setRoot(C){
   ea.append(be, bi); box.append(ea); C.append(box);
   // (14/12 sera, Cesare) Normativa e Retributiva sotto la scelta degli accordi
   setMenu(C, [["norm", "Normativa", "Contratto e ruolo, riposo settimanale, notti, ferie e permessi, moduli di equipaggio"], ["retr", "Retributiva", "Straordinario, notturno, domenica e festivi, trasferta, assenza dalla residenza, turno"]]);
+  // (17/12) primo avvio guidato: si riapre da qui, con i suggerimenti da capo
+  const bv = document.createElement("div"); bv.className = "btns"; const bb = document.createElement("button"); bb.type = "button"; bb.className = "sm"; bb.textContent = "Rivedi il benvenuto e i suggerimenti";
+  bb.addEventListener("click", ()=>{ try { localStorage.removeItem("turno.suggerimenti"); } catch(e) {} $("dSet").close(); apriBenv(); }); bv.append(bb); C.append(bv);
 }
 function setNumeri(C, righe){
   const box = document.createElement("div"); box.className = "sI";
@@ -1849,8 +1861,97 @@ $("bSet").addEventListener("click", ()=>apriSet());
 // (13/12 sera, Cesare) primo avvio di un collega: nessuna impostazione e nessun turno sul telefono = si apre il profilo.
 // Chiuso senza salvare: restano i valori predefiniti (merci, MEC3), salvati per non richiederlo a ogni apertura.
 $("dSet").addEventListener("close", ()=>{ if (!benvenuto) return; benvenuto = false; if (!localStorage.getItem(IMP_KEY)) impSalva(IMP); });
-if (!IN_CLAUDE) { try { if (!localStorage.getItem(IMP_KEY) && !Object.keys(localStorage).some(k=>k.startsWith("turno.v2.") || k.startsWith("turno.prog.")))
-  { benvenuto = true; setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriSet("n:profilo"); }, 400); } } catch(e) {} }
+// (17/12, Cesare: "Sì mi va bene così") PRIMO AVVIO GUIDATO: parte solo con l'app vuota (niente impostazioni né turni) e si riapre dall'ingranaggio.
+// 1 profilo (impresa, contratto, ruolo) -> 2 accordo aziendale (file di un collega o valori CCNL) -> 3 come inserire i turni (a mano, file, vuoto, esempio).
+// Dopo il benvenuto compaiono una volta sola alcuni suggerimenti (turno.guida = "1", già visti in turno.suggerimenti).
+let BEN = null;
+const vuotaApp = () => { try { return !localStorage.getItem(IMP_KEY) && !Object.keys(localStorage).some(k=>k.startsWith("turno.v2.") || k.startsWith("turno.prog.")); } catch(e) { return false; } };
+function apriBenv(){ BEN = {p:0, sez:IMP.sezione, ruolo:IMP.ruolo, impresa:IMP.impresa || ""}; disegnaBenv(); apriDlg($("dBen")); }
+function benvSalvaProfilo(){ const cambia = BEN.sez !== IMP.sezione || BEN.ruolo !== IMP.ruolo;
+  const n = impNorm(Object.assign({}, IMP, {sezione:BEN.sez, ruolo:BEN.ruolo, impresa:BEN.impresa}, cambia ? {equipaggi:moduliSez(BEN.sez, BEN.ruolo), predefinito:null, giorni:giorniSez(BEN.sez, BEN.ruolo)} : {}));
+  if (n) impSalva(n); }
+function fineBenv(vai){ try { localStorage.setItem("turno.benv", "fatto"); localStorage.setItem("turno.guida", "1"); } catch(e) {}
+  if (!localStorage.getItem(IMP_KEY)) impSalva(IMP); BEN = null; $("dBen").close(); if (vai) { if (location.hash === "#" + vai) renderTutto(); else location.hash = vai; } else renderTutto(); }
+function disegnaBenv(){
+  const C = $("dBenC"), F = $("dBenF"), p = BEN.p; C.textContent = ""; F.textContent = "";
+  const tit = ["Benvenuto in FerroRegistro", "Accordo aziendale", "I tuoi turni"][p]; $("dBenT").textContent = tit; $("bBenP").textContent = (p + 1) + " di 3"; $("bBenB").hidden = p === 0;
+  const par = (t, cl) => { const e = document.createElement("p"); e.className = cl || "bIntro"; e.textContent = t; C.append(e); return e; };
+  const voci = () => { const L = document.createElement("div"); L.className = "espL"; C.append(L); return (t, sub, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; const sm = document.createElement("small"); sm.textContent = sub; b.append(sm); b.addEventListener("click", fn); L.append(b); }; };
+  const bott = (t, fn, go) => { const b = document.createElement("button"); b.type = "button"; if (go) b.className = "go"; b.textContent = t; b.addEventListener("click", fn); F.append(b); };
+  if (p === 0) {
+    par("Registra i tuoi turni, controlla i limiti del CCNL mentre lavori e tieni il conto di ore, notti, riposi e indennità. I dati restano solo sul telefono.");
+    par("Dimmi per chi lavori: l'app carica i limiti e gli importi del tuo contratto. Li puoi cambiare quando vuoi dall'ingranaggio.", "iNota");
+    const pf = document.createElement("div"); pf.className = "sI prof";
+    const riga = (et, el, nota) => { const r = document.createElement("div"); r.className = "r tx"; const l = document.createElement("label"); l.textContent = et; el.id = "bP_" + et.replace(/\W+/g, ""); l.htmlFor = el.id;
+      if (nota) { const sm = document.createElement("small"); sm.textContent = nota; l.append(sm); } r.append(l, el); pf.append(r); };
+    const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = BEN.impresa; im.placeholder = "es. il nome della tua impresa"; im.addEventListener("input", ()=>{ BEN.impresa = im.value; });
+    const sz = document.createElement("select"); Object.entries(SEZ).forEach(([k, z])=>{ const o = document.createElement("option"); o.value = k; o.textContent = z.nome; sz.append(o); }); sz.value = BEN.sez;
+    const ru = document.createElement("select"); const ruoli = () => { ru.textContent = ""; ruoliDi(BEN.sez).forEach(k=>{ const o = document.createElement("option"); o.value = k; o.textContent = RUOLI[k]; ru.append(o); }); if (!ruoliDi(BEN.sez).includes(BEN.ruolo)) BEN.ruolo = "PDM"; ru.value = BEN.ruolo; };
+    ruoli(); sz.addEventListener("change", ()=>{ BEN.sez = sz.value; ruoli(); }); ru.addEventListener("change", ()=>{ BEN.ruolo = ru.value; });
+    riga("Impresa", im); riga("Contratto", sz, "Sezione del CCNL Mobilità/Area AF 22/05/2025 (merci o passeggeri)"); riga("Ruolo", ru); C.append(pf);
+    bott("Salta", ()=>{ benvSalvaProfilo(); fineBenv(); }); bott("Avanti", ()=>{ benvSalvaProfilo(); BEN.p = 1; disegnaBenv(); }, true);
+  } else if (p === 1) {
+    par("Se la tua impresa ha un accordo aziendale (importi diversi dal CCNL, indennità, deroghe), un collega che usa FerroRegistro te lo può passare come file.");
+    const v = voci();
+    v("Importa l'accordo di un collega", "Scegli il file .json che ti ha mandato (Esporta per i colleghi, dall'ingranaggio)", ()=>{ $("fImp").click(); BEN.p = 2; disegnaBenv(); });
+    v("Tengo i valori del CCNL", "Importi e limiti del contratto nazionale. Li correggi quando vuoi da Impostazioni › Retributiva", ()=>{ BEN.p = 2; disegnaBenv(); });
+    par("Attuale: " + (INDS.accordo || "CCNL") + ".", "iNota");
+  } else {
+    par("Come vuoi inserire i turni? Puoi cambiare strada quando vuoi.");
+    const v = voci();
+    v("Li scrivo a mano nel Mese", "Tieni premuto un giorno e scegli Inserisci turno. Per i turni che si ripetono usa Copia turno e Incolla turno", ()=>fineBenv("mese"));
+    v("Importo un file FerroRegistro", "Il file .json esportato da un'altra app FerroRegistro (Esporta › Tutti i dati)", ()=>{ fineBenv("mese"); $("fImp").click(); });
+    v("Parto vuoto", "Apri il Turno del giorno e registri le attività mentre le fai", ()=>fineBenv("turno"));
+    v("Prova con un mese di esempio", "Turni finti per vedere come funziona. Si cancellano con un tocco dal Mese", ()=>{ esempioCrea(); fineBenv("mese"); });
+  }
+  if (p > 0) bott("Chiudi", ()=>fineBenv(p === 2 ? "mese" : ""));
+  const pt = document.createElement("div"); pt.className = "bPunti"; pt.setAttribute("aria-hidden", "true"); for (let i = 0; i < 3; i++) { const d = document.createElement("i"); if (i === p) d.className = "on"; pt.append(d); } C.append(pt);
+}
+$("bBenB").addEventListener("click", ()=>{ if (BEN && BEN.p > 0) { BEN.p--; disegnaBenv(); } });
+$("dBen").addEventListener("cancel", e=>{ if (BEN) { e.preventDefault(); } }); // il benvenuto si chiude con Salta o scegliendo una strada
+// DATI DI ESEMPIO: un mese finto (questo mese), segnato con esempio:true e la lista in turno.esempio. Cancella toglie solo quei giorni.
+const ES_KEY = "turno.esempio";
+const esempioGiorni = () => { try { const v = JSON.parse(localStorage.getItem(ES_KEY)||"[]"); return Array.isArray(v) ? v : []; } catch(e) { return []; } };
+function esempioCrea(){
+  const [y, m] = oggi().slice(0,7).split("-").map(Number), n = new Date(y, m, 0).getDate(), ks = [];
+  const iso = d => kDi(d) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  // settimana tipo: 2 mattine, 2 pomeriggi, 1 notte, smonto, riposo; nella 2ª settimana un cambio turno troppo stretto (per vedere il bordo rosso)
+  const SCH = [[6,0,450],[6,0,450],[13,30,450],[14,0,450],[22,0,420],null,null];
+  const LUO = [["Scalo Nord","Porto"],["Interporto","Scalo Nord"],["Porto","Interporto"]];
+  for (let g = 1; g <= n; g++) { const w = (g - 1) % 7; let x = SCH[w]; if (!x) continue; if (g === 11) x = [6,0,450];
+    const k = y + "-" + pad(m) + "-" + pad(g), i0 = new Date(y, m-1, g, x[0], x[1]), f0 = new Date(i0.getTime() + x[2]*M), [da, a] = LUO[g % 3];
+    let t = new Date(i0); const att = [];
+    const add = (tipo, min, o) => { const f = new Date(t.getTime() + min*M); att.push(Object.assign({tipo, nome:tipo, inizio:iso(t), fine:iso(f), durata:min}, o||{})); t = f; };
+    const treno = 40000 + g*10;
+    add("Briefing", 15, {da, a:da}); add("Accessorie", 30, {da, a:da}); add("Treno", 150, {treno:String(treno), da, a}); add("Pausa", 30, {da:a, a});
+    add("Treno", Math.round((f0 - t)/M) - 50, {treno:String(treno + 1), da:a, a:da}); add("Udt Off", 10, {da, a:da}); add("Manovra", 25, {da, a:da}); add("Debriefing", 15, {da, a:da});
+    const pr = {data:k, codice:"Esempio " + (w + 1), mec:IMP.predefinito, fascia: x[0] >= 22 ? "notturno" : "diurno", inizio:iso(i0), fine:iso(f0), attivita:att, esempio:true};
+    if (localStorage.getItem(KEYP(k)) || localStorage.getItem(KEY(k))) continue; // mai sopra un giorno vero
+    try { localStorage.setItem(KEYP(k), JSON.stringify(pr)); } catch(e) {} MD[k] = {p:pr}; ks.push(k); }
+  try { localStorage.setItem(ES_KEY, JSON.stringify(esempioGiorni().concat(ks))); } catch(e) {}
+  meseCache.mese = null; meseV = oggi().slice(0,7); if (S && ks.includes(S.data)) carica(S.data); }
+function esempioCancella(){
+  const ks = esempioGiorni(); ks.forEach(k=>{ let p = null; try { p = JSON.parse(localStorage.getItem(KEYP(k))||"null"); } catch(e) {}
+    if (!p || !p.esempio) return; try { localStorage.removeItem(KEYP(k)); localStorage.removeItem(KEY(k)); } catch(e) {} delete MD[k]; });
+  RFR = RFR.filter(r=>!r.some(z=>ks.includes(z))); rfrSalva(); try { localStorage.removeItem(ES_KEY); } catch(e) {}
+  meseCache.mese = null; msg("Esempio cancellato."); if (S && ks.includes(S.data)) { if (modifica) { modifica = false; base = null; sporco = false; } carica(S.data); } else renderTutto(); }
+$("mEsX").addEventListener("click", e=>{ const b = e.currentTarget; if (!doppio(b, "Tocca ancora per cancellare")) return; esempioCancella(); });
+// SUGGERIMENTI: uno alla volta, nella scheda dove servono, una volta sola (solo dopo il benvenuto: chi usa già l'app non li vede)
+const SUGG = [["mese", "M", "Tieni premuto un giorno per inserire, copiare, incollare o eliminare un turno. Tienilo premuto e trascinalo per spostarlo su un altro giorno."],
+  ["meseRosso", "M", "Un giorno col bordo rosso non rispetta una regola del CCNL tra più giorni (riposi, RFR, notti): toccalo per leggere quale. I colori sono spiegati nella Legenda qui sotto."],
+  ["turno", "T", "Modifica turno apre il calendario del giorno: aggiungi le attività e trascinale per cambiare gli orari. Doppio tocco su un giorno del Mese apre il suo turno."],
+  ["guida", "G", "In servizio usa il tasto grande in basso: Inizia, poi Avanti chiude l'attività in corso e fa partire la prossima. Fuori programma serve per quelle non previste."],
+  ["anno", "Y", "Qui vedi ore, notti e riposi settimanali dell'anno. Tocca un mese per aprirlo; tieni premuto il tasto Anno per le indennità."]];
+const visti = () => { try { return new Set((localStorage.getItem("turno.suggerimenti")||"").split(",").filter(Boolean)); } catch(e) { return new Set(); } };
+function suggerisci(vista){ const t = $("tip"); let on = false; try { on = localStorage.getItem("turno.guida") === "1"; } catch(e) {}
+  if (!on) { t.hidden = true; return; }
+  const v = visti(), gu = vista === "T" && !$("guida").hidden, x = SUGG.find(([id, w])=>!v.has(id) && (w === vista || (w === "G" && gu)) && !(id === "turno" && gu));
+  if (!x) { t.hidden = true; return; }
+  const sez = $({M:"vM", T:"vT", Y:"vY"}[vista]); if (!sez) { t.hidden = true; return; }
+  $("tipT").textContent = x[2]; t.dataset.id = x[0]; t.hidden = false; if (t.parentNode !== sez || sez.firstElementChild !== t) sez.prepend(t); }
+$("tipX").addEventListener("click", ()=>{ const t = $("tip"), v = visti(); v.add(t.dataset.id); try { localStorage.setItem("turno.suggerimenti", [...v].join(",")); } catch(e) {} t.hidden = true;
+  const vista = location.hash === "#mese" ? "M" : location.hash === "#anno" ? "Y" : location.hash === "#turno" || !location.hash ? "T" : ""; if (vista) suggerisci(vista); });
+if (!IN_CLAUDE && vuotaApp()) setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriBenv(); }, 400);
 $("bSetX").addEventListener("click", ()=>$("dSet").close());
 
 // (13/12, Cesare) SCHEDA MESE: tutti i giorni del mese a colpo d'occhio, si cambia mese con ‹ ›.
@@ -2110,6 +2211,7 @@ function renderMese(){
   }
   // collegamento RFR in corso
   const bd = $("mBand"); bd.hidden = !rfrSel;
+  $("mEs").hidden = meseInd || !esempioGiorni().some(x=>x.startsWith(meseV)); // (17/12) mese di esempio
   $("mApp").hidden = !APP || meseInd; if (APP) $("mAppT").textContent = "Copiato: " + APP.et + ". Tieni premuto un giorno e scegli Incolla turno.";
   if (rfrSel) $("mBandT").textContent = "RFR dopo il turno di " + giornoIt(rfrSel) + ": tocca il secondo turno, poi tienilo premuto per collegarli." + (rfrCand ? " Scelto: " + giornoIt(rfrCand) + "." : "");
   // giorno selezionato (G)
