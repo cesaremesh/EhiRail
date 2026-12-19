@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FerroRegistro</title>
-<meta name="claude:search" content="Pagina da telefono con due viste di un turno ferroviario: la vista turno elenca in sequenza le attività programmate, in corso e fatte, con tasti per aggiungerne o eliminarne; la dashboard attività mostra una sola attività con avanzamento, fine stimata, tasti Inizia, Fermo, Termina e i campi da correggere. Ricorda un tabellone di stazione e un foglio di bordo.">
 <style>
 /* VOICE: sobrio, da cabina di guida, leggibile di notte con un'occhiata
    IDEA: il tabellone partenze (vista turno) e il foglio di bordo della singola attività (dashboard)
@@ -407,7 +406,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><button type="button" class="sm sBk" id="bSetB" hidden aria-label="Indietro">‹</button><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
 <dialog class="imp ben" id="dBen" aria-labelledby="dBenT"><div class="iTop"><button type="button" class="sm sBk" id="bBenB" hidden aria-label="Indietro">‹</button><h2 id="dBenT">Benvenuto</h2><span class="bPas" id="bBenP"></span></div><div class="iCorpo" id="dBenC"></div><div class="iFoot" id="dBenF"></div></dialog>
 <dialog class="imp" id="dGio" aria-labelledby="dGioT"><div class="iTop"><h2 id="dGioT"></h2><button type="button" class="sm" id="bGioX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="dGioN"></p><div class="espL" id="dGioL"></div></div></dialog>
-<dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da mandare a Claude</small></button></div></div></dialog>
+<dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da conservare o da portare su un altro telefono</small></button></div></div></dialog>
 <div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div id="hDd"><label for="dd">Turno del</label><input id="dd" type="date"><div class="nTur" id="nTur" hidden><button type="button" class="sm" data-n="1">1° turno</button><button type="button" class="sm" data-n="2">2° turno</button></div></div></div>
 <div class="stripw" id="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
@@ -582,7 +581,7 @@ const tipiOrd = () => { const sc = typeof IMP !== "undefined" && senzaCond(IMP.r
 const riempiTipi = () => { const v1 = $("fT").value, v2 = $("aT").value; $("fT").innerHTML = $("aT").innerHTML = tipiOrd().map(x=>`<option>${x}</option>`).join(""); if (v1) $("fT").value = v1; if (v2) $("aT").value = v2;
   if ($("qT")) { const v3 = $("qT").value; $("qT").innerHTML = tipiOrd().filter(x=>!RAPIDE.includes(x)).map(x=>`<option>${x}</option>`).join(""); if (v3) $("qT").value = v3; } };
 $("fT").innerHTML = $("aT").innerHTML = TIPI.map(x=>`<option>${x[0]}</option>`).join("");
-// (15/12, Cesare) niente località salvate nel codice (erano quelle BLS): i suggerimenti di Da/A sono le località già scritte nei turni del telefono
+// (15/12, Cesare) niente località salvate nel codice (erano quelle di un'impresa): i suggerimenti di Da/A sono le località già scritte nei turni del telefono
 function riempiLoc(){ const v = new Set(); const add = x => { x = String(x||"").trim(); if (x) v.add(x); };
   try { (S && S.seq || []).forEach(a=>{ add(a.da); add(a.a); });
     for (let i = 0; i < localStorage.length && v.size < 300; i++) { const k = localStorage.key(i); if (!/^turno\.(v2|prog)\./.test(k)) continue;
@@ -595,11 +594,11 @@ const KEY = d => "turno.v2." + d, KEYP = d => "turno.prog." + d;
 // (14/12, Cesare) più turni nello stesso giorno: il 1° turno ha come chiave la data (come sempre, i dati vecchi non cambiano), il 2° la data + "~2".
 // dataDi = la data del giorno, nTurno = 1 o 2. Le chiavi "~2" vanno in archivio, Esporta e Importa come le altre.
 const dataDi = id => String(id||"").slice(0,10), nTurno = id => /~2$/.test(id||"") ? 2 : 1, id2 = d => dataDi(d) + "~2";
-// (10/12) archivio sul telefono, stessa interfaccia del database dell'artifact: fuori da claude.ai (PWA) è l'unico archivio
+// (10/12) archivio sul telefono, stessa interfaccia del database dell'artifact: fuori dall'anteprima web (PWA) è l'unico archivio
 const LOCALE = { locale:true, collection: c => ({ doc: d => { const k = (c==="servizi" ? KEY : KEYP)(d); return {
   get: () => { let v = null; try { v = JSON.parse(localStorage.getItem(k)||"null"); } catch(e) {} return Promise.resolve({exists: v!=null, data: () => v}); },
   set: v => { localStorage.setItem(k, JSON.stringify(v)); return Promise.resolve(); } }; } }) };
-const IN_CLAUDE = !!(window.claude && claude.use);
+const IN_ART = !!(window.claude && claude.use); // anteprima web con archivio esterno
 // una attività: {u, tipo, treno, loco, da, a, p_ini, p_fine, dur, inizio, fine, fermo, fermoDa, eventi, note, stato: prog|corso|fatta}
 const daProg = (q) => ({u:uid(), tipo:tipoN(q.tipo), treno:q.treno||"", loco:"", da:q.da||"", a:q.a||"", p_ini:q.inizio||null, p_fine:q.fine||null, dur:q.durata||durDef(q.tipo), inizio:null, fine:null, fermo:0, fermoDa:null, eventi:[], note:q.nome && q.nome!==q.tipo ? q.nome : "", stato:"prog"});
 const vuoto = d => ({id:d, data:d, seq:[], chiuso:false});
@@ -678,7 +677,7 @@ function finePrevista(now){
 
 // (12/12, Cesare) TURNO ORIGINARIO = riferimento per straordinario e limiti.
 // Campi "Inizio/Fine programmata" sempre presenti in Modifica turno (Cesare 12/12, "a prescindere"): S.rif {inizio, fine}.
-// Ordine: S.rif (corretto a mano, o fissato al primo Salva di un turno creato da zero) > programmato di Claude (PRG / turno.prog.<data>).
+// Ordine: S.rif (corretto a mano, o fissato al primo Salva di un turno creato da zero) > programmato importato (PRG / turno.prog.<data>).
 function progPiano(seq){ let i0 = null, f0 = null;
   for (const a of seq||[]) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (+a.dur||0)*60000); if (!i0 || i < i0) i0 = i; if (!f0 || f > f0) f0 = f; }
   return i0 && f0 ? {inizio:i0.toISOString(), fine:f0.toISOString()} : null; }
@@ -763,7 +762,7 @@ function limiti(){ // dal programmato: fine max con avviso = primo tra inizio + 
   let ini, fin, notte;
   if (S.rif && S.rif.inizio && S.rif.fine && !(PRG && S.rif.inizio === PRG.inizio && S.rif.fine === PRG.fine)) { ini = D(S.rif.inizio); fin = D(S.rif.fine); notte = ini.getHours() < 5 || fin.toDateString() !== ini.toDateString() || fin.getHours() < 5; }
   else if (PRG && PRG.inizio && PRG.fine) { ini = D(PRG.inizio); fin = D(PRG.fine); notte = PRG.fascia==="notturno"; }
-  else { // senza programmato caricato da Claude: inizio e fine del turno come è ora (programmato inserito o corretto a mano, Cesare 10/12)
+  else { // senza programmato importato: inizio e fine del turno come è ora (programmato inserito o corretto a mano, Cesare 10/12)
     const base = S.seq.filter(a=>a.p_ini);
     if (!base.length) return null;
     ini = new Date(Math.min(...base.map(a=>D(a.p_ini).getTime()))); fin = new Date(Math.max(...base.map(a=>(fineProg(a)||D(a.p_ini)).getTime())));
@@ -889,7 +888,7 @@ function varco(k){
   g.append(b); return g;
 }
 let vistaCal = true, selCal = null, calDrag = false;
-const LOCO = ''; // (12/12, Cesare) niente locomotiva BLS, nemmeno su claude.ai
+const LOCO = ''; // (12/12, Cesare) niente locomotiva di un'impresa
 const PPM = 1.4; // pixel per minuto nel calendario
 // (15/12, Cesare) una fase chiusa non può durare meno di 1' senza conferma: il primo tocco avvisa, il secondo (entro 6 s) conferma
 let confBreve = null;
@@ -1051,7 +1050,7 @@ function renderSlitta(){
 let modifica = false; // i comandi di modifica (+, ✕, Sposta, durata) compaiono solo con "Modifica turno"
 function renderTurno(){
   const ol = $("seq"); ol.textContent = "";
-  if (!S.seq.length) { const li=document.createElement("li"); li.className="empty"; li.style.setProperty("--c","var(--line)"); li.textContent = S.assenza ? nomeAss(S.assenza) + ": " + oreMin(Math.round(oreAss(S.assenza)*60)) + " h. Per toglierle tieni premuto il giorno nella scheda Mese." : "Nessuna attività per questo giorno. Aggiungine una qui sotto o chiedi a Claude di caricare il turno programmato."; ol.append(li); }
+  if (!S.seq.length) { const li=document.createElement("li"); li.className="empty"; li.style.setProperty("--c","var(--line)"); li.textContent = S.assenza ? nomeAss(S.assenza) + ": " + oreMin(Math.round(oreAss(S.assenza)*60)) + " h. Per toglierle tieni premuto il giorno nella scheda Mese." : "Nessuna attività per questo giorno. Aggiungine una qui sotto o carica il turno programmato con Importa file."; ol.append(li); }
   S.seq.forEach((a,i)=>{
     const li = document.createElement("li"); li.style.setProperty("--c", `var(${GR[gruppo(a.tipo)][1]})`); if (a.stato==="fatta") li.className="done";
     const it = document.createElement("div"); it.className="it"; it.tabIndex=0; it.setAttribute("aria-label", "Attività "+(i+1)+": tieni premuto per spostarla, Alt + frecce da tastiera");
@@ -1211,7 +1210,7 @@ const INDS_BASE = () => ({versione:1, accordo:"CCNL", retribMensile:0, divOra:16
   turno:2.45, ticket:10, trasferta:42.50, sogliaTrasf:12, forfait:16, sogliaForf:4, pasto:15,
   arSenza:1.60, arCon:2.60, arNotte:1.00, sogliaAR:3, arConfSenza:2.00, arConfCon:3.20, arConfNotte:1.60, oreAssenza:7.6});
 // (13/12 sera, Cesare) ACCORDI AZIENDALI: il CCNL è la base; un accordo cambia solo alcuni importi o regole e si scambia tra colleghi come file.
-// Applicare un accordo non tocca la retribuzione (voce personale). BLS: quanto paga oggi da cedolino (Cesare 13/12).
+// Applicare un accordo non tocca la retribuzione (voce personale). I preset riportano gli importi pagati oggi da cedolino (13/12).
 // La base per straordinario e festivo è una sola per tutti: chi la scrive sa cosa metterci (Cesare 13/12 sera, niente opzione superminimo).
 const PERSONALI = ["retribMensile"];
 const ACCORDI = {
@@ -1336,12 +1335,12 @@ $("iFs").addEventListener("change", e=>{ S.fuoriSede = e.target.value; delete S.
 // Conto alla rovescia del lavoro continuativo (Cesare 10/12): limite 6 h. Parte dall'inizio della prima attività svolta,
 // durante una Pausa in corso è sospeso, e riparte da 6 h quando la pausa finisce. Usa solo gli orari effettivi.
 // (12/12, Cesare) "Manca Pausa": nel turno (fatto + previsto) un tratto di oltre 6 h senza pausa.
-// Pausa = attività "Pausa" (qualsiasi durata) oppure un vuoto senza attività di almeno 30' (i PDF BLS non scrivono la pausa: è un buco). Ipotesi di Claude sui 30'.
+// Pausa = attività "Pausa" (qualsiasi durata) oppure un vuoto senza attività di almeno 30' (i PDF dei turni non scrivono la pausa: è un buco). Ipotesi sui 30'.
 // (12/12, Cesare) il turno PROGRAMMATO supera i massimi del CCNL 22/05/2025, punto 2.7 della sezione del profilo (13/12 sera: non più solo merci).
 // Lavoro giornaliero (D.1/A.1/B.1/C.1 a), condotta effettiva e continuativa (D.4/A.4/B.4/C.4 a), treni + accessorie sulla locomotiva).
 // Deroghe aziendali (lettere b) non considerate: si impostano a mano nei moduli.
 // Condotta continuativa (2.1 c): si interrompe con una pausa di almeno 15' senza operazioni al treno o una sosta di almeno 30'.
-// Qui: un'attività non di condotta (o un vuoto) di almeno 15' interrompe; quelle più brevi non interrompono e non si contano. Approssimazione di Claude.
+// Qui: un'attività non di condotta (o un vuoto) di almeno 15' interrompe; quelle più brevi non interrompono e non si contano. Approssimazione.
 function contMax(att){ let run = 0, max = 0, fp = null;
   for (const a of att) { const g = gruppo(a.tipo), cond = g === "treno" || g === "loco";
     if (fp && a.ini && (a.ini - fp) >= 15*M) run = 0; // vuoto di almeno 15'
@@ -1358,7 +1357,7 @@ function oltreLimiti(){
   let durata = Math.round((fin - ini)/M);
   if (att.some(a=>gruppo(a.tipo)==="aula")) durata -= att.filter(a=>a.tipo==="Pausa").reduce((x,a)=>x+a.dur,0); // scuola/ufficio: la pausa non è lavoro (Cesare 7/12)
   if (durata > LM.d1) out.push(["Superato limite " + mins(LM.d1) + " di lavoro giornaliero (programmato " + mins(durata) + ")", citaCCNL("lav") + " " + mec + (notte ? " notturno" : " diurno")]);
-  if (LM.condotta) { const lim = LM.condotta, cond = PRG && typeof PRG.condotta_effettiva === "number" ? PRG.condotta_effettiva : att.filter(a=>{ const g = gruppo(a.tipo); return g==="treno" || g==="loco"; }).reduce((x,a)=>x+a.dur,0); // dal kit (bls_turni.py) quando c'è
+  if (LM.condotta) { const lim = LM.condotta, cond = PRG && typeof PRG.condotta_effettiva === "number" ? PRG.condotta_effettiva : att.filter(a=>{ const g = gruppo(a.tipo); return g==="treno" || g==="loco"; }).reduce((x,a)=>x+a.dur,0); // dal file importato quando c'è
     if (cond > lim) out.push(["Superato limite " + mins(lim) + " di condotta effettiva (programmata " + mins(cond) + ")", citaCCNL("cond") + " " + mec + (notte ? " fascia 0-5" : " fascia 5-24")]); }
   if (LM.continua) { const cc = contMax(att); // (13/12 sera) passeggeri: condotta continuativa
     if (cc > LM.continua) out.push(["Superato limite " + mins(LM.continua) + " di condotta continuativa (programmata " + mins(cc) + " senza interruzioni di almeno 15')", citaCCNL("cond") + " " + mec]); }
@@ -1483,9 +1482,9 @@ function salva(){
   S.aggiornato = now.toISOString();
   S.deadline = deadline().map(d=>({treno:d.treno, tipo:d.tipo, stazione:d.stazione, entro:d.entro.toISOString(), dubbio:d.dubbio, effettivo: d.eff ? d.eff.toISOString() : null})); // per le skill
   if (!db) { $("save").textContent = "Salvataggio: solo su questo telefono (archivio non raggiungibile)."; return; }
-  if (db.locale) { $("save").textContent = "Salvato sul telefono alle "+hm(new Date())+". Per Claude: Esporta dati."; return; }
+  if (db.locale) { $("save").textContent = "Salvato sul telefono alle "+hm(new Date())+"."; return; }
   db.collection("servizi").doc(S.data).set(JSON.parse(JSON.stringify(S)))
-    .then(()=>{$("save").textContent = "Salvato alle "+hm(new Date())+": Claude può leggerlo.";})
+    .then(()=>{$("save").textContent = "Salvato alle "+hm(new Date())+".";})
     .catch(()=>{$("save").textContent = "Salvataggio non riuscito: riprovo al prossimo cambiamento.";});
 }
 const msg = t => { $("msg").textContent = t || ""; };
@@ -1603,7 +1602,7 @@ const durOpz = (se, v) => { // durate da 1 h a 16 h ogni 15' (scelta col seletto
   const vv = new Set(); for (let m = 60; m <= 960; m += 15) vv.add(m); if (v) vv.add(v);
   [...vv].sort((a,b)=>a-b).forEach(m=>{ const o = document.createElement("option"); o.value = m; o.textContent = mins(m); se.append(o); }); se.value = v || 480; };
 let bozzaImp = null, benvenuto = false;
-const doppio = (b, t) => { // conferma col secondo tocco entro 4 s (niente finestre del browser, che in claude.ai non funzionano)
+const doppio = (b, t) => { // conferma col secondo tocco entro 4 s (niente finestre del browser, che nell'anteprima web non funzionano)
   if (b.dataset.arm) return true; const t0 = b.textContent; b.dataset.arm = "1"; b.textContent = t;
   setTimeout(()=>{ delete b.dataset.arm; b.textContent = t0; }, 4000); return false; };
 // (14/12, Cesare) IMPOSTAZIONI UNIFICATE: un solo ingranaggio (barra in basso), su ogni scheda lo stesso pannello, fatto come il menu di un browser.
@@ -1759,7 +1758,7 @@ function setProfilo(C){
   sz.addEventListener("change", ()=>{ bozzaImp.sezione = sz.value; if (!ruoliDi(sz.value).includes(bozzaImp.ruolo)) bozzaImp.ruolo = "PDM"; 
     ricarica(); disegnaSetTurno(); });
   ru.addEventListener("change", ()=>{ bozzaImp.ruolo = ru.value; ricarica(); disegnaSetTurno(); });
-  const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. BLS Cargo, Trenord";
+  const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. Trenord, Mercitalia";
   im.addEventListener("input", ()=>{ bozzaImp.impresa = im.value; });
   riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli di equipaggio e i limiti tra più giorni (Normativa) tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
   C.append(pf);
@@ -1952,7 +1951,7 @@ function suggerisci(vista){ const t = $("tip"); let on = false; try { on = local
   $("tipT").textContent = x[2]; t.dataset.id = x[0]; t.hidden = false; if (t.parentNode !== sez || sez.firstElementChild !== t) sez.prepend(t); }
 $("tipX").addEventListener("click", ()=>{ const t = $("tip"), v = visti(); v.add(t.dataset.id); try { localStorage.setItem("turno.suggerimenti", [...v].join(",")); } catch(e) {} t.hidden = true;
   const vista = location.hash === "#mese" ? "M" : location.hash === "#anno" ? "Y" : location.hash === "#turno" || !location.hash ? "T" : ""; if (vista) suggerisci(vista); });
-if (!IN_CLAUDE && vuotaApp()) setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriBenv(); }, 400);
+if (!IN_ART && vuotaApp()) setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriBenv(); }, 400);
 $("bSetX").addEventListener("click", ()=>$("dSet").close());
 
 // (13/12, Cesare) SCHEDA MESE: tutti i giorni del mese a colpo d'occhio, si cambia mese con ‹ ›.
@@ -1961,7 +1960,7 @@ $("bSetX").addEventListener("click", ()=>$("dSet").close());
 // I: niente pallino svolto/in corso; K: icona sui festivi; M: colori (lavorativo azzurro, smonto blu, ferie verde, mutua rosso);
 // O: pressione lunga sul tasto Mese = modalità indennità (importo € per giorno e riepilogo del mese). Si torna con un'altra pressione lunga o col tasto Indietro.
 // Sta prima del primo carica(): renderTutto può disegnare il mese già all'apertura (#mese).
-var meseV = null, meseInd = false, selMese = null, ultimoTocco = {k:null, t:0}; const MD = {}; // MD[giorno] = {s, p} letti dall'archivio di claude.ai (fuori da claude.ai basta il telefono)
+var meseV = null, meseInd = false, selMese = null, ultimoTocco = {k:null, t:0}; const MD = {}; // MD[giorno] = {s, p} letti dall'archivio dell'anteprima web (altrimenti basta il telefono)
 const meseCar = new Set();
 function giornoDati(k){
   if (S && k === S.data) return {s: S, p: PRG || (()=>{ try { return JSON.parse(localStorage.getItem(KEYP(k))||"null"); } catch(e) { return null; } })()};
@@ -1977,7 +1976,7 @@ function giornoInfo(k){ // null = nessun turno; {assenza} = ferie/mutua; altrime
   const r = s && s.rif && s.rif.inizio && s.rif.fine ? s.rif : p && p.inizio && p.fine ? p : progPiano(seq);
   return {ini: r ? D(r.inizio) : null, fin: r ? D(r.fine) : null, codice: p && p.codice || ""};
 }
-function caricaMeseDb(mese){ // solo su claude.ai: i giorni stanno nell'archivio dell'artifact
+function caricaMeseDb(mese){ // solo nell'anteprima web: i giorni stanno nell'archivio dell'artifact
   if (!db || db.locale || meseCar.has(mese)) return; meseCar.add(mese);
   const [y, m] = mese.split("-").map(Number), n = new Date(y, m, 0).getDate();
   Promise.all(Array.from({length:2*n}, (_, i)=>{ const k = mese + "-" + pad(i%n+1) + (i >= n ? "~2" : ""); MD[k] = MD[k] || {};
@@ -2004,7 +2003,7 @@ function smontoDi(k){ // turno del giorno prima che finisce dopo la mezzanotte d
   return iI && iI.fin && stessoG(iI.fin, new Date(y, m-1, g)) && iI.fin > new Date(y, m-1, g) ? iI : null;
 }
 // (14/12, Cesare) dati di più giorni per Mese e Anno: ogni turno come intervallo (inizio-fine). Per i turni conclusi gli orari effettivi, per gli altri i programmati.
-// Ferie e mutua occupano tutto il giorno (non sono riposo). Interpretazione di Claude: l'intervallo tra un turno e un giorno di ferie/mutua conta solo fino a quel giorno.
+// Ferie e mutua occupano tutto il giorno (non sono riposo). Interpretazione: l'intervallo tra un turno e un giorno di ferie/mutua conta solo fino a quel giorno.
 const kDi = d => d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
 const d0Di = k => { const [y, m, g] = dataDi(k).split("-").map(Number); return new Date(y, m-1, g); };
 const kPiu = (k, n) => { const d = d0Di(k); d.setDate(d.getDate() + n); return kDi(d); };
@@ -2026,7 +2025,7 @@ const rfrSalva = () => { try { localStorage.setItem(RFR_KEY, JSON.stringify(RFR)
 let rfrSel = null, rfrCand = null;
 function rfrValidi(){
   const ok = RFR.filter(([a, b])=>{ const x = giornoInfo(a), y = giornoInfo(b); return x && y && !x.assenza && !y.assenza; });
-  if (ok.length !== RFR.length && !IN_CLAUDE) { RFR = ok; rfrSalva(); } // su claude.ai i giorni arrivano dall'archivio un po' dopo: lì non si cancella niente
+  if (ok.length !== RFR.length && !IN_ART) { RFR = ok; rfrSalva(); } // nell'anteprima web i giorni arrivano dall'archivio un po' dopo: lì non si cancella niente
   return ok; }
 const rfrDi = k => RFR.find(([a, b])=>a===k || b===k);
 function rfrCollega(k1, k2){
@@ -2595,8 +2594,8 @@ swipe($("vT"), cambiaGiorno, noSwipe); swipe($("vI"), cambiaGiorno, e=>!!e.targe
 carica($("dd").value);
 setInterval(()=>{ if (premuto || drag || regolando || calDrag || (mTr && mTr.armato)) return; if (!$("vA").contains(document.activeElement) || document.activeElement.tagName==="BUTTON") renderTutto(); }, 30000);
 const to = setTimeout(()=>{ if (!db) $("save").textContent = "Salvataggio: solo su questo telefono (archivio non raggiungibile)."; }, 10000);
-if (!IN_CLAUDE) { clearTimeout(to); db = LOCALE; $("save").textContent = "Archivio sul telefono."; carica($("dd").value); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {} }
-// (10/12) Importa: file dei turni preparato da Claude ({"turni":[...]}, uno o più giorni) o un file esportato da qui (backup)
+if (!IN_ART) { clearTimeout(to); db = LOCALE; $("save").textContent = "Archivio sul telefono."; carica($("dd").value); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {} }
+// (10/12) Importa: file dei turni ({"turni":[...]}, uno o più giorni) o un file esportato da qui (backup)
 $("bImp").addEventListener("click", ()=>$("fImp").click());
 $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp").value = ""; if (!f) return;
   f.text().then(t=>{ const j = JSON.parse(t), dest = db || LOCALE, ops = []; let nt = 0, ns = 0, saltati = 0;
@@ -2627,7 +2626,7 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
     rfrSalva();
     if (!nt && !ns && !ni && !saltati) throw new Error("vuoto");
     return Promise.all(ops).then(()=>{ msg("Importati: " + nt + " turni programmati, " + ns + " giorni effettivi" + (ni ? ", impostazioni" : "") + (saltati ? " (" + saltati + " lasciati com'erano perché più recenti qui)" : "") + "."); meseCache.mese = null; carica($("dd").value); });
-  }).catch(()=>msg("File non valido: serve il file dei turni preparato da Claude o un file esportato da qui."));
+  }).catch(()=>msg("File non valido: serve un file dei turni o un file esportato da qui."));
 });
 // (13/12, Cesare) ESPORTA: il tasto chiede cosa esportare. Del turno del giorno scelto: PDF, Excel o JSON; oppure tutti i dati (come prima).
 // PDF ed Excel si generano qui sul telefono, senza librerie esterne e senza rete.
@@ -2822,7 +2821,7 @@ $("bEsp").addEventListener("click", ()=>{ $("espN").textContent = "Turno del " +
   if ($("dEsp").showModal) $("dEsp").showModal(); else $("dEsp").setAttribute("open", ""); });
 $("bEspX").addEventListener("click", ()=>{ $("dEsp").close ? $("dEsp").close() : $("dEsp").removeAttribute("open"); });
 $("dEsp").querySelectorAll("button[data-f]").forEach(b=>b.addEventListener("click", ()=>esporta(b.dataset.f)));
-if (IN_CLAUDE) claude.use("db").then(d=>{ clearTimeout(to); db = d; if (db) { $("save").textContent = "Archivio collegato."; carica($("dd").value); } }).catch(()=>{});
+if (IN_ART) claude.use("db").then(d=>{ clearTimeout(to); db = d; if (db) { $("save").textContent = "Archivio collegato."; carica($("dd").value); } }).catch(()=>{});
 }
 </script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
