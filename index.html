@@ -274,7 +274,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mG.sel{outline:3px solid #fff;outline-offset:-1px}
 .mG.fuori{visibility:hidden}
 /* (17/12) giorno che non rispetta una regola CCNL tra più giorni: bordo rosso (sopra i colori del turno) */
-.mG.vio,[data-skin=banco] .mG.vio{box-shadow:inset 0 0 0 2px #ff4f45;border-color:#ff4f45}
+/* (19/12, Cesare) niente più bordo rosso: i giorni fuori regola sono elencati sotto il Mese e spiegati toccandoli */
 .mRiep b.bad{color:#ff7b72}.mAvv{display:block;color:#ff9d95;margin-top:3px}.mVio{margin:6px 0 2px}.mVio div{font-weight:600}.mVio div+div{margin-top:6px}.mVio small{display:block;font-weight:500;opacity:.9}
 .gGio{margin:0 0 10px}.gGio:empty{display:none}
 .yM .yv{color:#ff7b72;font-weight:700}
@@ -382,7 +382,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 .mLegD{margin-top:8px}.mLegD summary{cursor:pointer;color:var(--mut);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:4px 10px}.mLegD summary::-webkit-details-marker{display:none}.mLegD summary::after{content:"▾"}.mLegD[open] summary::after{content:"▴"}.mLegD .mLeg{margin-top:6px}
 /* G6: grafici dell'Anno: valori al tocco */
 .graf{position:relative;touch-action:pan-y}.gTip{position:absolute;top:2px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.gTip b{color:var(--amb,var(--yel))}.gCur{position:absolute;top:12px;width:0;border-left:1.5px solid var(--amb,var(--yel));pointer-events:none}.gTip[hidden],.gCur[hidden]{display:none}
-.yM.vio,[data-skin=banco] .yM.vio{border-color:#ff4f45;box-shadow:inset 0 0 0 1px #ff4f45}
+/* (19/12, Cesare) Anno: niente bordo rosso sui mesi fuori regola, resta la scritta nel riquadro */
 /* (17/12) primo avvio guidato, suggerimenti e dati di esempio */
 .ben .iCorpo{padding-bottom:8px}.ben .bPas{font:600 13px Barlow,sans-serif;color:var(--mut)}.ben .bIntro{font-size:16px;line-height:1.45;margin:6px 0 12px}
 .ben .bPunti{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}.ben .bPunti i{width:8px;height:8px;border-radius:50%;background:var(--line)}.ben .bPunti i.on{background:var(--yel)}
@@ -401,6 +401,7 @@ body.largo .wrap{max-width:none}
   [data-skin=banco] .mW{background:transparent;border:1px solid #222a26;box-shadow:none}
   .mW.cur{color:var(--yel);border-color:var(--yel)}.mW:active,.mW:focus-visible{background:var(--line);color:var(--ink)}}
 #vW .mNav h2{font-size:21px}
+@media (orientation:landscape) and (max-height:600px){#vW .mNav{margin-top:0}#vW .mNav button{min-height:34px;padding:0 10px}#vW .mNav h2{font-size:19px}#vW .wGr{margin-top:4px}.wH{padding:0 0 3px}}
 .wGr{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr));column-gap:4px;margin-top:8px;--wh:528px}
 .wH{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:2px 0 6px;min-height:0;border:0;background:transparent;box-shadow:none;color:var(--mut);font:600 13px/1.1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.04em;touch-action:manipulation}
 [data-skin=banco] .wH{background:transparent;border:0;box-shadow:none}
@@ -436,6 +437,13 @@ body.largo .wrap{max-width:none}
 .wPr{color:var(--mut);font-size:13px}
 .wSt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:start}
 @media (max-width:700px){.wSt{grid-template-columns:minmax(0,1fr)}}
+.mG .smT .smI{display:block;width:21px;height:21px;margin:0 0 1px}.wB .wT .smI{width:13px;height:13px;vertical-align:-2px}
+/* (19/12, Cesare) nome dell'attività intero, mai troncato coi puntini: va a capo */
+.gInfo .gT b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+button.gAv small{white-space:normal;overflow:visible;text-overflow:clip}
+/* (19/12, Cesare) logo FerroRegistro in alto a sinistra in tutte le schermate, al posto della barra gialla: stesso logo, sfondo nero e lettere gialle */
+.head h1.etic,[data-skin=banco] .head h1.etic{border-left:0;padding-left:0;display:flex;align-items:center;gap:10px}
+.head h1.etic::before{content:"";flex:none;width:1.08em;height:1.08em;border-radius:22%;background:url(data:image/png;base64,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) center/cover no-repeat;box-shadow:0 0 0 1px #2a2f2c,0 1px 4px rgba(0,0,0,.5)}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -593,10 +601,10 @@ body.largo .wrap{max-width:none}
 const TIPI = [["Briefing","brief",5],["Udt On","loco",20],["Prova freno","loco",30],["Accessorie","loco",15],["Manovra","loco",20],
   ["Treno","treno",60],["Scorta","scorta",60],
   ["Udt Off","loco",10],["Camminamento","attesa",5],["Attesa","attesa",15],["Sosta di servizio","attesa",30],["Riserva","attesa",60],
-  ["Pausa","pausa",30],["Spostamento","auto",90],["Vettura","vettura",60],["Guida auto","auto",90],["Carica E","attesa",30],["Scuola","aula",240],["Ufficio","aula",240],["Altro","attesa",15],["Debriefing","brief",5]];
+  ["Pausa","pausa",30],["Spostamento","auto",90],["Vettura","vettura",60],["Guida auto","auto",90],["Rif. Veicolo","attesa",30],["Scuola","aula",240],["Ufficio","aula",240],["Altro","attesa",15],["Debriefing","brief",5]];
 const GR = {brief:["Briefing/debriefing","--c-al"],loco:["Accessoria sulla locomotiva","--c-acc"],treno:["Condotta del treno","--c-treno"],scorta:["Scorta del treno (PPT, capotreno): non condotta","--c-sc"],attesa:["Attesa o sosta","--c-al"],pausa:["Pausa","--c-pa"],auto:["Trasferimento in auto (non condotta)","--c-sp"],vettura:["Vettura: viaggio di servizio su treno passeggeri (non condotta, non pausa)","--c-sp"],aula:["Scuola/ufficio","--c-al"]};
 // (Cesare 13/12) nomi brevi: i turni salvati con i nomi vecchi vengono letti col nome nuovo
-const ALIAS_TIPI = {"Messa in servizio UDT":"Udt On","Messa fuori servizio UDT":"Udt Off"}, tipoN = t => ALIAS_TIPI[t] || t;
+const ALIAS_TIPI = {"Messa in servizio UDT":"Udt On","Messa fuori servizio UDT":"Udt Off","Carica E":"Rif. Veicolo"} /* (19/12, Cesare) Carica E → Rif. Veicolo */, tipoN = t => ALIAS_TIPI[t] || t;
 const gruppo = t => (TIPI.find(x=>x[0]===tipoN(t))||["","attesa",15])[1];
 // icone stilizzate accanto all'attività (scelta di Cesare): trenino, omino che cammina, divano, automobilina
 const SVGL = (d) => `<svg viewBox="0 0 40 24" width="37" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; // icona larga (treno con carri)
@@ -1235,7 +1243,8 @@ function renderGuida(){
     if (fr && fr > LMg.fine_max) riga((rim ? "Programmato rimodulato" : "Programmato") + " oltre la fine max: finisce alle " + hm(fr) + ", fine max " + hm(LMg.fine_max) + " (+" + mins((fr - LMg.fine_max)/M) + ")", cit);
     else if (fpv && fpv > LMg.fine_max) riga("Fine prevista oltre la fine max: " + hm(fpv) + ", fine max " + hm(LMg.fine_max) + " (+" + mins((fpv - LMg.fine_max)/M) + ")", cit); }
   const mp = mancaPausa(), gM = $("gMP"); gM.textContent = "";
-  if (mp) { gM.append("Manca Pausa"); const sm2 = document.createElement("small"); sm2.textContent = " · " + mins((mp.a-mp.da)/M) + " di lavoro senza pausa, " + hm(mp.da) + "–" + hm(mp.a); gM.append(sm2); }
+  if (mp && mp.lunga) { const v = mp.lunga; gM.append("Orari da controllare"); const sm2 = document.createElement("small"); sm2.textContent = " · " + nomeDi(v.a) + (v.a.stato === "corso" ? " è in corso dal " : " va dal ") + dataBreve(v.ini) + " " + hm(v.ini) + (v.a.stato === "corso" ? ": se è finita, chiudila o correggi l'orario" : " al " + dataBreve(v.fin) + " " + hm(v.fin)); gM.append(sm2); }
+  else if (mp) { gM.append("Manca Pausa"); const sm2 = document.createElement("small"); sm2.textContent = " · " + mins((mp.a-mp.da)/M) + " di lavoro senza pausa, " + hm(mp.da) + "–" + hm(mp.a); gM.append(sm2); }
   const co = continuo(now), gC = $("gCo"); gC.textContent = ""; gC.className = "gCo";
   if (co && !S.chiuso) {
     if (co.pausa) { gC.classList.add("pau"); gC.textContent = "Lavoro continuativo: in pausa dalle " + hm(co.pausa) + ", alla ripresa riparte da 6h"; }
@@ -1422,7 +1431,10 @@ function mancaPausa(){
   for (const v of V) { if (v.a.tipo === "Pausa") { chiudi(); da = null; fin = null; continue; }
     if (fin && (v.ini - fin) >= 30*M) { chiudi(); da = null; fin = null; }
     if (!da) da = v.ini; if (!fin || v.fin > fin) fin = v.fin; }
-  chiudi(); return peggio;
+  chiudi();
+  // (19/12) un'attività rimasta "in corso" (o con orari sbagliati) per più di 16 h non è lavoro senza pausa: si segnala da controllare
+  const lunga = V.find(v=>v.fin - v.ini > 16*3600000); if (lunga) return {lunga};
+  return peggio;
 }
 function continuo(now){
   const fatte = S.seq.filter(a=>a.inizio && (a.stato==="fatta" || a.stato==="corso")).sort((x,y)=>D(x.inizio)-D(y.inizio));
@@ -1833,7 +1845,7 @@ function giorniEt(sez){ const X = (SEZ[sez] || SEZ.SM).rif, sm = sez === "SM", c
     nMese:["Servizi notturni al mese", X + ".5 b): " + (sm ? "12" : "11")]}; }
 function setGiorni(C){
   const sez = bozzaImp.sezione, et = giorniEt(sez), g = bozzaImp.giorni = bozzaImp.giorni || giorniSez(sez, bozzaImp.ruolo);
-  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Controlli tra un turno e l'altro (" + (SEZ[sez] || SEZ.SM).nome + "). Valgono i turni salvati nel telefono: orari effettivi per quelli conclusi, programmati per gli altri. Un giorno che non li rispetta ha il bordo rosso nel Mese. 0 = controllo spento."; C.append(n);
+  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Controlli tra un turno e l'altro (" + (SEZ[sez] || SEZ.SM).nome + "). Valgono i turni salvati nel telefono: orari effettivi per quelli conclusi, programmati per gli altri. I giorni che non li rispettano sono elencati sotto il Mese. 0 = controllo spento."; C.append(n);
   const box = document.createElement("div"); box.className = "sI";
   GIORNI_VOCI.forEach(([k, u])=>{ if (sez !== "SM" && (k === "rg2N" || k === "rg2NR") && !g[k] && bozzaImp["_g_" + k] == null) return;
     const r = document.createElement("div"), id = "sG_" + k; r.className = "r";
@@ -1993,7 +2005,7 @@ function esempioCancella(){
 $("mEsX").addEventListener("click", e=>{ const b = e.currentTarget; if (!doppio(b, "Tocca ancora per cancellare")) return; esempioCancella(); });
 // SUGGERIMENTI: uno alla volta, nella scheda dove servono, una volta sola (solo dopo il benvenuto: chi usa già l'app non li vede)
 const SUGG = [["mese", "M", "Tieni premuto un giorno per inserire, copiare, incollare o eliminare un turno. Tienilo premuto e trascinalo per spostarlo su un altro giorno."],
-  ["meseRosso", "M", "Un giorno col bordo rosso non rispetta una regola del CCNL tra più giorni (riposi, RFR, notti): toccalo per leggere quale. I colori sono spiegati nella Legenda qui sotto."],
+  ["meseRosso", "M", "Sotto il Mese trovi i giorni che non rispettano una regola del CCNL tra più giorni (riposi, RFR, notti): tocca il giorno per leggere quale. I colori sono spiegati nella Legenda."],
   ["turno", "T", "Modifica turno apre il calendario del giorno: aggiungi le attività e trascinale per cambiare gli orari. Doppio tocco su un giorno del Mese apre il suo turno."],
   ["guida", "G", "In servizio usa il tasto grande in basso: Inizia, poi Avanti chiude l'attività in corso e fa partire la prossima. Fuori programma serve per quelle non previste."],
   ["anno", "Y", "Qui vedi ore, notti e riposi settimanali dell'anno. Tocca un mese per aprirlo; tieni premuto il tasto Anno per le indennità."]];
@@ -2046,6 +2058,10 @@ let RIP = (()=>{ try { const v = localStorage.getItem("turno.riposi"); if (v != 
 const tipoRip = x => x.rfr ? "rfr" : x.rs ? "rs" : "rg";
 // (15/12 sera, Cesare) mutua: croce rossa con i bracci arrotondati, su un tondo bianco perché il giorno è già rosso
 const ICO_MUTUA = '<svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 6.2v11.6M6.2 12h11.6" stroke="#d62828" stroke-width="4.4" stroke-linecap="round"/></svg>';
+// (19/12, Cesare) ferie: ombrellone da spiaggia, su tondo bianco come la croce della mutua (il giorno è già verde)
+const ICO_FERIE = '<svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 11v8.2" stroke="#6b4a24" stroke-width="2.2" stroke-linecap="round"/><path d="M3.4 11.6Q4.6 3.6 12 3.4Q19.4 3.6 20.6 11.6Q18.5 9.8 16.3 11.6Q14.2 9.8 12 11.6Q9.8 9.8 7.7 11.6Q5.5 9.8 3.4 11.6z" fill="#e8512e"/><path d="M12 3.4Q9 6 7.7 11.6Q9.8 9.8 12 11.6Q14.2 9.8 16.3 11.6Q15 6 12 3.4z" fill="#ffc83d"/></svg>';
+// (19/12, Cesare) smonto notte: simbolo al posto della scritta SM. Luna che tramonta dietro l'orizzonte, con la freccia in giù (la notte finisce)
+const ICO_SM = '<svg class="smI" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 3.2A7.2 7.2 0 1 0 19.6 14.2 5.8 5.8 0 0 1 13.2 3.2z" fill="#dfe6ff"/><path d="M2.5 16.2h19" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 17.6v4.2M9.6 19.6l2.4 2.3 2.4-2.3" stroke="#ffd24d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // (15/12 sera, Cesare) accanto al numero del giorno: sole = turno diurno, luna = turno notturno (tocca la fascia 0-5)
 const ICO_SOLE = '<svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#ffc93c"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M5.1 18.9l2.1-2.1M16.8 7.2l2.1-2.1" stroke="#ffc93c" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const ICO_LUNA = '<svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 2.8A9.4 9.4 0 1 0 21.2 15 7.6 7.6 0 0 1 15.6 2.8z" fill="#dfe6ff"/></svg>';
@@ -2236,7 +2252,7 @@ function renderMese(){
     b.className = "mG" + (rip ? " rip" : "") + (dow===6 ? " dom" : "") + (fes ? " fes" : "") + cl + (k===td ? " oggi" : "") + (tur.length < 2 && chiavi.includes(selMese) ? " sel" : "") + (tur.length < 2 && (chiavi.includes(rfrSel) || chiavi.includes(rfrCand)) ? " rfrA" : "");
     const nn = document.createElement("span"); nn.className = "n"; nn.textContent = g; b.append(nn);
     if (fes) b.insertAdjacentHTML("beforeend", ICO_FESTA);
-    if (ass && ass.ass === "mutua") nn.insertAdjacentHTML("beforeend", ICO_MUTUA);
+    if (ass && ass.ass === "mutua") nn.insertAdjacentHTML("beforeend", ICO_MUTUA); else if (ass && ass.ass === "ferie") nn.insertAdjacentHTML("beforeend", ICO_FERIE);
     tur.forEach(t=>nn.insertAdjacentHTML("beforeend", notturno(t) ? ICO_LUNA : ICO_SOLE)); // (15/12 sera, Cesare) accanto al numero del giorno
     let et = giornoIt(k) + (fes ? ", festivo" : "");
     const riga = (cls, t) => { const s = document.createElement("span"); s.className = cls; s.textContent = t; b.append(s); return s; };
@@ -2248,7 +2264,7 @@ function renderMese(){
       et += ": due turni, " + tur.map(t=>hm(t.pIni) + "-" + hm(t.pFin)).join(" e "); }
     else if (meseInd) { const x = tur.length ? IM.giorni[tur[0].k] : null; if (x) { riga("o", x.tot.toFixed(2).replace(".", ",")); et += ": indennità " + eur(x.tot); } else if (tur.length) et += ": turno"; else et += smo ? ": smonto notte" : ": nessun turno"; }
     else if (tur.length) { const t = tur[0]; nLav++; minTot += (t.pFin - t.pIni)/M; riga("o", hm(t.pIni)); riga("o f", hm(t.pFin)); et += ": turno " + hm(t.pIni) + "-" + hm(t.pFin); if (t.codice) b.title = t.codice; }
-    else if (smo) { const s = document.createElement("span"); s.className = "smT"; s.innerHTML = "<b>SM</b>"; s.append(document.createTextNode(hm(smo.pFin))); b.append(s); et += ": smonto notte fino alle " + hm(smo.pFin) + (smRs ? ", poi riposo settimanale" : ""); }
+    else if (smo) { const s = document.createElement("span"); s.className = "smT"; s.innerHTML = ICO_SM; s.title = "Smonto notte"; s.append(document.createTextNode(hm(smo.pFin))); b.append(s); et += ": smonto notte fino alle " + hm(smo.pFin) + (smRs ? ", poi riposo settimanale" : ""); }
     else et += ": nessun turno";
     if (rip && fasce(b, k, IV) && !cl) et += ", riposo settimanale";
     const vv = VIO.filter(v=>v.g === k); if (vv.length) { b.classList.add("vio"); et += ", " + (vv.length === 1 ? "una regola CCNL non rispettata" : vv.length + " regole CCNL non rispettate"); } // (15/12 sera, Cesare) i giorni di RS non si colorano più: l'RS si vede solo nella striscia riposi
@@ -2296,10 +2312,10 @@ function renderMese(){
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
       (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "recupero festivo" : "recuperi festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
     // (17/12) notti del mese col limite e giorni fuori regola
-    const nNo = BLc.filter(x=>!x.ass && meseDi(x) === meseV && notturno(x)).length, G = IMP.giorni || {}, gV = new Set(VIO.filter(v=>v.g.startsWith(meseV)).map(v=>v.g)).size;
+    const nNo = BLc.filter(x=>!x.ass && meseDi(x) === meseV && notturno(x)).length, G = IMP.giorni || {}, gVs = [...new Set(VIO.filter(v=>v.g.startsWith(meseV)).map(v=>v.g))].sort(), gV = gVs.length;
     if (nNo) $("mRiep").insertAdjacentHTML("beforeend", ` · <b${G.nMese && nNo > G.nMese ? ' class="bad"' : ""}>${nNo}</b> ${nNo === 1 ? "notte" : "notti"}` + (G.nMese ? " su " + G.nMese : ""));
-    if (gV) $("mRiep").insertAdjacentHTML("beforeend", ` · <b class="bad">${gV}</b> ${gV === 1 ? "giorno" : "giorni"} col bordo rosso: toccalo per sapere quale regola`);
-    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span>' + ICO_MUTUA.replace(' class="mu"', '') + 'mutua</span><span>' + ICO_SOLE.replace(' class="mu"', '') + 'turno diurno</span><span>' + ICO_LUNA.replace(' class="mu"', '') + 'turno notturno</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
+    if (gV) $("mRiep").insertAdjacentHTML("beforeend", ` · <b class="bad">${gV}</b> ${gV === 1 ? "giorno fuori regola" : "giorni fuori regola"} (${gVs.map(k=>+k.slice(8, 10)).join(", ")}): tocca il giorno per sapere quale regola`);
+    $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>' + ICO_SM.replace(' class="smI"', '') + 'smonto notte</span><span><i style="background:#1d6b3b"></i>' + ICO_FERIE.replace(' class="mu"', '') + 'ferie</span><span>' + ICO_MUTUA.replace(' class="mu"', '') + 'mutua</span><span>' + ICO_SOLE.replace(' class="mu"', '') + 'turno diurno</span><span>' + ICO_LUNA.replace(' class="mu"', '') + 'turno notturno</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
       (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff4f45"></i>regola CCNL tra più giorni non rispettata (riposo, RFR, notti)</span>';
     torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
     $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire, copiare, incollare o eliminare il turno, segnare ferie, mutua, permesso o recupero festivo, o collegare due turni con un RFR. Per spostare un turno tienilo premuto e trascinalo su un altro giorno (sulle frecce del mese per cambiare mese). Tieni premuto il tasto Mese per le indennità del mese.";
@@ -2428,7 +2444,7 @@ function operaG(ks, fn, testo, arrivo){
   fn(); [...new Set(tutti.map(dataDi))].forEach(g=>ordinaG(g, mappa)); rfrPuliti(tutti);
   mAnnulla = {f, sel: selMese}; $("mAnnT").textContent = testo; $("mAnn").hidden = false; clearTimeout(mAnnT); mAnnT = setTimeout(()=>{ $("mAnn").hidden = true; mAnnulla = null; }, 20000);
   chiudiGio(); msg(""); selMese = mappa.arrivo; carica(mappa.arrivo);
-  // (17/12, Cesare) avviso subito se lo spostamento rompe un riposo o un limite tra più giorni (il giorno ha anche il bordo rosso)
+  // (17/12, Cesare) avviso subito se lo spostamento rompe un riposo o un limite tra più giorni (il giorno compare anche tra quelli fuori regola sotto il Mese)
   try { const ar = mappa.arrivo, V = controlliDi(ar).filter(v=>v.k === ar || v.a === ar);
     if (V.length) { const w = document.createElement("b"); w.className = "mAvv"; w.textContent = " Attenzione: " + (V[0].k === ar ? V[0].t : giornoIt(V[0].k) + ": " + V[0].t) + (V.length > 1 ? " (e altre " + (V.length - 1) + ")" : "") + "."; $("mAnnT").append(w); } } catch(e) {} }
 $("mAnnB").addEventListener("click", ()=>{ if (!mAnnulla) return; const a = mAnnulla; mAnnulla = null; clearTimeout(mAnnT); $("mAnn").hidden = true;
@@ -2527,7 +2543,7 @@ window.indietroApp = () => { if (location.hash === "#mese" && rfrSel) { rfrSel =
 // I turni conclusi stanno con gli orari effettivi, gli altri con i programmati; ore e condotta contano i turni che iniziano nella settimana.
 var settV = null, ultimoToccoW = {k:null, t:0};
 var LARGO = window.matchMedia ? matchMedia("(orientation: landscape)") : {matches:true};
-const ORA_PX = 22; // altezza di un'ora nella Settimana
+var ORA_PX = 22; // altezza di un'ora nella Settimana: (19/12, Cesare) calcolata perché 00-24 stia tutto nello schermo
 function lunDi(k){ const d = d0Di(k); return kPiu(dataDi(k), -((d.getDay() + 6) % 7)); }
 function settIso(d){ const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - (d.getDay() + 6) % 7), g4 = new Date(t.getFullYear(), 0, 4);
   return 1 + Math.round(((t - g4)/864e5 - 3 + (g4.getDay() + 6) % 7)/7); }
@@ -2551,15 +2567,17 @@ function renderSett(){
   const a0 = d0Di(k0), z0 = d0Di(k6);
   $("wTit").textContent = "Settimana " + settIso(a0) + " · " + a0.getDate() + (a0.getMonth() !== z0.getMonth() ? " " + MESI[a0.getMonth()] : "") + (a0.getFullYear() !== z0.getFullYear() ? " " + a0.getFullYear() : "") + " – " + z0.getDate() + " " + MESI[z0.getMonth()] + " " + z0.getFullYear();
   const BL = blocchi(kPiu(k0, -10), kPiu(k6, 10)), IVt = intervalli(BL), IV = IVt.filter(x=>RIP.has(tipoRip(x)));
-  const gr = $("wGr"); gr.textContent = ""; gr.style.setProperty("--wh", (24*ORA_PX) + "px"); gr.append(document.createElement("div"));
+  const gr = $("wGr"); gr.textContent = ""; gr.append(document.createElement("div"));
   const giorni = Array.from({length:7}, (_, i)=>kPiu(k0, i)), selK = selMese && giorni.includes(dataDi(selMese)) ? selMese : null;
   function tocca(kk){ const t = Date.now(), dop = ultimoToccoW.k === kk && t - ultimoToccoW.t < 450; ultimoToccoW = dop ? {k:null, t:0} : {k:kk, t};
     if (dop) { vaiTurno(kk); return; } selMese = kk; if (!S || S.data !== kk) carica(kk); else renderSett(); }
   // intestazioni: giorno, numero, icone come nel Mese
   giorni.forEach((k, i)=>{ const g0 = d0Di(k), g1 = d0Di(kPiu(k, 1)), fes = eFestivo(g0), ass = BL.find(b=>b.ass && b.k===k), tur = ass ? [] : BL.filter(b=>!b.ass && b.pIni >= g0 && b.pIni < g1);
     const h = document.createElement("button"); h.type = "button"; h.className = "wH" + (i===6 ? " dom" : "") + (fes ? " fes" : "") + (k===td ? " oggi" : "") + (selK && dataDi(selK)===k ? " sel" : "");
-    h.innerHTML = `<span>${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"][i]}</span><span class="n">${g0.getDate()}</span><span class="ic">${ass && ass.ass === "mutua" ? ICO_MUTUA : ""}${tur.map(t=>notturno(t) ? ICO_LUNA : ICO_SOLE).join("")}${fes ? ICO_FESTA.replace('class="fe"', 'class="mu" style="color:#ffd24d"') : ""}</span>`;
+    h.innerHTML = `<span>${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"][i]}</span><span class="n">${g0.getDate()}</span><span class="ic">${ass && ass.ass === "mutua" ? ICO_MUTUA : ass && ass.ass === "ferie" ? ICO_FERIE : ""}${tur.map(t=>notturno(t) ? ICO_LUNA : ICO_SOLE).join("")}${fes ? ICO_FESTA.replace('class="fe"', 'class="mu" style="color:#ffd24d"') : ""}</span>`;
     h.setAttribute("aria-label", giornoIt(k) + (fes ? ", festivo" : "")); h.addEventListener("click", ()=>tocca(k)); gr.append(h); });
+  { const h0 = gr.querySelector(".wH"), top = gr.getBoundingClientRect().top + scrollY + (h0 ? h0.offsetHeight : 26), tabs = document.querySelector(".tabs");
+    ORA_PX = Math.max(8, Math.min(28, (innerHeight - top - (tabs ? tabs.offsetHeight : 0) - 8)/24)); gr.style.setProperty("--wh", (24*ORA_PX) + "px"); }
   // asse delle ore
   const ax = document.createElement("div"); ax.className = "wAx"; for (let o = 0; o <= 24; o += 3) { const s = document.createElement("span"); s.textContent = pad(o); s.style.top = Math.min(98.5, Math.max(1.5, o/24*100)) + "%"; ax.append(s); } gr.append(ax);
   const pc = (t, g0) => ((t - g0)/864e5*100);
@@ -2568,7 +2586,7 @@ function renderSett(){
   const nomeRip = x => x.rfr ? "RFR" : x.rs ? "RS" : "RG";
   giorni.forEach(k=>{ const g0 = d0Di(k), g1 = d0Di(kPiu(k, 1)), c = document.createElement("div"); c.className = "wC" + (selK && dataDi(selK)===k ? " sel" : ""); c.setAttribute("role", "img");
     let et = giornoIt(k); const ass = BL.find(b=>b.ass && b.k===k);
-    if (ass) { const b = document.createElement("div"); b.className = "wB ass " + ass.ass; b.innerHTML = (ass.ass === "mutua" ? ICO_MUTUA : "") + "<b></b>" + (oreAss(ass.ass) ? "<small></small>" : "");
+    if (ass) { const b = document.createElement("div"); b.className = "wB ass " + ass.ass; b.innerHTML = (ass.ass === "mutua" ? ICO_MUTUA : ass.ass === "ferie" ? ICO_FERIE : "") + "<b></b>" + (oreAss(ass.ass) ? "<small></small>" : "");
       b.querySelector("b").textContent = nomeAss(ass.ass); if (b.querySelector("small")) b.querySelector("small").textContent = oreMin(Math.round(oreAss(ass.ass)*60)) + " h"; c.append(b); et += ": " + nomeAss(ass.ass); }
     // riposi: fasce chiare dietro, con nome e ore dove il tratto è più alto
     IV.forEach(x=>{ const i = Math.max(x.da, g0), f = Math.min(x.a, g1); if (f <= i) return; const r = document.createElement("div"); r.className = "wR " + tipoRip(x);
@@ -2581,12 +2599,12 @@ function renderSett(){
       b.style.top = pc(i, g0) + "%"; b.style.height = Math.max(0.8, pc(f, i)) + "%"; if (t.codice) b.title = t.codice;
       // attività: tacca colorata a sinistra per tutta la loro durata, testo dove c'è posto
       let giuT = 0; const tes = document.createElement("div"); tes.className = "wT";
-      if (su) { tes.innerHTML = "<b>SM</b> fino " + hm(t.fin); giuT = 15; }
+      if (su) { tes.innerHTML = ICO_SM + " fino " + hm(t.fin); tes.title = "Smonto notte"; giuT = 15; }
       else { tes.innerHTML = `<b>${hm(t.ini)}–${hm(t.fin)}</b>`; giuT = 15; if (t.codice && hPx >= 34) { const cd = document.createElement("span"); cd.className = "cd"; cd.textContent = t.codice.split(" - ")[0]; tes.append(cd); giuT = 28; } }
       if (hPx >= 13) b.append(tes);
       attivitaDi(t.k).forEach(({a, i: ai, f: af})=>{ const x0 = Math.max(ai, i), x1 = Math.min(af, f); if (x1 <= x0) return; const g = gruppo(a.tipo);
         const y = (x0 - i)/3600000*ORA_PX, h = (x1 - x0)/3600000*ORA_PX, tc = document.createElement("i"); tc.className = "wA"; tc.style.top = y + "px"; tc.style.height = h + "px"; tc.style.background = `var(${(GR[g]||GR.attesa)[1]})`; b.append(tc);
-        const txt = [NOME_BREVE[g] || a.tipo, a.treno].filter(Boolean).join(" ") + (a.note ? " · " + a.note : "");
+        const txt = nomeDi(a) + (a.note ? " · " + a.note : ""); // (19/12, Cesare) nome intero dell'attività, non abbreviato
         if (y >= giuT && y + 12 <= hPx && (h >= 10 || a.note)) { const l = document.createElement("span"); l.className = "wL" + (a.note ? " nota" : ""); l.style.top = y + "px"; l.textContent = txt; b.append(l); giuT = y + 12; } });
       c.append(b); et += su ? ", smonto notte fino alle " + hm(t.fin) : ", turno " + hm(t.ini) + "-" + hm(t.fin) + (giu ? " (finisce il giorno dopo)" : ""); });
     if (ora >= g0 && ora < g1) { const l = document.createElement("div"); l.className = "wOra"; l.style.top = pc(ora, g0) + "%"; c.append(l); }
