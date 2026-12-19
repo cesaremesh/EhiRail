@@ -438,6 +438,9 @@ body.largo .wrap{max-width:none}
 .wSt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:start}
 @media (max-width:700px){.wSt{grid-template-columns:minmax(0,1fr)}}
 .mG .smT .smI{display:block;width:21px;height:21px;margin:0 0 1px}.wB .wT .smI{width:13px;height:13px;vertical-align:-2px}
+/* (19/12, Cesare) nome dell'attività intero, mai troncato coi puntini: va a capo */
+.gInfo .gT b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+button.gAv small{white-space:normal;overflow:visible;text-overflow:clip}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -595,10 +598,10 @@ body.largo .wrap{max-width:none}
 const TIPI = [["Briefing","brief",5],["Udt On","loco",20],["Prova freno","loco",30],["Accessorie","loco",15],["Manovra","loco",20],
   ["Treno","treno",60],["Scorta","scorta",60],
   ["Udt Off","loco",10],["Camminamento","attesa",5],["Attesa","attesa",15],["Sosta di servizio","attesa",30],["Riserva","attesa",60],
-  ["Pausa","pausa",30],["Spostamento","auto",90],["Vettura","vettura",60],["Guida auto","auto",90],["Carica E","attesa",30],["Scuola","aula",240],["Ufficio","aula",240],["Altro","attesa",15],["Debriefing","brief",5]];
+  ["Pausa","pausa",30],["Spostamento","auto",90],["Vettura","vettura",60],["Guida auto","auto",90],["Rif. Veicolo","attesa",30],["Scuola","aula",240],["Ufficio","aula",240],["Altro","attesa",15],["Debriefing","brief",5]];
 const GR = {brief:["Briefing/debriefing","--c-al"],loco:["Accessoria sulla locomotiva","--c-acc"],treno:["Condotta del treno","--c-treno"],scorta:["Scorta del treno (PPT, capotreno): non condotta","--c-sc"],attesa:["Attesa o sosta","--c-al"],pausa:["Pausa","--c-pa"],auto:["Trasferimento in auto (non condotta)","--c-sp"],vettura:["Vettura: viaggio di servizio su treno passeggeri (non condotta, non pausa)","--c-sp"],aula:["Scuola/ufficio","--c-al"]};
 // (Cesare 13/12) nomi brevi: i turni salvati con i nomi vecchi vengono letti col nome nuovo
-const ALIAS_TIPI = {"Messa in servizio UDT":"Udt On","Messa fuori servizio UDT":"Udt Off"}, tipoN = t => ALIAS_TIPI[t] || t;
+const ALIAS_TIPI = {"Messa in servizio UDT":"Udt On","Messa fuori servizio UDT":"Udt Off","Carica E":"Rif. Veicolo"} /* (19/12, Cesare) Carica E → Rif. Veicolo */, tipoN = t => ALIAS_TIPI[t] || t;
 const gruppo = t => (TIPI.find(x=>x[0]===tipoN(t))||["","attesa",15])[1];
 // icone stilizzate accanto all'attività (scelta di Cesare): trenino, omino che cammina, divano, automobilina
 const SVGL = (d) => `<svg viewBox="0 0 40 24" width="37" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; // icona larga (treno con carri)
@@ -1237,7 +1240,8 @@ function renderGuida(){
     if (fr && fr > LMg.fine_max) riga((rim ? "Programmato rimodulato" : "Programmato") + " oltre la fine max: finisce alle " + hm(fr) + ", fine max " + hm(LMg.fine_max) + " (+" + mins((fr - LMg.fine_max)/M) + ")", cit);
     else if (fpv && fpv > LMg.fine_max) riga("Fine prevista oltre la fine max: " + hm(fpv) + ", fine max " + hm(LMg.fine_max) + " (+" + mins((fpv - LMg.fine_max)/M) + ")", cit); }
   const mp = mancaPausa(), gM = $("gMP"); gM.textContent = "";
-  if (mp) { gM.append("Manca Pausa"); const sm2 = document.createElement("small"); sm2.textContent = " · " + mins((mp.a-mp.da)/M) + " di lavoro senza pausa, " + hm(mp.da) + "–" + hm(mp.a); gM.append(sm2); }
+  if (mp && mp.lunga) { const v = mp.lunga; gM.append("Orari da controllare"); const sm2 = document.createElement("small"); sm2.textContent = " · " + nomeDi(v.a) + (v.a.stato === "corso" ? " è in corso dal " : " va dal ") + dataBreve(v.ini) + " " + hm(v.ini) + (v.a.stato === "corso" ? ": se è finita, chiudila o correggi l'orario" : " al " + dataBreve(v.fin) + " " + hm(v.fin)); gM.append(sm2); }
+  else if (mp) { gM.append("Manca Pausa"); const sm2 = document.createElement("small"); sm2.textContent = " · " + mins((mp.a-mp.da)/M) + " di lavoro senza pausa, " + hm(mp.da) + "–" + hm(mp.a); gM.append(sm2); }
   const co = continuo(now), gC = $("gCo"); gC.textContent = ""; gC.className = "gCo";
   if (co && !S.chiuso) {
     if (co.pausa) { gC.classList.add("pau"); gC.textContent = "Lavoro continuativo: in pausa dalle " + hm(co.pausa) + ", alla ripresa riparte da 6h"; }
@@ -1424,7 +1428,10 @@ function mancaPausa(){
   for (const v of V) { if (v.a.tipo === "Pausa") { chiudi(); da = null; fin = null; continue; }
     if (fin && (v.ini - fin) >= 30*M) { chiudi(); da = null; fin = null; }
     if (!da) da = v.ini; if (!fin || v.fin > fin) fin = v.fin; }
-  chiudi(); return peggio;
+  chiudi();
+  // (19/12) un'attività rimasta "in corso" (o con orari sbagliati) per più di 16 h non è lavoro senza pausa: si segnala da controllare
+  const lunga = V.find(v=>v.fin - v.ini > 16*3600000); if (lunga) return {lunga};
+  return peggio;
 }
 function continuo(now){
   const fatte = S.seq.filter(a=>a.inizio && (a.stato==="fatta" || a.stato==="corso")).sort((x,y)=>D(x.inizio)-D(y.inizio));
@@ -2594,7 +2601,7 @@ function renderSett(){
       if (hPx >= 13) b.append(tes);
       attivitaDi(t.k).forEach(({a, i: ai, f: af})=>{ const x0 = Math.max(ai, i), x1 = Math.min(af, f); if (x1 <= x0) return; const g = gruppo(a.tipo);
         const y = (x0 - i)/3600000*ORA_PX, h = (x1 - x0)/3600000*ORA_PX, tc = document.createElement("i"); tc.className = "wA"; tc.style.top = y + "px"; tc.style.height = h + "px"; tc.style.background = `var(${(GR[g]||GR.attesa)[1]})`; b.append(tc);
-        const txt = [NOME_BREVE[g] || a.tipo, a.treno].filter(Boolean).join(" ") + (a.note ? " · " + a.note : "");
+        const txt = nomeDi(a) + (a.note ? " · " + a.note : ""); // (19/12, Cesare) nome intero dell'attività, non abbreviato
         if (y >= giuT && y + 12 <= hPx && (h >= 10 || a.note)) { const l = document.createElement("span"); l.className = "wL" + (a.note ? " nota" : ""); l.style.top = y + "px"; l.textContent = txt; b.append(l); giuT = y + 12; } });
       c.append(b); et += su ? ", smonto notte fino alle " + hm(t.fin) : ", turno " + hm(t.ini) + "-" + hm(t.fin) + (giu ? " (finisce il giorno dopo)" : ""); });
     if (ora >= g0 && ora < g1) { const l = document.createElement("div"); l.className = "wOra"; l.style.top = pc(ora, g0) + "%"; c.append(l); }
