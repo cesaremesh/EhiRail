@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FerroRegistro</title>
-<meta name="claude:search" content="Pagina da telefono con due viste di un turno ferroviario: la vista turno elenca in sequenza le attività programmate, in corso e fatte, con tasti per aggiungerne o eliminarne; la dashboard attività mostra una sola attività con avanzamento, fine stimata, tasti Inizia, Fermo, Termina e i campi da correggere. Ricorda un tabellone di stazione e un foglio di bordo.">
 <style>
 /* VOICE: sobrio, da cabina di guida, leggibile di notte con un'occhiata
    IDEA: il tabellone partenze (vista turno) e il foglio di bordo della singola attività (dashboard)
@@ -274,6 +273,20 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mG.oggi .n{background:var(--yel);color:#111;border-radius:4px;padding:1px 4px;align-self:flex-start}
 .mG.sel{outline:3px solid #fff;outline-offset:-1px}
 .mG.fuori{visibility:hidden}
+/* (17/12) giorno che non rispetta una regola CCNL tra più giorni: bordo rosso (sopra i colori del turno) */
+.mG.vio,[data-skin=banco] .mG.vio{box-shadow:inset 0 0 0 2px #ff4f45;border-color:#ff4f45}
+.mRiep b.bad{color:#ff7b72}.mAvv{display:block;color:#ff9d95;margin-top:3px}.mVio{margin:6px 0 2px}.mVio div{font-weight:600}.mVio div+div{margin-top:6px}.mVio small{display:block;font-weight:500;opacity:.9}
+.gGio{margin:0 0 10px}.gGio:empty{display:none}
+.yM .yv{color:#ff7b72;font-weight:700}
+.yNM{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:6px 0 2px;text-align:center;font-size:12px}.yNM span{display:flex;flex-direction:column;padding:3px 0;border-radius:5px;background:var(--panel);color:var(--mut)}.yNM b{font-size:14px;color:var(--ink)}.yNM .sup{background:#5a1f1c}.yNM .sup b{color:#ff9d95}
+/* (16/12, Cesare) sposta e copia i turni nel Mese */
+.mG.trSrc{opacity:.45;outline:2px dashed #fff;outline-offset:-2px}.mG.trPr{outline:3px solid var(--yel);outline-offset:-1px}
+.mG.trDst{outline:3px dashed var(--yel);outline-offset:-1px;filter:brightness(1.25)}
+.mNav button.trDst{outline:3px dashed var(--yel)}
+.mGhost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-135%);padding:6px 10px;border-radius:9px;background:var(--yel);color:#111;font:700 15px/1.1 "Barlow Condensed",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5);white-space:nowrap}
+.mGhost small{display:block;font-size:11.5px;font-weight:600;opacity:.8}
+.mBand.ann,.mBand.app{border-color:#3a6ea5;background:#101b29}
+#mTrHold{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
 .mSel{margin:10px 0 0;font-size:15px;min-height:1.5em}.mSel b{color:var(--amb,var(--yel))}
 .mRiep{margin:6px 0 0;font-size:15px;color:var(--mut)}.mRiep b{color:var(--ink)}
 .mLeg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:8px}.mLeg span{display:inline-flex;align-items:center;gap:5px}
@@ -369,43 +382,60 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 .mLegD{margin-top:8px}.mLegD summary{cursor:pointer;color:var(--mut);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:4px 10px}.mLegD summary::-webkit-details-marker{display:none}.mLegD summary::after{content:"▾"}.mLegD[open] summary::after{content:"▴"}.mLegD .mLeg{margin-top:6px}
 /* G6: grafici dell'Anno: valori al tocco */
 .graf{position:relative;touch-action:pan-y}.gTip{position:absolute;top:2px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.gTip b{color:var(--amb,var(--yel))}.gCur{position:absolute;top:12px;width:0;border-left:1.5px solid var(--amb,var(--yel));pointer-events:none}.gTip[hidden],.gCur[hidden]{display:none}
+.yM.vio,[data-skin=banco] .yM.vio{border-color:#ff4f45;box-shadow:inset 0 0 0 1px #ff4f45}
+/* (17/12) primo avvio guidato, suggerimenti e dati di esempio */
+.ben .iCorpo{padding-bottom:8px}.ben .bPas{font:600 13px Barlow,sans-serif;color:var(--mut)}.ben .bIntro{font-size:16px;line-height:1.45;margin:6px 0 12px}
+.ben .bPunti{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}.ben .bPunti i{width:8px;height:8px;border-radius:50%;background:var(--line)}.ben .bPunti i.on{background:var(--yel)}
+.tip{display:flex;gap:10px;align-items:center;margin:4px 0 10px;padding:10px 12px;border-radius:10px;background:#1f2a3a;border:1px solid #3d5a80;color:var(--ink);font-size:15px;line-height:1.35}.tip span{flex:1}.tip .sm{flex:none}
+.mBand.es{background:#3a3110;border-color:#a8871d}
 /* G7: transizioni leggere tra le schede e nello scorrere */
 @keyframes entraD{from{opacity:.35;transform:translateX(18px)}to{opacity:1;transform:none}}@keyframes entraS{from{opacity:.35;transform:translateX(-18px)}to{opacity:1;transform:none}}
 .entraD{animation:entraD .2s ease-out}.entraS{animation:entraS .2s ease-out}
 @media (prefers-reduced-motion:reduce){.entraD,.entraS{animation:none}}
-/* (15/12 sera, Cesare) vista Settimana: dal numero della settimana nel Mese. 7 colonne orarie 0-24, turni a blocchi, riposi, totali */
-.mGr{grid-template-columns:20px repeat(7,minmax(0,1fr))}
-.mW{align-self:stretch;display:flex;align-items:flex-start;justify-content:center;min-height:0;padding:6px 0 0;margin:0;border:0;border-radius:6px;background:transparent;box-shadow:none;color:var(--mut);font:700 12px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;touch-action:manipulation}
-[data-skin=banco] .mW{background:transparent;border:0;box-shadow:none}
-.mW:active,.mW:focus-visible{background:var(--line);color:var(--ink)}
-.mW.cur{color:var(--yel)}
-.wSub{text-align:center;color:var(--mut);font-size:14px;margin:2px 0 0}
-.wGr{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));column-gap:3px;margin-top:10px;--wh:408px}
-.wH{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 6px;min-height:0;border:0;background:transparent;box-shadow:none;color:var(--mut);font:600 11.5px/1.1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.04em;touch-action:manipulation}
+/* (19/12, Cesare) Mese a tutto schermo (anche in orizzontale); numeri di settimana a destra solo in orizzontale; vista Settimana oraria (solo orizzontale) */
+body.largo .wrap{max-width:none}
+@media (orientation:landscape) and (max-height:600px){body.largo .head{display:none}body.largo .wrap{padding-top:6px}}
+.mW,.mGr .wS{display:none}
+@media (orientation:landscape){.mGr{grid-template-columns:repeat(7,minmax(0,1fr)) 28px}.mGr .wS{display:block}
+  .mW{display:flex;align-items:center;justify-content:center;min-height:0;padding:0;margin:0;border:1px solid var(--line);border-radius:8px;background:transparent;box-shadow:none;color:var(--mut);font:700 14px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;touch-action:manipulation}
+  [data-skin=banco] .mW{background:transparent;border:1px solid #222a26;box-shadow:none}
+  .mW.cur{color:var(--yel);border-color:var(--yel)}.mW:active,.mW:focus-visible{background:var(--line);color:var(--ink)}}
+#vW .mNav h2{font-size:21px}
+.wGr{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr));column-gap:4px;margin-top:8px;--wh:528px}
+.wH{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:2px 0 6px;min-height:0;border:0;background:transparent;box-shadow:none;color:var(--mut);font:600 13px/1.1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.04em;touch-action:manipulation}
 [data-skin=banco] .wH{background:transparent;border:0;box-shadow:none}
-.wH .n{font:700 17px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);display:inline-flex;align-items:center;gap:1px;text-transform:none;letter-spacing:0}
+.wH .n{font:700 19px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);text-transform:none;letter-spacing:0}
 .wH.dom .n,.wH.fes .n,.wH.dom,.wH.fes{color:var(--red)}
 .wH.oggi .n{background:var(--yel);color:#111;border-radius:4px;padding:0 4px}
 .wH.sel{color:var(--ink)}.wH.sel .n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.wH .ic{display:flex;gap:1px;height:13px}.wH .ic svg{width:13px;height:13px;margin:0}
-.wAx{position:relative;height:var(--wh)}.wAx span{position:absolute;right:3px;transform:translateY(-50%);font:600 10.5px "Barlow Condensed",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
-.wC{position:relative;height:var(--wh);border-radius:6px;background:var(--panel);border:1px solid var(--line);overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  background-image:linear-gradient(to bottom,transparent calc(25% - .5px),rgba(147,160,151,.16) calc(25% - .5px) calc(25% + .5px),transparent calc(25% + .5px),transparent calc(50% - .5px),rgba(147,160,151,.16) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px),transparent calc(75% - .5px),rgba(147,160,151,.16) calc(75% - .5px) calc(75% + .5px),transparent calc(75% + .5px))}
+.wH .ic{display:inline-flex;gap:1px;align-self:center}.wH .ic svg{width:14px;height:14px;margin:0}
+.wAx{position:relative;height:var(--wh)}.wAx span{position:absolute;right:4px;transform:translateY(-50%);font:600 11.5px "Barlow Condensed",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.wC{position:relative;height:var(--wh);border-radius:6px;background-color:var(--panel);border:1px solid var(--line);overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(12.5% - 1px),rgba(147,160,151,.14) calc(12.5% - 1px) 12.5%)}
 [data-skin=banco] .wC{background-color:transparent;border-color:#222a26}
 .wC.sel{border-color:var(--ink)}
-.wB{position:absolute;left:2px;right:2px;border-radius:5px;background:#1c5f8c;color:#fff;font:700 11.5px/1.05 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2px 0;overflow:hidden;z-index:2}
-.wB.not{background:#2e2a7c}.wB.su{border-top-left-radius:0;border-top-right-radius:0}.wB.giu{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wB{position:absolute;left:3px;right:3px;border-radius:6px;background:#1c5f8c;color:#fff;overflow:hidden;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.wB.not{background:#2e2a7c}.wB.smo{background:#4a5466}.wB.su{border-top-left-radius:0;border-top-right-radius:0}.wB.giu{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .wB.sel{box-shadow:inset 0 0 0 2px #fff}
-.wB.ass{left:0;right:0;top:0;bottom:0;border-radius:0;justify-content:center;writing-mode:vertical-rl;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.wB .wT{position:relative;z-index:1;padding:1px 4px 0 9px;font:700 12.5px/1.15 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wB .wT b{color:#ffd24d}.wB.smo .wT b{color:#fff;letter-spacing:.05em}.wB .wT .cd{display:block;font-weight:600;font-size:11.5px;color:#dbe6f3;overflow:hidden;text-overflow:ellipsis}
+.wB .wA{position:absolute;left:0;width:5px;opacity:.95}
+.wB .wL{position:absolute;left:9px;right:3px;font:600 11px/12px "Barlow Condensed",sans-serif;color:#eef3f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wB .wL.nota{color:#ffe9a8}
+.wB.ass{left:0;right:0;top:0;bottom:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:none}
+.wB.ass small{font-size:13px;letter-spacing:0;color:#e9efe9;text-transform:none}
+.wH{position:sticky;top:0;z-index:4;background:var(--bg)}.wB.ass svg{width:20px;height:20px}
 .wB.ferie{background:#1d6b3b}.wB.mutua{background:#8a2820}.wB.permesso{background:#7a5712}.wB.festivo{background:#6e2f5c}
-.wR{position:absolute;left:0;right:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 10.5px/1.05 "Barlow Condensed",sans-serif;color:#d6f0dd;text-align:center;overflow:hidden}
-.wR.rs{background:rgba(47,143,78,.30);box-shadow:inset 3px 0 0 #2f8f4e}.wR.rg{background:rgba(143,214,163,.16);box-shadow:inset 3px 0 0 #8fd6a3;color:#bfe6c9}.wR.rfr{background:rgba(142,68,214,.30);box-shadow:inset 3px 0 0 #8e44d6;color:#e6d4fa}
+.wR{position:absolute;left:0;right:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:700 12px/1.05 "Barlow Condensed",sans-serif;color:#d6f0dd;text-align:center;overflow:hidden}
+.wR b{font-size:13px;letter-spacing:.06em}.wR span{font-weight:600}
+.wR.rs{background:rgba(47,143,78,.30);box-shadow:inset 4px 0 0 #2f8f4e}.wR.rg{background:rgba(143,214,163,.13);box-shadow:inset 4px 0 0 #8fd6a3;color:#bfe6c9}.wR.rfr{background:rgba(142,68,214,.30);box-shadow:inset 4px 0 0 #8e44d6;color:#e6d4fa}
 .wOra{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--yel);z-index:3;pointer-events:none}
-.wTot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.wTot>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}
-.wTot b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.wNota{margin:6px 0 0;font-size:13.5px;color:var(--mut)}
-@media (max-width:420px){.mGr{grid-template-columns:16px repeat(7,minmax(0,1fr))}.mW{font-size:11px}.wGr{grid-template-columns:20px repeat(7,minmax(0,1fr));column-gap:2px}.wB{font-size:10.5px}.wTot b{font-size:22px}}
+.wTot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.wTot>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mut)}
+.wTot b{display:block;font:700 28px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.wPr{color:var(--mut);font-size:13px}
+.wSt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:start}
+@media (max-width:700px){.wSt{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="font/font.css">
 <meta name="apple-mobile-web-app-title" content="FerroRegistro"><meta name="application-name" content="FerroRegistro">
@@ -418,8 +448,9 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 <div class="wrap">
 <nav class="tabs"><a href="#anno" id="tY">Anno</a><a href="#mese" id="tM">Mese</a><a href="#turno" id="tT"><span class="tl">Vista </span>turno</a><button type="button" class="set" id="bSet" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 <dialog class="imp" id="dSet" aria-labelledby="dSetT"><div class="iTop"><button type="button" class="sm sBk" id="bSetB" hidden aria-label="Indietro">‹</button><h2 id="dSetT">Impostazioni</h2><button type="button" class="sm" id="bSetX">Chiudi</button></div><div class="iCorpo" id="dSetC"></div><div class="iFoot" id="dSetF"></div></dialog>
+<dialog class="imp ben" id="dBen" aria-labelledby="dBenT"><div class="iTop"><button type="button" class="sm sBk" id="bBenB" hidden aria-label="Indietro">‹</button><h2 id="dBenT">Benvenuto</h2><span class="bPas" id="bBenP"></span></div><div class="iCorpo" id="dBenC"></div><div class="iFoot" id="dBenF"></div></dialog>
 <dialog class="imp" id="dGio" aria-labelledby="dGioT"><div class="iTop"><h2 id="dGioT"></h2><button type="button" class="sm" id="bGioX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="dGioN"></p><div class="espL" id="dGioL"></div></div></dialog>
-<dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da mandare a Claude</small></button></div></div></dialog>
+<dialog class="imp" id="dEsp" aria-labelledby="dEspT"><div class="iTop"><h2 id="dEspT">Esporta</h2><button type="button" class="sm" id="bEspX">Chiudi</button></div><div class="iCorpo"><p class="iNota" id="espN"></p><div class="espL"><button type="button" data-f="pdf">PDF del turno<small>Da leggere, stampare o mandare: attività, orari, limiti e riepilogo</small></button><button type="button" data-f="xlsx">Excel del turno<small>Le stesse righe in un foglio, con gli orari pronti per i calcoli</small></button><button type="button" data-f="json">JSON del turno<small>Il turno di questo giorno com'è salvato nell'app (si reimporta con Importa file)</small></button><h3>Tutti i giorni</h3><button type="button" data-f="tutto">Tutti i dati (JSON)<small>Copia di sicurezza di tutti i giorni e delle impostazioni, da conservare o da portare su un altro telefono</small></button></div></div></dialog>
 <div class="head"><button type="button" class="torna" id="bTorna" hidden aria-label="Torna al turno">‹</button><h1 id="h1" class="etic">Turno</h1><div id="hIco" class="hico" aria-hidden="true"></div><div id="hDd"><label for="dd">Turno del</label><input id="dd" type="date"><div class="nTur" id="nTur" hidden><button type="button" class="sm" data-n="1">1° turno</button><button type="button" class="sm" data-n="2">2° turno</button></div></div></div>
 <div class="stripw" id="stripw"><div class="strip" id="strip" aria-hidden="true"></div><span id="stripMk" class="mk" aria-hidden="true" hidden></span></div>
 <div class="lim" id="lim"></div>
@@ -441,6 +472,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
   <div class="undo" id="undo" hidden><span id="uT"></span><span class="uB"><button class="sm" data-d="-5">−5'</button><button class="sm" data-d="-1">−1'</button><button class="sm" data-d="1">+1'</button><button class="sm" id="bUn">Annulla</button></span></div>
 </div>
 
+<div class="tip" id="tip" hidden role="note"><span id="tipT"></span><button type="button" class="sm" id="tipX">Ho capito</button></div>
 <div class="dock" id="dock" hidden><div class="dIn" id="dIn"></div></div>
 <script>(function(){ const d = document.getElementById("dIn"), r = document.createElement("div"); r.className = "dRow"; // (12/12, Cesare) Fuori programma accanto ad Avanti
   r.append(document.getElementById("fuori"), document.getElementById("bAv")); d.append(document.getElementById("avv1"), document.getElementById("undo"), r); })();</script>
@@ -450,7 +482,12 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
   <div class="mGr" id="mGr" role="grid"></div>
   <div class="mChk" id="mChkL"><span>Riposi nella striscia</span><label><input type="checkbox" data-r="rs">RS</label><label><input type="checkbox" data-r="rg">RG</label><label><input type="checkbox" data-r="rfr">RFR</label></div>
   <div class="mBand" id="mBand" hidden><span id="mBandT"></span><button type="button" class="sm" id="mBandX">Annulla</button></div>
+  <div class="mBand app" id="mApp" hidden><span id="mAppT"></span><button type="button" class="sm" id="mAppX">Svuota</button></div>
+  <div class="mBand es" id="mEs" hidden><span>Stai guardando un mese di esempio: i turni sono finti.</span><button type="button" class="sm" id="mEsX">Cancella esempio</button></div>
+  <div class="mBand ann" id="mAnn" hidden><span id="mAnnT"></span><button type="button" class="sm" id="mAnnB">Annulla</button></div>
+  <div id="mTrHold" aria-hidden="true"></div>
   <p class="mSel" id="mSel" aria-live="polite"></p>
+  <div class="gMP mVio" id="mVio"></div>
   <div id="mOrari"><p class="mRiep" id="mRiep"></p><details class="mLegD" id="mLegD"><summary>Legenda dei colori</summary><div class="mLeg" id="mLeg"></div></details><h3 class="yH">Attività del mese</h3><div class="torta" id="mTorta"></div></div>
   <div class="ind" id="mInd" hidden>
     <div class="iHd"><span class="iLb" id="iL2"></span><span class="iTot" id="iT2"></span></div>
@@ -465,11 +502,9 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 
 <section id="vW" hidden>
   <div class="mNav"><button type="button" class="sm" id="wPrev" aria-label="Settimana precedente">‹</button><h2 id="wTit"></h2><button type="button" class="sm" id="wNext" aria-label="Settimana successiva">›</button></div>
-  <p class="wSub" id="wSub"></p>
   <div class="wGr" id="wGr"></div>
   <p class="mSel" id="wSel" aria-live="polite"></p>
-  <div class="wTot" id="wTot"></div>
-  <p class="wNota" id="wNota"></p>
+  <div class="wSt"><div><p class="mRiep" id="wRiep"></p><div class="wTot" id="wTot"></div></div><div><h3 class="yH">Attività della settimana</h3><div class="torta" id="wTorta"></div></div></div>
   <div class="btns"><button type="button" class="sm" id="wOggi">Questa settimana</button></div>
   <p class="hint" id="wHint"></p>
 </section>
@@ -499,6 +534,7 @@ h3.yH{margin:18px 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--
 <section id="vT">
   <div class="modbar"><button id="bCal" class="sm" hidden>Vista calendario</button><button id="bOrig" class="sm" hidden>Turno originale</button><button id="bAnn" class="sm" hidden>Annulla</button><button id="bMod" class="sm">Modifica turno</button></div>
   <p class="hint" id="bozza" hidden></p>
+  <div class="gMP gGio" id="gGio" role="status"></div>
   <ol class="seq" id="seq"></ol>
   <div class="slitta" id="slitta" hidden></div>
   <div class="cal" id="cal" hidden></div>
@@ -598,7 +634,7 @@ const tipiOrd = () => { const sc = typeof IMP !== "undefined" && senzaCond(IMP.r
 const riempiTipi = () => { const v1 = $("fT").value, v2 = $("aT").value; $("fT").innerHTML = $("aT").innerHTML = tipiOrd().map(x=>`<option>${x}</option>`).join(""); if (v1) $("fT").value = v1; if (v2) $("aT").value = v2;
   if ($("qT")) { const v3 = $("qT").value; $("qT").innerHTML = tipiOrd().filter(x=>!RAPIDE.includes(x)).map(x=>`<option>${x}</option>`).join(""); if (v3) $("qT").value = v3; } };
 $("fT").innerHTML = $("aT").innerHTML = TIPI.map(x=>`<option>${x[0]}</option>`).join("");
-// (15/12, Cesare) niente località salvate nel codice (erano quelle BLS): i suggerimenti di Da/A sono le località già scritte nei turni del telefono
+// (15/12, Cesare) niente località salvate nel codice (erano quelle di un'impresa): i suggerimenti di Da/A sono le località già scritte nei turni del telefono
 function riempiLoc(){ const v = new Set(); const add = x => { x = String(x||"").trim(); if (x) v.add(x); };
   try { (S && S.seq || []).forEach(a=>{ add(a.da); add(a.a); });
     for (let i = 0; i < localStorage.length && v.size < 300; i++) { const k = localStorage.key(i); if (!/^turno\.(v2|prog)\./.test(k)) continue;
@@ -611,11 +647,11 @@ const KEY = d => "turno.v2." + d, KEYP = d => "turno.prog." + d;
 // (14/12, Cesare) più turni nello stesso giorno: il 1° turno ha come chiave la data (come sempre, i dati vecchi non cambiano), il 2° la data + "~2".
 // dataDi = la data del giorno, nTurno = 1 o 2. Le chiavi "~2" vanno in archivio, Esporta e Importa come le altre.
 const dataDi = id => String(id||"").slice(0,10), nTurno = id => /~2$/.test(id||"") ? 2 : 1, id2 = d => dataDi(d) + "~2";
-// (10/12) archivio sul telefono, stessa interfaccia del database dell'artifact: fuori da claude.ai (PWA) è l'unico archivio
+// (10/12) archivio sul telefono, stessa interfaccia del database dell'artifact: fuori dall'anteprima web (PWA) è l'unico archivio
 const LOCALE = { locale:true, collection: c => ({ doc: d => { const k = (c==="servizi" ? KEY : KEYP)(d); return {
   get: () => { let v = null; try { v = JSON.parse(localStorage.getItem(k)||"null"); } catch(e) {} return Promise.resolve({exists: v!=null, data: () => v}); },
   set: v => { localStorage.setItem(k, JSON.stringify(v)); return Promise.resolve(); } }; } }) };
-const IN_CLAUDE = !!(window.claude && claude.use);
+const IN_ART = !!(window.claude && claude.use); // anteprima web con archivio esterno
 // una attività: {u, tipo, treno, loco, da, a, p_ini, p_fine, dur, inizio, fine, fermo, fermoDa, eventi, note, stato: prog|corso|fatta}
 const daProg = (q) => ({u:uid(), tipo:tipoN(q.tipo), treno:q.treno||"", loco:"", da:q.da||"", a:q.a||"", p_ini:q.inizio||null, p_fine:q.fine||null, dur:q.durata||durDef(q.tipo), inizio:null, fine:null, fermo:0, fermoDa:null, eventi:[], note:q.nome && q.nome!==q.tipo ? q.nome : "", stato:"prog"});
 const vuoto = d => ({id:d, data:d, seq:[], chiuso:false});
@@ -694,7 +730,7 @@ function finePrevista(now){
 
 // (12/12, Cesare) TURNO ORIGINARIO = riferimento per straordinario e limiti.
 // Campi "Inizio/Fine programmata" sempre presenti in Modifica turno (Cesare 12/12, "a prescindere"): S.rif {inizio, fine}.
-// Ordine: S.rif (corretto a mano, o fissato al primo Salva di un turno creato da zero) > programmato di Claude (PRG / turno.prog.<data>).
+// Ordine: S.rif (corretto a mano, o fissato al primo Salva di un turno creato da zero) > programmato importato (PRG / turno.prog.<data>).
 function progPiano(seq){ let i0 = null, f0 = null;
   for (const a of seq||[]) { const i = D(a.p_ini); if (!i) continue; const f = D(a.p_fine) || new Date(i.getTime() + (+a.dur||0)*60000); if (!i0 || i < i0) i0 = i; if (!f0 || f > f0) f0 = f; }
   return i0 && f0 ? {inizio:i0.toISOString(), fine:f0.toISOString()} : null; }
@@ -738,7 +774,22 @@ function moduliSez(sez, ruolo){ // minuti; [diurno 5-24, notturno 0-5]
 // (14/12, Cesare) riposo settimanale (art. 27 p. 2.4): soglia 48 h (2.4.1; con accordo anche 35 h, 2.4.3) e 3.538 ore annue (2.4.2, verificato sul PDF a pag. 57);
 // servizi notturni: 79 per anno (2.7.x.5 c). Tutti impostabili (Normativa), vanno con l'accordo.
 const NORM_BASE = {rsOre:48, rsAnno:3538, nottiAnno:79, ferieAnno:20, permAnno:4};
-const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", ...NORM_BASE, predefinito:"MEC3", equipaggi:[
+// (17/12, Cesare: "Vai così") CONTROLLI SU PIÙ GIORNI (P5). Limiti per sezione, verificati sul testo del CCNL 22/05/2025 (art. 27 p. 2.7, pag. 58-67):
+// riposo giornaliero in residenza (x.2 a): SP 14 h dopo turno diurno, SM 16 h (D.2 a, 14 solo con accordo D.2 b); 18 h dopo turno che tocca 0-5;
+// SM: 22 h dopo ciascuno di 2 servizi notturni consecutivi non intervallati da RS, 18 h se il 2° è seguito da RFR (D.2 a, 3° alinea).
+// RFR (x.3): almeno 7 h che toccano 0-5 (SP2, SP3: anche 6 h se almeno 4 h stanno in 0-5); max 2 tra due RS e 5 al mese (SP2 capotreno 4);
+// assenza dalla residenza andata + RFR + ritorno max 24 h; lavoro complessivo andata + ritorno (x.1 a): SM 16 h, SP1 17, SP2 16, SP3 17.
+// Servizi notturni (x.5): SP 2 tra due RS e 11 al mese; SM 3 tra due RS (il 3° non consecutivo al precedente e non più di 1 h in 0-5) e 12 al mese.
+// Ripresa dopo l'RS (1.11 e 2.4.4): se il turno prima dell'RS finisce tra le 0 e le 6, il turno dopo non inizia prima delle 6.
+const GIORNI_VOCI = [["rgD","h"],["rgN","h"],["rg2N","h"],["rg2NR","h"],["rfrMin","h"],["rfrTraRS",""],["rfrMese",""],["assMax","h"],["rfrSomma","h"],["nTraRS",""],["nMese",""]];
+function giorniSez(sez, ruolo){
+  const sm = sez === "SM";
+  return {rgD: sm ? 16 : 14, rgN: 18, rg2N: sm ? 22 : 0, rg2NR: sm ? 18 : 0, rfrMin: 7, rfrTraRS: 2, rfrMese: sez === "SP2" && ruolo === "PDB" ? 4 : 5,
+          assMax: 24, rfrSomma: sez === "SM" || sez === "SP2" ? 16 : 17, nTraRS: sm ? 3 : 2, nMese: sm ? 12 : 11};
+}
+function giorniNorm(g, sez, ruolo){ const b = giorniSez(sez, ruolo), o = {};
+  GIORNI_VOCI.forEach(([k])=>{ const v = g && g[k]; o[k] = typeof v === "number" && isFinite(v) && v >= 0 && v <= 99 ? v : b[k]; }); return o; }
+const IMP_BASE = () => ({versione:1, sezione:"SM", ruolo:"PDM", impresa:"", ...NORM_BASE, giorni: giorniSez("SM", "PDM"), predefinito:"MEC3", equipaggi:[
   modulo("MEC3", [510,420], [600,480], [390,330], NN), modulo("MEC2", [600,480], [660,540], NN, NN)]});
 function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un file importato): null se non valido
   if (!j || !Array.isArray(j.equipaggi) || !j.equipaggi.length) return null;
@@ -753,7 +804,7 @@ function impNorm(j){ // controlla un oggetto impostazioni (dal telefono o da un 
   const pd = eq.some(e=>e.nome===j.predefinito) ? j.predefinito : eq[0].nome;
   const sezione = SEZ[j.sezione] ? j.sezione : "SM", ruolo = ruoliDi(sezione).includes(j.ruolo) ? j.ruolo : "PDM"; // impostazioni vecchie (senza profilo) = merci, macchinista
   const nv = (k, lo, hi) => typeof j[k] === "number" && isFinite(j[k]) && j[k] >= lo && j[k] <= hi ? j[k] : NORM_BASE[k];
-  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40), rsOre: nv("rsOre", 1, 240), rsAnno: nv("rsAnno", 0, 8784), nottiAnno: nv("nottiAnno", 0, 366), ferieAnno: nv("ferieAnno", 0, 60), permAnno: nv("permAnno", 0, 20),
+  return {versione:1, sezione, ruolo, impresa: String(j.impresa||"").trim().slice(0,40), rsOre: nv("rsOre", 1, 240), rsAnno: nv("rsAnno", 0, 8784), nottiAnno: nv("nottiAnno", 0, 366), ferieAnno: nv("ferieAnno", 0, 60), permAnno: nv("permAnno", 0, 20), giorni: giorniNorm(j.giorni, sezione, ruolo),
           predefinito:pd, equipaggi:eq, aggiornato: j.aggiornato || null};
 }
 let IMP = (()=>{ try { return impNorm(JSON.parse(localStorage.getItem(IMP_KEY)||"null")) || IMP_BASE(); } catch(e) { return IMP_BASE(); } })();
@@ -764,7 +815,7 @@ function limiti(){ // dal programmato: fine max con avviso = primo tra inizio + 
   let ini, fin, notte;
   if (S.rif && S.rif.inizio && S.rif.fine && !(PRG && S.rif.inizio === PRG.inizio && S.rif.fine === PRG.fine)) { ini = D(S.rif.inizio); fin = D(S.rif.fine); notte = ini.getHours() < 5 || fin.toDateString() !== ini.toDateString() || fin.getHours() < 5; }
   else if (PRG && PRG.inizio && PRG.fine) { ini = D(PRG.inizio); fin = D(PRG.fine); notte = PRG.fascia==="notturno"; }
-  else { // senza programmato caricato da Claude: inizio e fine del turno come è ora (programmato inserito o corretto a mano, Cesare 10/12)
+  else { // senza programmato importato: inizio e fine del turno come è ora (programmato inserito o corretto a mano, Cesare 10/12)
     const base = S.seq.filter(a=>a.p_ini);
     if (!base.length) return null;
     ini = new Date(Math.min(...base.map(a=>D(a.p_ini).getTime()))); fin = new Date(Math.max(...base.map(a=>(fineProg(a)||D(a.p_ini)).getTime())));
@@ -890,7 +941,7 @@ function varco(k){
   g.append(b); return g;
 }
 let vistaCal = true, selCal = null, calDrag = false;
-const LOCO = ''; // (12/12, Cesare) niente locomotiva BLS, nemmeno su claude.ai
+const LOCO = ''; // (12/12, Cesare) niente locomotiva di un'impresa
 const PPM = 1.4; // pixel per minuto nel calendario
 // (15/12, Cesare) una fase chiusa non può durare meno di 1' senza conferma: il primo tocco avvisa, il secondo (entro 6 s) conferma
 let confBreve = null;
@@ -1052,7 +1103,7 @@ function renderSlitta(){
 let modifica = false; // i comandi di modifica (+, ✕, Sposta, durata) compaiono solo con "Modifica turno"
 function renderTurno(){
   const ol = $("seq"); ol.textContent = "";
-  if (!S.seq.length) { const li=document.createElement("li"); li.className="empty"; li.style.setProperty("--c","var(--line)"); li.textContent = S.assenza ? nomeAss(S.assenza) + ": " + oreMin(Math.round(oreAss(S.assenza)*60)) + " h. Per toglierle tieni premuto il giorno nella scheda Mese." : "Nessuna attività per questo giorno. Aggiungine una qui sotto o chiedi a Claude di caricare il turno programmato."; ol.append(li); }
+  if (!S.seq.length) { const li=document.createElement("li"); li.className="empty"; li.style.setProperty("--c","var(--line)"); li.textContent = S.assenza ? nomeAss(S.assenza) + ": " + oreMin(Math.round(oreAss(S.assenza)*60)) + " h. Per toglierle tieni premuto il giorno nella scheda Mese." : "Nessuna attività per questo giorno. Aggiungine una qui sotto o carica il turno programmato con Importa file."; ol.append(li); }
   S.seq.forEach((a,i)=>{
     const li = document.createElement("li"); li.style.setProperty("--c", `var(${GR[gruppo(a.tipo)][1]})`); if (a.stato==="fatta") li.className="done";
     const it = document.createElement("div"); it.className="it"; it.tabIndex=0; it.setAttribute("aria-label", "Attività "+(i+1)+": tieni premuto per spostarla, Alt + frecce da tastiera");
@@ -1096,9 +1147,16 @@ function renderTurno(){
   $("bAnn").hidden = !modifica; $("bOrig").hidden = !modifica; mostraBozza();
   ol.classList.toggle("mod", modifica); ol.classList.toggle("chiuso", concluso()); $("bMod").textContent = modifica ? "Salva" : "Modifica turno"; $("bMod").className = modifica ? "sm go" : "sm"; $("bMod").hidden = !S.seq.length && !modifica; /* (10/12) turno svuotato in modifica: Salva resta */
   $("addEnd").hidden = S.seq.length>0;
+  renderGio();
   $("bFine").disabled = !S.seq.length || inCorso()>=0; $("bFine").textContent = S.chiuso ? "Servizio chiuso (riapri)" : "Fine servizio";
 }
 
+// (17/12, Cesare) avviso subito, anche mentre rimoduli: regole tra più giorni che toccano questo turno (riposo prima e dopo, RFR, notti)
+function renderGio(){ const el = $("gGio"); el.textContent = ""; if (!S || !S.data || S.assenza || !S.seq.length) return;
+  let V = []; try { V = controlliDi(S.data).filter(v=>v.k === S.data || v.a === S.data); } catch(e) { return; }
+  V.forEach(v=>{ const d = document.createElement("div"), sm = document.createElement("small");
+    d.textContent = v.k === S.data ? v.t : /^Riposo prima del turno/.test(v.t) ? v.t.replace("Riposo prima del turno", "Riposo dopo questo turno, fino a quello di " + giornoIt(v.k)).replace(/ \(fine del turno prima alle [^)]*\)/, "") : "Turno di " + giornoIt(v.k) + ": " + v.t;
+    sm.textContent = " · " + v.cit; d.append(sm); el.append(d); }); }
 function renderAtt(){
   if (!S.seq.length) { $("vA").querySelector(".board").hidden = true; return; }
   $("vA").querySelector(".board").hidden = false;
@@ -1205,7 +1263,7 @@ const INDS_BASE = () => ({versione:1, accordo:"CCNL", retribMensile:0, divOra:16
   turno:2.45, ticket:10, trasferta:42.50, sogliaTrasf:12, forfait:16, sogliaForf:4, pasto:15,
   arSenza:1.60, arCon:2.60, arNotte:1.00, sogliaAR:3, arConfSenza:2.00, arConfCon:3.20, arConfNotte:1.60, oreAssenza:7.6});
 // (13/12 sera, Cesare) ACCORDI AZIENDALI: il CCNL è la base; un accordo cambia solo alcuni importi o regole e si scambia tra colleghi come file.
-// Applicare un accordo non tocca la retribuzione (voce personale). BLS: quanto paga oggi da cedolino (Cesare 13/12).
+// Applicare un accordo non tocca la retribuzione (voce personale). I preset riportano gli importi pagati oggi da cedolino (13/12).
 // La base per straordinario e festivo è una sola per tutti: chi la scrive sa cosa metterci (Cesare 13/12 sera, niente opzione superminimo).
 const PERSONALI = ["retribMensile"];
 const ACCORDI = {
@@ -1330,12 +1388,12 @@ $("iFs").addEventListener("change", e=>{ S.fuoriSede = e.target.value; delete S.
 // Conto alla rovescia del lavoro continuativo (Cesare 10/12): limite 6 h. Parte dall'inizio della prima attività svolta,
 // durante una Pausa in corso è sospeso, e riparte da 6 h quando la pausa finisce. Usa solo gli orari effettivi.
 // (12/12, Cesare) "Manca Pausa": nel turno (fatto + previsto) un tratto di oltre 6 h senza pausa.
-// Pausa = attività "Pausa" (qualsiasi durata) oppure un vuoto senza attività di almeno 30' (i PDF BLS non scrivono la pausa: è un buco). Ipotesi di Claude sui 30'.
+// Pausa = attività "Pausa" (qualsiasi durata) oppure un vuoto senza attività di almeno 30' (i PDF dei turni non scrivono la pausa: è un buco). Ipotesi sui 30'.
 // (12/12, Cesare) il turno PROGRAMMATO supera i massimi del CCNL 22/05/2025, punto 2.7 della sezione del profilo (13/12 sera: non più solo merci).
 // Lavoro giornaliero (D.1/A.1/B.1/C.1 a), condotta effettiva e continuativa (D.4/A.4/B.4/C.4 a), treni + accessorie sulla locomotiva).
 // Deroghe aziendali (lettere b) non considerate: si impostano a mano nei moduli.
 // Condotta continuativa (2.1 c): si interrompe con una pausa di almeno 15' senza operazioni al treno o una sosta di almeno 30'.
-// Qui: un'attività non di condotta (o un vuoto) di almeno 15' interrompe; quelle più brevi non interrompono e non si contano. Approssimazione di Claude.
+// Qui: un'attività non di condotta (o un vuoto) di almeno 15' interrompe; quelle più brevi non interrompono e non si contano. Approssimazione.
 function contMax(att){ let run = 0, max = 0, fp = null;
   for (const a of att) { const g = gruppo(a.tipo), cond = g === "treno" || g === "loco";
     if (fp && a.ini && (a.ini - fp) >= 15*M) run = 0; // vuoto di almeno 15'
@@ -1352,7 +1410,7 @@ function oltreLimiti(){
   let durata = Math.round((fin - ini)/M);
   if (att.some(a=>gruppo(a.tipo)==="aula")) durata -= att.filter(a=>a.tipo==="Pausa").reduce((x,a)=>x+a.dur,0); // scuola/ufficio: la pausa non è lavoro (Cesare 7/12)
   if (durata > LM.d1) out.push(["Superato limite " + mins(LM.d1) + " di lavoro giornaliero (programmato " + mins(durata) + ")", citaCCNL("lav") + " " + mec + (notte ? " notturno" : " diurno")]);
-  if (LM.condotta) { const lim = LM.condotta, cond = PRG && typeof PRG.condotta_effettiva === "number" ? PRG.condotta_effettiva : att.filter(a=>{ const g = gruppo(a.tipo); return g==="treno" || g==="loco"; }).reduce((x,a)=>x+a.dur,0); // dal kit (bls_turni.py) quando c'è
+  if (LM.condotta) { const lim = LM.condotta, cond = PRG && typeof PRG.condotta_effettiva === "number" ? PRG.condotta_effettiva : att.filter(a=>{ const g = gruppo(a.tipo); return g==="treno" || g==="loco"; }).reduce((x,a)=>x+a.dur,0); // dal file importato quando c'è
     if (cond > lim) out.push(["Superato limite " + mins(lim) + " di condotta effettiva (programmata " + mins(cond) + ")", citaCCNL("cond") + " " + mec + (notte ? " fascia 0-5" : " fascia 5-24")]); }
   if (LM.continua) { const cc = contMax(att); // (13/12 sera) passeggeri: condotta continuativa
     if (cc > LM.continua) out.push(["Superato limite " + mins(LM.continua) + " di condotta continuativa (programmata " + mins(cc) + " senza interruzioni di almeno 15')", citaCCNL("cond") + " " + mec]); }
@@ -1446,7 +1504,10 @@ let vistaPrima = null;
 function renderTutto(){
   document.querySelectorAll(".bmVelo").forEach(x=>x.remove());
   const vista = location.hash === "#attivita" ? "A" : location.hash === "#indennita" ? "I" : location.hash === "#mese" ? "M" : location.hash === "#settimana" ? "W" : location.hash === "#anno" ? "Y" : "T";
+  if (vista === "W" && !LARGO.matches) { if (settV) meseV = settV.slice(0,7); location.replace(location.pathname + location.search + "#mese"); return; } // (19/12) la Settimana c'è solo in orizzontale
+  document.body.classList.toggle("largo", vista === "M" || vista === "W");
   { const ord = {Y:0, M:1, W:1.5, T:2, A:2, I:2}; if (vistaPrima && vistaPrima !== vista && ord[vistaPrima] !== ord[vista]) anima($("v" + vista), ord[vista] > ord[vistaPrima] ? 1 : -1); vistaPrima = vista; }
+  setTimeout(()=>{ try { suggerisci(vista); } catch(e) {} }, 0); // (17/12) suggerimenti del primo avvio
   $("vT").hidden = vista!=="T"; $("vA").hidden = vista!=="A"; $("vI").hidden = vista!=="I"; $("vM").hidden = vista!=="M"; $("vW").hidden = vista!=="W"; $("vY").hidden = vista!=="Y";
   // (14/12, Cesare) barra in basso: Anno / Mese / Turno. "Indennità turno" (pressione lunga su Turno) e Attività tengono acceso il tasto Turno.
   $("tT").className = vista==="T" || vista==="A" || vista==="I" ? "on" : "";
@@ -1476,9 +1537,9 @@ function salva(){
   S.aggiornato = now.toISOString();
   S.deadline = deadline().map(d=>({treno:d.treno, tipo:d.tipo, stazione:d.stazione, entro:d.entro.toISOString(), dubbio:d.dubbio, effettivo: d.eff ? d.eff.toISOString() : null})); // per le skill
   if (!db) { $("save").textContent = "Salvataggio: solo su questo telefono (archivio non raggiungibile)."; return; }
-  if (db.locale) { $("save").textContent = "Salvato sul telefono alle "+hm(new Date())+". Per Claude: Esporta dati."; return; }
+  if (db.locale) { $("save").textContent = "Salvato sul telefono alle "+hm(new Date())+"."; return; }
   db.collection("servizi").doc(S.data).set(JSON.parse(JSON.stringify(S)))
-    .then(()=>{$("save").textContent = "Salvato alle "+hm(new Date())+": Claude può leggerlo.";})
+    .then(()=>{$("save").textContent = "Salvato alle "+hm(new Date())+".";})
     .catch(()=>{$("save").textContent = "Salvataggio non riuscito: riprovo al prossimo cambiamento.";});
 }
 const msg = t => { $("msg").textContent = t || ""; };
@@ -1596,7 +1657,7 @@ const durOpz = (se, v) => { // durate da 1 h a 16 h ogni 15' (scelta col seletto
   const vv = new Set(); for (let m = 60; m <= 960; m += 15) vv.add(m); if (v) vv.add(v);
   [...vv].sort((a,b)=>a-b).forEach(m=>{ const o = document.createElement("option"); o.value = m; o.textContent = mins(m); se.append(o); }); se.value = v || 480; };
 let bozzaImp = null, benvenuto = false;
-const doppio = (b, t) => { // conferma col secondo tocco entro 4 s (niente finestre del browser, che in claude.ai non funzionano)
+const doppio = (b, t) => { // conferma col secondo tocco entro 4 s (niente finestre del browser, che nell'anteprima web non funzionano)
   if (b.dataset.arm) return true; const t0 = b.textContent; b.dataset.arm = "1"; b.textContent = t;
   setTimeout(()=>{ delete b.dataset.arm; b.textContent = t0; }, 4000); return false; };
 // (14/12, Cesare) IMPOSTAZIONI UNIFICATE: un solo ingranaggio (barra in basso), su ogni scheda lo stesso pannello, fatto come il menu di un browser.
@@ -1607,6 +1668,7 @@ const SET_NORM = [
   ["profilo", "Contratto e ruolo", "Sezione del CCNL (art. 27 p. 2.7), ruolo, impresa"],
   ["rs", "Riposo settimanale", "Art. 27 p. 2.4: durata minima e ore annue di riposo"],
   ["notti", "Lavoro notturno", "Art. 27 p. 2.5 e 2.7: servizi notturni per anno"],
+  ["giorni", "Riposi e notti tra più giorni", "Art. 27 p. 2.7: riposo in residenza, RFR, notti tra due RS e al mese"],
   ["assenze", "Ferie e permessi", "Art. 30 e art. 29 p. 4: giorni spettanti ogni anno"],
   ["moduli", "Moduli di equipaggio", "Art. 27 p. 2.7: lavoro massimo, fine servizio, condotta"]];
 const SET_NUM = {
@@ -1648,6 +1710,7 @@ function disegnaSet(){
     az.append(rp); C.append(az); }
   else if (p === "n:profilo") setProfilo(C);
   else if (p === "n:moduli") setModuli(C);
+  else if (p === "n:giorni") setGiorni(C);
   else if (p === "n:rs" || p === "n:notti" || p === "n:assenze") setNumeri(C, SET_NUM[p.slice(2)]);
   else if (p.startsWith("r:")) setGruppoInd(C, +p.slice(2));
   if (setInfo) { const e = document.createElement("p"); e.className = "iNota benv"; e.setAttribute("role", "status"); e.textContent = setInfo; C.prepend(e); }
@@ -1674,6 +1737,10 @@ function setRoot(C){
   ea.append(be, bi); box.append(ea); C.append(box);
   // (14/12 sera, Cesare) Normativa e Retributiva sotto la scelta degli accordi
   setMenu(C, [["norm", "Normativa", "Contratto e ruolo, riposo settimanale, notti, ferie e permessi, moduli di equipaggio"], ["retr", "Retributiva", "Straordinario, notturno, domenica e festivi, trasferta, assenza dalla residenza, turno"]]);
+  // (17/12) primo avvio guidato: si riapre da qui, con i suggerimenti da capo
+  const bv = document.createElement("div"); bv.className = "btns"; const bb = document.createElement("button"); bb.type = "button"; bb.className = "sm"; bb.textContent = "Rivedi il benvenuto e i suggerimenti";
+  bb.addEventListener("click", ()=>{ try { localStorage.removeItem("turno.suggerimenti"); } catch(e) {} $("dSet").close(); apriBenv(); }); bv.append(bb); C.append(bv);
+  const pv = document.createElement("p"); pv.className = "iNota"; pv.append("I dati restano solo sul telefono. "); const al = document.createElement("a"); al.href = "https://cesaremesh.github.io/FerroRegistro/privacy.html"; al.target = "_blank"; al.rel = "noopener"; al.textContent = "Informativa sulla privacy"; pv.append(al); C.append(pv);
 }
 function setNumeri(C, righe){
   const box = document.createElement("div"); box.className = "sI";
@@ -1725,6 +1792,9 @@ function salvaSet(){
   for (const [k, [lo, hi]] of Object.entries(lim)) { if (b["_" + k] == null) continue; const v = Number(String(b["_" + k]).trim().replace(",", "."));
     if (!isFinite(v) || v < lo || v > hi) return err("Valore non valido: " + Object.values(SET_NUM).flat().find(r=>r[0]===k)[1] + ".", "n:" + Object.keys(SET_NUM).find(g=>SET_NUM[g].some(r=>r[0]===k)));
     b[k] = v; }
+  for (const [k] of GIORNI_VOCI) { const raw = b["_g_" + k]; if (raw == null) continue; const v = Number(String(raw).trim().replace(",", "."));
+    if (String(raw).trim() === "" || !isFinite(v) || v < 0 || v > 99) return err("Valore non valido: " + giorniEt(b.sezione)[k][0] + ".", "n:giorni");
+    b.giorni[k] = v; delete b["_g_" + k]; }
   const n = impNorm(b); if (!n) return err("Valori non validi.", "n:moduli");
   const ri = leggiInd(); if (ri.err) return err(ri.err, ri.pag);
   impSalva(n); indsSalva(ri.o); benvenuto = false; $("dSet").close(); msg("Impostazioni salvate sul telefono."); if (S && S.data && !modifica) salva(); renderTutto(); // in Modifica turno il giorno resta bozza: si salva col suo Salva
@@ -1739,14 +1809,41 @@ function setProfilo(C){
   const sz = document.createElement("select"); Object.entries(SEZ).forEach(([k, z])=>{ const o = document.createElement("option"); o.value = k; o.textContent = z.nome; sz.append(o); }); sz.value = bozzaImp.sezione || "SM";
   const ru = document.createElement("select"); ruoliDi(sz.value).forEach(k=>{ const o = document.createElement("option"); o.value = k; o.textContent = RUOLI[k]; ru.append(o); });
   ru.value = ruoliDi(sz.value).includes(bozzaImp.ruolo) ? bozzaImp.ruolo : "PDM";
-  const ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; };
+  const ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; bozzaImp.giorni = giorniSez(bozzaImp.sezione, bozzaImp.ruolo); GIORNI_VOCI.forEach(([k])=>delete bozzaImp["_g_" + k]); };
   sz.addEventListener("change", ()=>{ bozzaImp.sezione = sz.value; if (!ruoliDi(sz.value).includes(bozzaImp.ruolo)) bozzaImp.ruolo = "PDM"; 
     ricarica(); disegnaSetTurno(); });
   ru.addEventListener("change", ()=>{ bozzaImp.ruolo = ru.value; ricarica(); disegnaSetTurno(); });
-  const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. BLS Cargo, Trenord";
+  const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = bozzaImp.impresa || ""; im.placeholder = "es. Trenord, Mercitalia";
   im.addEventListener("input", ()=>{ bozzaImp.impresa = im.value; });
-  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli di equipaggio (Normativa › Moduli di equipaggio) tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
+  riga("Contratto", sz, "CCNL Mobilità/Area AF 22/05/2025, art. 27 p. 2.7: cambiando sezione o ruolo i moduli di equipaggio e i limiti tra più giorni (Normativa) tornano quelli del CCNL"); riga("Ruolo", ru, sz.value === "SM" ? "Nel merci: macchinista o PPT" : "Nel passeggeri: macchinista o capotreno"); riga("Impresa", im);
   C.append(pf);
+}
+// (17/12) riposi, RFR e notti tra più giorni: etichetta e riferimento per sezione. 0 = controllo spento.
+function giorniEt(sez){ const X = (SEZ[sez] || SEZ.SM).rif, sm = sez === "SM", c3 = sez === "SP3";
+  return {rgD:["Riposo in residenza dopo un turno diurno", X + ".2 a): " + (sm ? "16 ore (14 solo con accordo aziendale, D.2 b)" : "14 ore") + ", dopo un turno nella fascia 5-24"],
+    rgN:["Riposo in residenza dopo un turno notturno", X + ".2 a): 18 ore, dopo un turno che tocca la fascia 0-5"],
+    rg2N:["Riposo dopo ciascuna di due notti consecutive", sm ? "D.2 a): 22 ore, se tra le due notti non c'è un riposo settimanale" : "Non previsto nel passeggeri (0 = spento)"],
+    rg2NR:["Riposo tra le due notti se la 2ª è seguita da RFR", sm ? "D.2 a): le 22 ore si riducono a 18" : "Non previsto nel passeggeri (0 = spento)"],
+    rfrMin:["Durata minima dell'RFR", X + ".3 a): 7 ore che toccano la fascia 0-5" + (sez === "SP2" || c3 ? " (" + X + ".3 " + (c3 ? "b" : "a") + "): anche 6 ore se almeno 4 stanno in 0-5)" : "")],
+    rfrTraRS:["RFR tra due riposi settimanali", X + ".3 " + (c3 ? "c" : "b") + "): 2" + (sm ? " (3 solo con accordo aziendale)" : "")],
+    rfrMese:["RFR al mese", X + ".3 " + (c3 ? "c" : "b") + "): " + (sez === "SP2" ? "5 per il macchinista, 4 per il capotreno" : "5")],
+    assMax:["Assenza dalla residenza con RFR", X + ".3 " + (c3 ? "d" : "c") + "): andata + RFR + ritorno, al massimo 24 ore"],
+    rfrSomma:["Lavoro di andata + ritorno con RFR", X + ".1 a): " + (sm || sez === "SP2" ? "16" : "17") + " ore in tutto"],
+    nTraRS:["Servizi notturni tra due riposi settimanali", X + ".5 a): " + (sm ? "3, purché il 3° non sia consecutivo al precedente e tocchi la fascia 0-5 per non più di 1 ora" : "2")],
+    nMese:["Servizi notturni al mese", X + ".5 b): " + (sm ? "12" : "11")]}; }
+function setGiorni(C){
+  const sez = bozzaImp.sezione, et = giorniEt(sez), g = bozzaImp.giorni = bozzaImp.giorni || giorniSez(sez, bozzaImp.ruolo);
+  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Controlli tra un turno e l'altro (" + (SEZ[sez] || SEZ.SM).nome + "). Valgono i turni salvati nel telefono: orari effettivi per quelli conclusi, programmati per gli altri. Un giorno che non li rispetta ha il bordo rosso nel Mese. 0 = controllo spento."; C.append(n);
+  const box = document.createElement("div"); box.className = "sI";
+  GIORNI_VOCI.forEach(([k, u])=>{ if (sez !== "SM" && (k === "rg2N" || k === "rg2NR") && !g[k] && bozzaImp["_g_" + k] == null) return;
+    const r = document.createElement("div"), id = "sG_" + k; r.className = "r";
+    const l = document.createElement("label"); l.htmlFor = id; l.textContent = et[k][0]; const sm = document.createElement("small"); sm.textContent = et[k][1]; l.append(sm);
+    const i = document.createElement("input"); i.id = id; i.type = "text"; i.inputMode = "decimal"; i.value = bozzaImp["_g_" + k] != null ? bozzaImp["_g_" + k] : numIt(g[k]);
+    i.addEventListener("input", ()=>{ bozzaImp["_g_" + k] = i.value; });
+    const sp = document.createElement("span"); sp.className = "u"; sp.textContent = u; r.append(l, i, sp); box.append(r); });
+  const az = document.createElement("div"); az.className = "btns"; const rp = document.createElement("button"); rp.type = "button"; rp.className = "sm"; rp.textContent = "Valori del CCNL";
+  rp.addEventListener("click", ()=>{ bozzaImp.giorni = giorniSez(sez, bozzaImp.ruolo); GIORNI_VOCI.forEach(([k])=>delete bozzaImp["_g_" + k]); disegnaSet(); });
+  az.append(rp); box.append(az); C.append(box);
 }
 function setModuli(C){
   const Z = SEZ[bozzaImp.sezione] || SEZ.SM, ricarica = () => { bozzaImp.equipaggi = moduliSez(bozzaImp.sezione, bozzaImp.ruolo); bozzaImp.predefinito = bozzaImp.equipaggi[0].nome; };
@@ -1811,7 +1908,7 @@ function esportaAccordo(){ // solo importi e regole: niente retribuzione
   const v = {}; Object.entries(INDS).forEach(([k, x])=>{ if (!PERSONALI.includes(k) && !["versione","aggiornato","accordo"].includes(k)) v[k] = x; });
   const nome = INDS.accordo || "accordo", f = "accordo_" + nome.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".json";
   // (14/12, Cesare) l'accordo porta anche la normativa: contratto, riposi, notti e moduli (i moduli valgono per lo stesso ruolo)
-  const normativa = {sezione:IMP.sezione, ruolo:IMP.ruolo, impresa:IMP.impresa, rsOre:IMP.rsOre, rsAnno:IMP.rsAnno, nottiAnno:IMP.nottiAnno, predefinito:IMP.predefinito, equipaggi:IMP.equipaggi};
+  const normativa = {sezione:IMP.sezione, ruolo:IMP.ruolo, impresa:IMP.impresa, rsOre:IMP.rsOre, rsAnno:IMP.rsAnno, nottiAnno:IMP.nottiAnno, giorni:IMP.giorni, predefinito:IMP.predefinito, equipaggi:IMP.equipaggi};
   condividi(f, new Blob([JSON.stringify({app:"ferroregistro-accordo", versione:2, nome, valori:v, normativa}, null, 1)], {type:"application/json"}), "application/json");
   msg("Accordo esportato con le impostazioni salvate (non quelle ancora da salvare). Il collega lo carica con Importa accordo (ingranaggio).");
 }
@@ -1819,8 +1916,97 @@ $("bSet").addEventListener("click", ()=>apriSet());
 // (13/12 sera, Cesare) primo avvio di un collega: nessuna impostazione e nessun turno sul telefono = si apre il profilo.
 // Chiuso senza salvare: restano i valori predefiniti (merci, MEC3), salvati per non richiederlo a ogni apertura.
 $("dSet").addEventListener("close", ()=>{ if (!benvenuto) return; benvenuto = false; if (!localStorage.getItem(IMP_KEY)) impSalva(IMP); });
-if (!IN_CLAUDE) { try { if (!localStorage.getItem(IMP_KEY) && !Object.keys(localStorage).some(k=>k.startsWith("turno.v2.") || k.startsWith("turno.prog.")))
-  { benvenuto = true; setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriSet("n:profilo"); }, 400); } } catch(e) {} }
+// (17/12, Cesare: "Sì mi va bene così") PRIMO AVVIO GUIDATO: parte solo con l'app vuota (niente impostazioni né turni) e si riapre dall'ingranaggio.
+// 1 profilo (impresa, contratto, ruolo) -> 2 accordo aziendale (file di un collega o valori CCNL) -> 3 come inserire i turni (a mano, file, vuoto, esempio).
+// Dopo il benvenuto compaiono una volta sola alcuni suggerimenti (turno.guida = "1", già visti in turno.suggerimenti).
+let BEN = null;
+const vuotaApp = () => { try { return !localStorage.getItem(IMP_KEY) && !Object.keys(localStorage).some(k=>k.startsWith("turno.v2.") || k.startsWith("turno.prog.")); } catch(e) { return false; } };
+function apriBenv(){ BEN = {p:0, sez:IMP.sezione, ruolo:IMP.ruolo, impresa:IMP.impresa || ""}; disegnaBenv(); apriDlg($("dBen")); }
+function benvSalvaProfilo(){ const cambia = BEN.sez !== IMP.sezione || BEN.ruolo !== IMP.ruolo;
+  const n = impNorm(Object.assign({}, IMP, {sezione:BEN.sez, ruolo:BEN.ruolo, impresa:BEN.impresa}, cambia ? {equipaggi:moduliSez(BEN.sez, BEN.ruolo), predefinito:null, giorni:giorniSez(BEN.sez, BEN.ruolo)} : {}));
+  if (n) impSalva(n); }
+function fineBenv(vai){ try { localStorage.setItem("turno.benv", "fatto"); localStorage.setItem("turno.guida", "1"); } catch(e) {}
+  if (!localStorage.getItem(IMP_KEY)) impSalva(IMP); BEN = null; $("dBen").close(); if (vai) { if (location.hash === "#" + vai) renderTutto(); else location.hash = vai; } else renderTutto(); }
+function disegnaBenv(){
+  const C = $("dBenC"), F = $("dBenF"), p = BEN.p; C.textContent = ""; F.textContent = "";
+  const tit = ["Benvenuto in FerroRegistro", "Accordo aziendale", "I tuoi turni"][p]; $("dBenT").textContent = tit; $("bBenP").textContent = (p + 1) + " di 3"; $("bBenB").hidden = p === 0;
+  const par = (t, cl) => { const e = document.createElement("p"); e.className = cl || "bIntro"; e.textContent = t; C.append(e); return e; };
+  const voci = () => { const L = document.createElement("div"); L.className = "espL"; C.append(L); return (t, sub, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; const sm = document.createElement("small"); sm.textContent = sub; b.append(sm); b.addEventListener("click", fn); L.append(b); }; };
+  const bott = (t, fn, go) => { const b = document.createElement("button"); b.type = "button"; if (go) b.className = "go"; b.textContent = t; b.addEventListener("click", fn); F.append(b); };
+  if (p === 0) {
+    par("Registra i tuoi turni, controlla i limiti del CCNL mentre lavori e tieni il conto di ore, notti, riposi e indennità. I dati restano solo sul telefono.");
+    par("Dimmi per chi lavori: l'app carica i limiti e gli importi del tuo contratto. Li puoi cambiare quando vuoi dall'ingranaggio.", "iNota");
+    const pf = document.createElement("div"); pf.className = "sI prof";
+    const riga = (et, el, nota) => { const r = document.createElement("div"); r.className = "r tx"; const l = document.createElement("label"); l.textContent = et; el.id = "bP_" + et.replace(/\W+/g, ""); l.htmlFor = el.id;
+      if (nota) { const sm = document.createElement("small"); sm.textContent = nota; l.append(sm); } r.append(l, el); pf.append(r); };
+    const im = document.createElement("input"); im.type = "text"; im.maxLength = 40; im.value = BEN.impresa; im.placeholder = "es. il nome della tua impresa"; im.addEventListener("input", ()=>{ BEN.impresa = im.value; });
+    const sz = document.createElement("select"); Object.entries(SEZ).forEach(([k, z])=>{ const o = document.createElement("option"); o.value = k; o.textContent = z.nome; sz.append(o); }); sz.value = BEN.sez;
+    const ru = document.createElement("select"); const ruoli = () => { ru.textContent = ""; ruoliDi(BEN.sez).forEach(k=>{ const o = document.createElement("option"); o.value = k; o.textContent = RUOLI[k]; ru.append(o); }); if (!ruoliDi(BEN.sez).includes(BEN.ruolo)) BEN.ruolo = "PDM"; ru.value = BEN.ruolo; };
+    ruoli(); sz.addEventListener("change", ()=>{ BEN.sez = sz.value; ruoli(); }); ru.addEventListener("change", ()=>{ BEN.ruolo = ru.value; });
+    riga("Impresa", im); riga("Contratto", sz, "Sezione del CCNL Mobilità/Area AF 22/05/2025 (merci o passeggeri)"); riga("Ruolo", ru); C.append(pf);
+    bott("Salta", ()=>{ benvSalvaProfilo(); fineBenv(); }); bott("Avanti", ()=>{ benvSalvaProfilo(); BEN.p = 1; disegnaBenv(); }, true);
+  } else if (p === 1) {
+    par("Se la tua impresa ha un accordo aziendale (importi diversi dal CCNL, indennità, deroghe), un collega che usa FerroRegistro te lo può passare come file.");
+    const v = voci();
+    v("Importa l'accordo di un collega", "Scegli il file .json che ti ha mandato (Esporta per i colleghi, dall'ingranaggio)", ()=>{ $("fImp").click(); BEN.p = 2; disegnaBenv(); });
+    v("Tengo i valori del CCNL", "Importi e limiti del contratto nazionale. Li correggi quando vuoi da Impostazioni › Retributiva", ()=>{ BEN.p = 2; disegnaBenv(); });
+    par("Attuale: " + (INDS.accordo || "CCNL") + ".", "iNota");
+  } else {
+    par("Come vuoi inserire i turni? Puoi cambiare strada quando vuoi.");
+    const v = voci();
+    v("Li scrivo a mano nel Mese", "Tieni premuto un giorno e scegli Inserisci turno. Per i turni che si ripetono usa Copia turno e Incolla turno", ()=>fineBenv("mese"));
+    v("Importo un file FerroRegistro", "Il file .json esportato da un'altra app FerroRegistro (Esporta › Tutti i dati)", ()=>{ fineBenv("mese"); $("fImp").click(); });
+    v("Parto vuoto", "Apri il Turno del giorno e registri le attività mentre le fai", ()=>fineBenv("turno"));
+    v("Prova con un mese di esempio", "Turni finti per vedere come funziona. Si cancellano con un tocco dal Mese", ()=>{ esempioCrea(); fineBenv("mese"); });
+  }
+  if (p > 0) bott("Chiudi", ()=>fineBenv(p === 2 ? "mese" : ""));
+  const pt = document.createElement("div"); pt.className = "bPunti"; pt.setAttribute("aria-hidden", "true"); for (let i = 0; i < 3; i++) { const d = document.createElement("i"); if (i === p) d.className = "on"; pt.append(d); } C.append(pt);
+}
+$("bBenB").addEventListener("click", ()=>{ if (BEN && BEN.p > 0) { BEN.p--; disegnaBenv(); } });
+$("dBen").addEventListener("cancel", e=>{ if (BEN) { e.preventDefault(); } }); // il benvenuto si chiude con Salta o scegliendo una strada
+// DATI DI ESEMPIO: un mese finto (questo mese), segnato con esempio:true e la lista in turno.esempio. Cancella toglie solo quei giorni.
+const ES_KEY = "turno.esempio";
+const esempioGiorni = () => { try { const v = JSON.parse(localStorage.getItem(ES_KEY)||"[]"); return Array.isArray(v) ? v : []; } catch(e) { return []; } };
+function esempioCrea(){
+  const [y, m] = oggi().slice(0,7).split("-").map(Number), n = new Date(y, m, 0).getDate(), ks = [];
+  const iso = d => kDi(d) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  // settimana tipo: 2 mattine, 2 pomeriggi, 1 notte, smonto, riposo; nella 2ª settimana un cambio turno troppo stretto (per vedere il bordo rosso)
+  const SCH = [[6,0,450],[6,0,450],[13,30,450],[14,0,450],[22,0,420],null,null];
+  const LUO = [["Scalo Nord","Porto"],["Interporto","Scalo Nord"],["Porto","Interporto"]];
+  for (let g = 1; g <= n; g++) { const w = (g - 1) % 7; let x = SCH[w]; if (!x) continue; if (g === 11) x = [6,0,450];
+    const k = y + "-" + pad(m) + "-" + pad(g), i0 = new Date(y, m-1, g, x[0], x[1]), f0 = new Date(i0.getTime() + x[2]*M), [da, a] = LUO[g % 3];
+    let t = new Date(i0); const att = [];
+    const add = (tipo, min, o) => { const f = new Date(t.getTime() + min*M); att.push(Object.assign({tipo, nome:tipo, inizio:iso(t), fine:iso(f), durata:min}, o||{})); t = f; };
+    const treno = 40000 + g*10;
+    add("Briefing", 15, {da, a:da}); add("Accessorie", 30, {da, a:da}); add("Treno", 150, {treno:String(treno), da, a}); add("Pausa", 30, {da:a, a});
+    add("Treno", Math.round((f0 - t)/M) - 50, {treno:String(treno + 1), da:a, a:da}); add("Udt Off", 10, {da, a:da}); add("Manovra", 25, {da, a:da}); add("Debriefing", 15, {da, a:da});
+    const pr = {data:k, codice:"Esempio " + (w + 1), mec:IMP.predefinito, fascia: x[0] >= 22 ? "notturno" : "diurno", inizio:iso(i0), fine:iso(f0), attivita:att, esempio:true};
+    if (localStorage.getItem(KEYP(k)) || localStorage.getItem(KEY(k))) continue; // mai sopra un giorno vero
+    try { localStorage.setItem(KEYP(k), JSON.stringify(pr)); } catch(e) {} MD[k] = {p:pr}; ks.push(k); }
+  try { localStorage.setItem(ES_KEY, JSON.stringify(esempioGiorni().concat(ks))); } catch(e) {}
+  meseCache.mese = null; meseV = oggi().slice(0,7); if (S && ks.includes(S.data)) carica(S.data); }
+function esempioCancella(){
+  const ks = esempioGiorni(); ks.forEach(k=>{ let p = null; try { p = JSON.parse(localStorage.getItem(KEYP(k))||"null"); } catch(e) {}
+    if (!p || !p.esempio) return; try { localStorage.removeItem(KEYP(k)); localStorage.removeItem(KEY(k)); } catch(e) {} delete MD[k]; });
+  RFR = RFR.filter(r=>!r.some(z=>ks.includes(z))); rfrSalva(); try { localStorage.removeItem(ES_KEY); } catch(e) {}
+  meseCache.mese = null; msg("Esempio cancellato."); if (S && ks.includes(S.data)) { if (modifica) { modifica = false; base = null; sporco = false; } carica(S.data); } else renderTutto(); }
+$("mEsX").addEventListener("click", e=>{ const b = e.currentTarget; if (!doppio(b, "Tocca ancora per cancellare")) return; esempioCancella(); });
+// SUGGERIMENTI: uno alla volta, nella scheda dove servono, una volta sola (solo dopo il benvenuto: chi usa già l'app non li vede)
+const SUGG = [["mese", "M", "Tieni premuto un giorno per inserire, copiare, incollare o eliminare un turno. Tienilo premuto e trascinalo per spostarlo su un altro giorno."],
+  ["meseRosso", "M", "Un giorno col bordo rosso non rispetta una regola del CCNL tra più giorni (riposi, RFR, notti): toccalo per leggere quale. I colori sono spiegati nella Legenda qui sotto."],
+  ["turno", "T", "Modifica turno apre il calendario del giorno: aggiungi le attività e trascinale per cambiare gli orari. Doppio tocco su un giorno del Mese apre il suo turno."],
+  ["guida", "G", "In servizio usa il tasto grande in basso: Inizia, poi Avanti chiude l'attività in corso e fa partire la prossima. Fuori programma serve per quelle non previste."],
+  ["anno", "Y", "Qui vedi ore, notti e riposi settimanali dell'anno. Tocca un mese per aprirlo; tieni premuto il tasto Anno per le indennità."]];
+const visti = () => { try { return new Set((localStorage.getItem("turno.suggerimenti")||"").split(",").filter(Boolean)); } catch(e) { return new Set(); } };
+function suggerisci(vista){ const t = $("tip"); let on = false; try { on = localStorage.getItem("turno.guida") === "1"; } catch(e) {}
+  if (!on) { t.hidden = true; return; }
+  const v = visti(), gu = vista === "T" && !$("guida").hidden, x = SUGG.find(([id, w])=>!v.has(id) && (w === vista || (w === "G" && gu)) && !(id === "turno" && gu));
+  if (!x) { t.hidden = true; return; }
+  const sez = $({M:"vM", T:"vT", Y:"vY"}[vista]); if (!sez) { t.hidden = true; return; }
+  $("tipT").textContent = x[2]; t.dataset.id = x[0]; t.hidden = false; if (t.parentNode !== sez || sez.firstElementChild !== t) sez.prepend(t); }
+$("tipX").addEventListener("click", ()=>{ const t = $("tip"), v = visti(); v.add(t.dataset.id); try { localStorage.setItem("turno.suggerimenti", [...v].join(",")); } catch(e) {} t.hidden = true;
+  const vista = location.hash === "#mese" ? "M" : location.hash === "#anno" ? "Y" : location.hash === "#turno" || !location.hash ? "T" : ""; if (vista) suggerisci(vista); });
+if (!IN_ART && vuotaApp()) setTimeout(()=>{ if (location.hash && location.hash !== "#turno") location.hash = ""; apriBenv(); }, 400);
 $("bSetX").addEventListener("click", ()=>$("dSet").close());
 
 // (13/12, Cesare) SCHEDA MESE: tutti i giorni del mese a colpo d'occhio, si cambia mese con ‹ ›.
@@ -1829,7 +2015,7 @@ $("bSetX").addEventListener("click", ()=>$("dSet").close());
 // I: niente pallino svolto/in corso; K: icona sui festivi; M: colori (lavorativo azzurro, smonto blu, ferie verde, mutua rosso);
 // O: pressione lunga sul tasto Mese = modalità indennità (importo € per giorno e riepilogo del mese). Si torna con un'altra pressione lunga o col tasto Indietro.
 // Sta prima del primo carica(): renderTutto può disegnare il mese già all'apertura (#mese).
-var meseV = null, meseInd = false, selMese = null, ultimoTocco = {k:null, t:0}; const MD = {}; // MD[giorno] = {s, p} letti dall'archivio di claude.ai (fuori da claude.ai basta il telefono)
+var meseV = null, meseInd = false, selMese = null, ultimoTocco = {k:null, t:0}; const MD = {}; // MD[giorno] = {s, p} letti dall'archivio dell'anteprima web (altrimenti basta il telefono)
 const meseCar = new Set();
 function giornoDati(k){
   if (S && k === S.data) return {s: S, p: PRG || (()=>{ try { return JSON.parse(localStorage.getItem(KEYP(k))||"null"); } catch(e) { return null; } })()};
@@ -1845,7 +2031,7 @@ function giornoInfo(k){ // null = nessun turno; {assenza} = ferie/mutua; altrime
   const r = s && s.rif && s.rif.inizio && s.rif.fine ? s.rif : p && p.inizio && p.fine ? p : progPiano(seq);
   return {ini: r ? D(r.inizio) : null, fin: r ? D(r.fine) : null, codice: p && p.codice || ""};
 }
-function caricaMeseDb(mese){ // solo su claude.ai: i giorni stanno nell'archivio dell'artifact
+function caricaMeseDb(mese){ // solo nell'anteprima web: i giorni stanno nell'archivio dell'artifact
   if (!db || db.locale || meseCar.has(mese)) return; meseCar.add(mese);
   const [y, m] = mese.split("-").map(Number), n = new Date(y, m, 0).getDate();
   Promise.all(Array.from({length:2*n}, (_, i)=>{ const k = mese + "-" + pad(i%n+1) + (i >= n ? "~2" : ""); MD[k] = MD[k] || {};
@@ -1872,7 +2058,7 @@ function smontoDi(k){ // turno del giorno prima che finisce dopo la mezzanotte d
   return iI && iI.fin && stessoG(iI.fin, new Date(y, m-1, g)) && iI.fin > new Date(y, m-1, g) ? iI : null;
 }
 // (14/12, Cesare) dati di più giorni per Mese e Anno: ogni turno come intervallo (inizio-fine). Per i turni conclusi gli orari effettivi, per gli altri i programmati.
-// Ferie e mutua occupano tutto il giorno (non sono riposo). Interpretazione di Claude: l'intervallo tra un turno e un giorno di ferie/mutua conta solo fino a quel giorno.
+// Ferie e mutua occupano tutto il giorno (non sono riposo). Interpretazione: l'intervallo tra un turno e un giorno di ferie/mutua conta solo fino a quel giorno.
 const kDi = d => d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
 const d0Di = k => { const [y, m, g] = dataDi(k).split("-").map(Number); return new Date(y, m-1, g); };
 const kPiu = (k, n) => { const d = d0Di(k); d.setDate(d.getDate() + n); return kDi(d); };
@@ -1894,7 +2080,7 @@ const rfrSalva = () => { try { localStorage.setItem(RFR_KEY, JSON.stringify(RFR)
 let rfrSel = null, rfrCand = null;
 function rfrValidi(){
   const ok = RFR.filter(([a, b])=>{ const x = giornoInfo(a), y = giornoInfo(b); return x && y && !x.assenza && !y.assenza; });
-  if (ok.length !== RFR.length && !IN_CLAUDE) { RFR = ok; rfrSalva(); } // su claude.ai i giorni arrivano dall'archivio un po' dopo: lì non si cancella niente
+  if (ok.length !== RFR.length && !IN_ART) { RFR = ok; rfrSalva(); } // nell'anteprima web i giorni arrivano dall'archivio un po' dopo: lì non si cancella niente
   return ok; }
 const rfrDi = k => RFR.find(([a, b])=>a===k || b===k);
 function rfrCollega(k1, k2){
@@ -1921,6 +2107,61 @@ function intervalli(blk){
 function notturno(b){ if (b.ass) return false; const g = new Date(b.ini); g.setHours(0,0,0,0);
   for (; g < b.fin; g.setDate(g.getDate()+1)) { const c = new Date(g); c.setHours(5); if (sovrap(b.ini, b.fin, g, c) > 0) return true; } return false; }
 const oreIt = h => (Math.round(h*10)/10).toLocaleString("it-IT") + " h";
+// (17/12, Cesare: "Vai così") CONTROLLI SU PIÙ GIORNI. Limiti in IMP.giorni (Normativa › Riposi e notti tra più giorni), regole e riferimenti in giorniSez().
+// Il turno aperto conta com'è adesso (anche mentre lo rimoduli): per ogni attività l'orario effettivo se c'è, altrimenti il programmato.
+function bloccoVivo(b){
+  if (!S || !b || b.ass || b.k !== S.data || S.assenza || !S.seq || !S.seq.length) return b;
+  let i = null, f = null; for (const a of S.seq) { const x = D(a.inizio) || D(a.p_ini), y = D(a.fine) || fineProg(a) || (x && a.dur ? new Date(x.getTime() + a.dur*M) : null);
+    if (x && (!i || x < i)) i = x; if (y && (!f || y > f)) f = y; }
+  return i && f && f > i ? Object.assign({}, b, {ini:i, fin:f}) : b; }
+const blocchiCtl = (k0, k1) => blocchi(k0, k1).map(bloccoVivo).sort((a, b)=>a.ini - b.ini);
+function in05(da, a){ let m = 0; const g = new Date(da); g.setHours(0,0,0,0); // minuti dentro la fascia 0-5
+  for (; g < a; g.setDate(g.getDate()+1)) { const c = new Date(g); c.setHours(5); m += sovrap(da, a, g, c)/M; } return m; }
+const durIt = ms => { const m = Math.round(ms/M); return Math.floor(m/60) + " h" + (m%60 ? " " + pad(m%60) + "'" : ""); };
+const meseDi = b => dataDi(b.k).slice(0,7);
+function controlli(BL){ // -> [{k (turno), g (giorno della casella), t (testo), cit}]
+  const G = IMP.giorni || giorniSez(IMP.sezione, IMP.ruolo), Z = sezDi(), X = Z.rif, sez = IMP.sezione, c3 = sez === "SP3", out = [], H = 3600000;
+  const add = (b, t, cit, a) => out.push({k:b.k, g:dataDi(b.k), t, cit: "CCNL 22/05/2025, " + cit, a: a ? a.k : null}); // a = turno prima (riposo dopo di lui)
+  const T = BL.filter(b=>!b.ass), ASS = BL.filter(b=>b.ass), IV = intervalli(BL), lk = new Set(rfrValidi().map(([a, b])=>a + "|" + b));
+  const rel = T.map((A, i)=>{ const B = T[i+1]; if (!B) return null; // legame tra un turno e il successivo
+    const gap = B.ini - A.fin, sep = gap > 7*24*H || gap < 0 || ASS.some(x=>x.ini < B.ini && x.fin > A.fin);
+    const rfr = !sep && lk.has(A.k + "|" + B.k), rs = !sep && !rfr && IV.some(x=>x.rs && x.B === B);
+    return {gap, sep, rfr, rs}; });
+  const nt = T.map(notturno);
+  T.forEach((A, i)=>{ const r = rel[i], B = T[i+1]; if (!r || r.sep) return;
+    if (!r.rfr && !r.rs) { // riposo giornaliero in residenza
+      let req = nt[i] ? G.rgN : G.rgD, perche = nt[i] ? "dopo un turno notturno" : "dopo un turno diurno";
+      if (G.rg2N && nt[i]) { const pr = rel[i-1], secondo = i > 0 && nt[i-1] && pr && !pr.sep && !pr.rs && !pr.rfr, primo = nt[i+1];
+        if (secondo || primo) { const dopoRfr = primo && !secondo && rel[i+1] && rel[i+1].rfr; req = Math.max(req, dopoRfr ? G.rg2NR : G.rg2N); perche = "tra due notti consecutive" + (dopoRfr ? ", la 2ª seguita da RFR" : ""); } }
+      if (req && r.gap < req*H - 30000) add(B, "Riposo prima del turno: " + durIt(r.gap) + ", minimo " + numIt(req) + " h " + perche + " (fine del turno prima alle " + hm(A.fin) + ")", "2.7." + X + ".2 a)", A);
+    }
+    if (r.rs && A.fin.getHours() < 6 && B.ini.getHours() < 6) add(B, "Dopo il riposo settimanale il turno inizia alle " + hm(B.ini) + ": il turno prima è finito alle " + hm(A.fin) + ", quindi non si riprende prima delle 6", "art. 27 p. 1.11 e 2.4.4", A);
+    if (r.rfr) {
+      const n05 = in05(A.fin, B.ini), corto = (sez === "SP2" || c3) && r.gap >= 6*H && n05 >= 240;
+      if (G.rfrMin && !corto && (r.gap < G.rfrMin*H - 30000 || n05 <= 0)) add(A, "RFR di " + durIt(r.gap) + (n05 <= 0 ? " che non tocca la fascia 0-5" : ", minimo " + numIt(G.rfrMin) + " h"), "2.7." + X + ".3 a)");
+      if (G.assMax && B.fin - A.ini > G.assMax*H + 30000) add(A, "Assenza dalla residenza con RFR: " + durIt(B.fin - A.ini) + " (" + hm(A.ini) + " → " + hm(B.fin) + " del " + B.fin.getDate() + "), massimo " + numIt(G.assMax) + " h", "2.7." + X + ".3 " + (c3 ? "d)" : "c)"));
+      const lav = (A.fin - A.ini) + (B.fin - B.ini); if (G.rfrSomma && lav > G.rfrSomma*H + 30000) add(A, "Lavoro di andata e ritorno con RFR: " + durIt(lav) + ", massimo " + numIt(G.rfrSomma) + " h", "2.7." + X + ".1 a)");
+    }
+  });
+  // tra due riposi settimanali: notti e RFR
+  let nN = 0, nR = 0, ultN = -9;
+  T.forEach((A, i)=>{ const pr = rel[i-1]; if (i === 0 || !pr || pr.sep || pr.rs) { nN = 0; nR = 0; ultN = -9; }
+    if (pr && pr.rfr && !pr.sep) { nR++; if (G.rfrTraRS && nR > G.rfrTraRS) add(T[i-1], nR + "° RFR tra due riposi settimanali (massimo " + numIt(G.rfrTraRS) + ")", "2.7." + X + ".3 " + (c3 ? "c)" : "b)")); }
+    if (!nt[i]) return; nN++;
+    if (G.nTraRS && nN > G.nTraRS) add(A, nN + "° servizio notturno tra due riposi settimanali (massimo " + numIt(G.nTraRS) + ")", "2.7." + X + ".5 a)");
+    else if (sez === "SM" && nN === 3 && G.nTraRS === 3) {
+      if (ultN === i - 1 && !(pr && pr.rfr)) add(A, "3° servizio notturno tra due RS subito dopo la notte precedente: il 3° non può essere consecutivo", "2.7.D.5 a)");
+      else if (in05(A.ini, A.fin) > 60) add(A, "3° servizio notturno tra due RS con " + Math.round(in05(A.ini, A.fin)) + "' nella fascia 0-5 (massimo 1 ora)", "2.7.D.5 a)"); }
+    ultN = i; });
+  // al mese
+  const perM = {}, rfrM = {};
+  T.forEach((A, i)=>{ const m = meseDi(A);
+    if (nt[i]) { perM[m] = (perM[m]||0) + 1; if (G.nMese && perM[m] > G.nMese) add(A, perM[m] + "° servizio notturno nel mese (massimo " + numIt(G.nMese) + ")", "2.7." + X + ".5 b)"); }
+    const r = rel[i]; if (r && r.rfr && !r.sep) { rfrM[m] = (rfrM[m]||0) + 1; if (G.rfrMese && rfrM[m] > G.rfrMese) add(A, rfrM[m] + "° RFR nel mese (massimo " + numIt(G.rfrMese) + ")", "2.7." + X + ".3 " + (c3 ? "c)" : "b)")); } });
+  return out; }
+// controlli attorno a un giorno: 6 settimane intorno, così i conteggi tra due RS e del mese sono completi
+function controlliDi(k){ const g = dataDi(k), m0 = g.slice(0,7) + "-01", d = d0Di(m0); d.setMonth(d.getMonth()+1); d.setDate(0);
+  return controlli(blocchiCtl(kPiu(m0, -21), kPiu(kDi(d), 21))); }
 
 // TORTA delle attività (Cesare 14/12): solo turni conclusi (niente in corso né futuri). Doppio tocco = ore, minuti, percentuale.
 const TORTA_G = [["treno","Condotta treno","#2E6FB7"],["loco","Accessorie locomotiva","#8FB8E0"],["scorta","Scorta","#3F8F99"],["brief","Briefing/debriefing","#b5bcc9"],["attesa","Attesa e soste","#6f7d91"],
@@ -1973,18 +2214,17 @@ function renderMese(){
   $("mTit").textContent = MESI[m-1] + " " + y;
   const IM = meseInd ? indMese(meseV) : null;
   const BL = blocchi(kPiu(kP, -10), kPiu(kU, 10)), IVt = meseInd ? [] : intervalli(BL), IV = IVt.filter(x=>RIP.has(tipoRip(x))), rip = !meseInd && RIP.size > 0;
+  const BLc = meseInd ? [] : blocchiCtl(kPiu(kP, -21), kPiu(kU, 21)), VIO = meseInd ? [] : controlli(BLc); // (17/12) controlli su più giorni
   $("mChkL").hidden = meseInd; document.querySelectorAll("#mChkL input").forEach(i=>{ i.checked = RIP.has(i.dataset.r); });
-  const gr = $("mGr"); gr.textContent = "";
-  { const d = document.createElement("div"); d.className = "wd"; d.textContent = "S"; d.title = "Settimana"; gr.append(d); } // (15/12 sera, Cesare) colonna dei numeri di settimana: un tocco apre la Settimana
+  const gr = $("mGr"); if (mTr && mTr.el && gr.contains(mTr.el)) $("mTrHold").append(mTr.el); gr.textContent = ""; // (16/12) la casella trascinata resta viva (eventi del dito)
+  ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach((w,i)=>{ const d = document.createElement("div"); d.className = "wd" + (i===6 ? " dom" : ""); d.textContent = w; d.setAttribute("role","columnheader"); gr.append(d); });
+  { const d = document.createElement("div"); d.className = "wd wS"; d.textContent = "Sett"; gr.append(d); } // (19/12, Cesare) numeri di settimana a destra, solo in orizzontale
   const setW = k => { const b = document.createElement("button"); b.type = "button"; b.className = "mW" + (k === lunDi(oggi()) ? " cur" : ""); b.textContent = settIso(d0Di(k)); b.setAttribute("aria-label", "Apri la settimana " + settIso(d0Di(k)));
     b.addEventListener("click", ()=>apriSett(k)); gr.append(b); };
-  ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach((w,i)=>{ const d = document.createElement("div"); d.className = "wd" + (i===6 ? " dom" : ""); d.textContent = w; d.setAttribute("role","columnheader"); gr.append(d); });
-  setW(kPiu(kP, -primo));
   for (let i = 0; i < primo; i++) { const v = document.createElement("div"); v.className = "mG fuori"; gr.append(v); }
   let nLav = 0, nFe = 0, nMu = 0, nPe = 0, nFs = 0, minTot = 0; const td = oggi();
   for (let g = 1; g <= n; g++) {
     const k = meseV + "-" + pad(g), g0 = d0Di(k), g1 = new Date(y, m-1, g+1), dow = (primo + g - 1) % 7, fes = eFestivo(g0);
-    if (dow === 0 && g > 1) setW(k);
     // ogni turno sta nel giorno in cui inizia; due turni che iniziano lo stesso giorno (RFR corto) dividono la casella in due metà (Cesare 14/12)
     const ass = BL.find(b=>b.ass && b.k===k), tur = ass ? [] : BL.filter(b=>!b.ass && b.pIni >= g0 && b.pIni < g1).slice(0, 2);
     const smo = !ass && !tur.length ? BL.find(b=>!b.ass && b.pIni < g0 && b.pFin > g0) : null;
@@ -1992,7 +2232,7 @@ function renderMese(){
     // (15/12) turno notturno (tocca la fascia 0-5) in indaco; smonto: seconda metà nel colore RS se da lì parte un RS che copre il resto del giorno
     const smRs = false; // (15/12 sera, Cesare) niente più metà verde dello smonto: l'RS resta nella striscia
     const cl = ass ? " " + ass.ass : tur.length === 2 ? " split" : tur.length ? " lav" + (notturno(tur[0]) ? " not" : "") : smo ? " smo" + (smRs ? " smrs" : "") : "";
-    const b = document.createElement("button"); b.type = "button";
+    const b = document.createElement("button"); b.type = "button"; b.dataset.k = k;
     b.className = "mG" + (rip ? " rip" : "") + (dow===6 ? " dom" : "") + (fes ? " fes" : "") + cl + (k===td ? " oggi" : "") + (tur.length < 2 && chiavi.includes(selMese) ? " sel" : "") + (tur.length < 2 && (chiavi.includes(rfrSel) || chiavi.includes(rfrCand)) ? " rfrA" : "");
     const nn = document.createElement("span"); nn.className = "n"; nn.textContent = g; b.append(nn);
     if (fes) b.insertAdjacentHTML("beforeend", ICO_FESTA);
@@ -2010,10 +2250,11 @@ function renderMese(){
     else if (tur.length) { const t = tur[0]; nLav++; minTot += (t.pFin - t.pIni)/M; riga("o", hm(t.pIni)); riga("o f", hm(t.pFin)); et += ": turno " + hm(t.pIni) + "-" + hm(t.pFin); if (t.codice) b.title = t.codice; }
     else if (smo) { const s = document.createElement("span"); s.className = "smT"; s.innerHTML = "<b>SM</b>"; s.append(document.createTextNode(hm(smo.pFin))); b.append(s); et += ": smonto notte fino alle " + hm(smo.pFin) + (smRs ? ", poi riposo settimanale" : ""); }
     else et += ": nessun turno";
-    if (rip && fasce(b, k, IV) && !cl) et += ", riposo settimanale"; // (15/12 sera, Cesare) i giorni di RS non si colorano più: l'RS si vede solo nella striscia riposi
+    if (rip && fasce(b, k, IV) && !cl) et += ", riposo settimanale";
+    const vv = VIO.filter(v=>v.g === k); if (vv.length) { b.classList.add("vio"); et += ", " + (vv.length === 1 ? "una regola CCNL non rispettata" : vv.length + " regole CCNL non rispettate"); } // (15/12 sera, Cesare) i giorni di RS non si colorano più: l'RS si vede solo nella striscia riposi
     b.setAttribute("aria-label", et);
     const chiave = e => { const h = e && e.target && e.target.closest && e.target.closest(".hf"); return h ? h.dataset.k : tur.length === 2 && e && e.clientY != null ? (e.clientY - b.getBoundingClientRect().top < b.offsetHeight/2 ? tur[0].k : tur[1].k) : chiavi[0]; };
-    premiLungo(b, e=>{ const kk = chiave(e);
+    premiMese(b, chiave, e=>{ const kk = chiave(e);
       if (rfrSel) { if (kk === rfrSel) { rfrSel = rfrCand = null; renderMese(); return; } // tenere premuto il secondo turno conferma il collegamento
         if (rfrCollega(rfrSel, kk)) msg("Collegati con RFR: " + giornoIt(rfrSel) + " e " + giornoIt(kk) + "."); else msg("Non posso collegare: servono due turni, il secondo dopo la fine del primo.");
         rfrSel = rfrCand = null; renderMese(); return; }
@@ -2023,16 +2264,24 @@ function renderMese(){
       const t = Date.now(), doppioT = ultimoTocco.k === kk && t - ultimoTocco.t < 450; ultimoTocco = doppioT ? {k:null, t:0} : {k:kk, t};
       if (doppioT) { if (meseInd) { selMese = kk; location.hash = "indennita"; if (!S || S.data !== kk) carica(kk); else renderTutto(); } else vaiTurno(kk); return; }
       selMese = kk; if (!S || S.data !== kk) carica(kk); else renderMese(); });
+    if (mTr && mTr.drag && mTr.dst === k) b.classList.add("trDst"); if (mTr && mTr.armato && mTr.src && dataDi(mTr.src) === k) b.classList.add("trSrc");
     gr.append(b);
+    if (dow === 6) setW(kPiu(k, -6));
   }
+  { const du = (primo + n - 1) % 7; if (du !== 6) { for (let i = du; i < 6; i++) { const v = document.createElement("div"); v.className = "mG fuori"; gr.append(v); } setW(kPiu(kU, -du)); } }
+  riempiMese(gr, Math.ceil((primo + n)/7));
   // collegamento RFR in corso
   const bd = $("mBand"); bd.hidden = !rfrSel;
+  $("mEs").hidden = meseInd || !esempioGiorni().some(x=>x.startsWith(meseV)); // (17/12) mese di esempio
+  $("mApp").hidden = !APP || meseInd; if (APP) $("mAppT").textContent = "Copiato: " + APP.et + ". Tieni premuto un giorno e scegli Incolla turno.";
   if (rfrSel) $("mBandT").textContent = "RFR dopo il turno di " + giornoIt(rfrSel) + ": tocca il secondo turno, poi tienilo premuto per collegarli." + (rfrCand ? " Scelto: " + giornoIt(rfrCand) + "." : "");
   // giorno selezionato (G)
   const ks = selMese && selMese.startsWith(meseV) ? selMese : null, iS = ks ? giornoInfo(ks) : null, sS = ks && !iS ? smontoDi(ks) : null, lk = ks && rfrDi(ks);
   $("mSel").innerHTML = ""; if (ks) { const b = document.createElement("b"); b.textContent = giornoIt(ks); $("mSel").append(b, document.createTextNode(": " +
     (iS && iS.assenza ? nomeAss(iS.assenza) : iS ? "turno " + (iS.ini ? hm(iS.ini) + "-" + hm(iS.fin) : "") + (iS.codice ? " · " + iS.codice : "") + (lk ? " · RFR " + (lk[0]===ks ? "dopo" : "prima") : "") + ". Il tasto Turno lo apre." : sS ? "smonto notte fino alle " + hm(sS.fin) : "nessun turno") +
     (meseInd && IM.giorni[ks] ? " Indennità " + eur(IM.giorni[ks].tot) + "." : ""))); }
+  const mV = $("mVio"); mV.textContent = ""; if (ks) VIO.filter(v=>v.g === dataDi(ks)).forEach(v=>{ const d = document.createElement("div"), sm = document.createElement("small");
+    d.textContent = (nTurno(v.k) === 2 ? "2° turno: " : "") + v.t; sm.textContent = v.cit; d.append(sm); mV.append(d); });
   $("mOrari").hidden = meseInd; $("mInd").hidden = !meseInd;
   if (meseInd) { const t = IM.tot;
     $("iL2").textContent = MESI[m-1] + " " + y; $("iT2").textContent = eur(t.tot);
@@ -2046,10 +2295,14 @@ function renderMese(){
     const nRs = IVt.filter(x=>x.rs && x.a > d0Di(kP) && x.da < new Date(y, m, 1)).length;
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
       (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "recupero festivo" : "recuperi festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
+    // (17/12) notti del mese col limite e giorni fuori regola
+    const nNo = BLc.filter(x=>!x.ass && meseDi(x) === meseV && notturno(x)).length, G = IMP.giorni || {}, gV = new Set(VIO.filter(v=>v.g.startsWith(meseV)).map(v=>v.g)).size;
+    if (nNo) $("mRiep").insertAdjacentHTML("beforeend", ` · <b${G.nMese && nNo > G.nMese ? ' class="bad"' : ""}>${nNo}</b> ${nNo === 1 ? "notte" : "notti"}` + (G.nMese ? " su " + G.nMese : ""));
+    if (gV) $("mRiep").insertAdjacentHTML("beforeend", ` · <b class="bad">${gV}</b> ${gV === 1 ? "giorno" : "giorni"} col bordo rosso: toccalo per sapere quale regola`);
     $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span>' + ICO_MUTUA.replace(' class="mu"', '') + 'mutua</span><span>' + ICO_SOLE.replace(' class="mu"', '') + 'turno diurno</span><span>' + ICO_LUNA.replace(' class="mu"', '') + 'turno notturno</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
-      (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span>';
+      (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff4f45"></i>regola CCNL tra più giorni non rispettata (riposo, RFR, notti)</span>';
     torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
-    $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire o eliminare il turno, segnare ferie, mutua, permesso o recupero festivo, o collegare due turni con un RFR. Tieni premuto il tasto Mese per le indennità del mese.";
+    $("mHint").textContent = "Tocca un giorno per sceglierlo (il tasto Turno apre quello); tienilo premuto per modificare, inserire, copiare, incollare o eliminare il turno, segnare ferie, mutua, permesso o recupero festivo, o collegare due turni con un RFR. Per spostare un turno tienilo premuto e trascinalo su un altro giorno (sulle frecce del mese per cambiare mese). Tieni premuto il tasto Mese per le indennità del mese.";
   }
 }
 // pressione lunga (H, O): dopo 550 ms parte lunga(); un tocco breve fa tocco(). Il click che segue una pressione lunga viene ignorato.
@@ -2094,6 +2347,12 @@ function apriGiorno(k){
   $("dGioT").textContent = giornoIt(k);
   $("dGioN").textContent = info && info.assenza ? nomeAss(info.assenza) + (oreAss(info.assenza) ? " (" + oreMin(Math.round(oreAss(info.assenza)*60)) + " h)." : ".") : info ? "Turno " + (info.ini ? hm(info.ini) + "-" + hm(info.fin) : "") + (info.codice ? " · " + info.codice : "") + "." : smo ? "Smonto notte fino alle " + hm(smo.fin) + "." : "Nessun turno.";
   const voce = (t, sub, fn, cl) => { const b = document.createElement("button"); b.type = "button"; if (cl) b.className = cl; b.textContent = t; const s = document.createElement("small"); s.textContent = sub; b.append(s); b.addEventListener("click", fn); L.append(b); };
+  if (info && !info.assenza) voce("Copia turno", "Poi tieni premuto un altro giorno e scegli Incolla turno", ()=>copiaTurno(k));
+  if (APP) { const sub = "Incolla " + APP.et + " (come programmato)";
+    if (!info) voce("Incolla turno", sub, ()=>incolla(k));
+    else { if (!info.assenza && !due && !giornoInfo(id2(k))) voce("Incolla come secondo turno", sub + " come 2° turno di questo giorno", ()=>incolla(id2(k)));
+      voce("Incolla al posto " + (info.assenza ? "di " + nomeAss(info.assenza).toLowerCase() : "di questo turno"), sub + "; " + (info.assenza ? nomeAss(info.assenza).toLowerCase() : "il turno di questo giorno") + " si perde", e=>{
+        const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.firstChild.textContent = "Tocca di nuovo per incollare"; return; } incolla(k); }, "stop"); } }
   if (info && !info.assenza) voce("Modifica turno", "Apre " + (due ? "il 2° turno" : "il turno") + " di questo giorno in modifica", ()=>vaiTurno(k, true));
   if (!info) voce("Inserisci turno", "Apre questo giorno vuoto in modifica per scrivere le attività", ()=>vaiTurno(k, true));
   // (14/12, Cesare) secondo turno nello stesso giorno (RFR corto): stessa data, chiave data~2
@@ -2115,6 +2374,131 @@ function apriGiorno(k){
   renderMese(); const d = $("dGio"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
 $("bGioX").addEventListener("click", chiudiGio);
+// (16/12, Cesare) SPOSTA E COPIA I TURNI NEL MESE.
+// Sposta: tieni premuto un turno (vibra) e trascinalo su un altro giorno; lasciato fermo si apre il menu del giorno come prima.
+// Sulle frecce ‹ › del mese, tenendo il turno sopra un attimo, cambia mese. Il turno spostato tiene tutto (programmato, effettivo, RFR) con le date cambiate.
+// Giorno di arrivo occupato: scelta tra secondo turno, scambio e sostituzione. Copia/Incolla dal menu del giorno: la copia è il turno programmato
+// (gli orari effettivi non si copiano), senza RFR. Dopo ogni spostamento o incolla la banda "Annulla" rimette tutto com'era.
+var mTr = null, mTrFine = 0, mTrMangia = false, APP = (()=>{ try { return JSON.parse(localStorage.getItem("turno.appunti")||"null"); } catch(e) { return null; } })(), mAnnulla = null, mAnnT = null;
+const mTrFatto = () => !!(mTr && mTr.armato) || Date.now() - mTrFine < 700;
+const clona = x => x == null ? null : JSON.parse(JSON.stringify(x));
+// sposta di n giorni ogni data e ora dentro un turno: "2026-12-15 12:00" (ora locale) e "2026-12-15T11:00:00.000Z" (ISO). L'ora del giorno non cambia.
+function spostaDate(x, n){
+  if (typeof x === "string") { const m = x.match(/^(\d{4}-\d{2}-\d{2})((?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?)(Z|[+-]\d{2}:?\d{2})?$/); if (!m) return x;
+    if (m[3]) { const d = new Date(x); if (isNaN(d)) return x; d.setDate(d.getDate() + n); return d.toISOString(); }
+    return kPiu(m[1], n) + m[2]; }
+  if (Array.isArray(x)) return x.map(v=>spostaDate(v, n));
+  if (x && typeof x === "object") { const o = {}; for (const c in x) o[c] = spostaDate(x[c], n); return o; }
+  return x; }
+const giorniTra = (a, b) => Math.round((d0Di(b) - d0Di(a))/864e5);
+const etTurno = k => { const b = bloccoDi(k); return giornoIt(k) + (b ? " " + hm(b.pIni) + "-" + hm(b.pFin) : ""); };
+function datiDi(k){ const {s, p} = giornoDati(k); return {s: clona(s), p: clona(p)}; }
+// i dati di un turno portati nel giorno (o 2° turno) dk; programmato = come turno da fare (senza orari effettivi)
+function datiPer(d, da, dk, programmato){
+  const n = giorniTra(da, dk); let s = d.s ? spostaDate(d.s, n) : null, p = d.p ? spostaDate(d.p, n) : null;
+  if (!s || s.svuotato || s.assenza) s = s && s.assenza && !programmato ? s : vuoto(dk); // senza turno salvato resta il programmato
+  s.id = dk; s.data = dk; if (p) { p.data = dk; delete p.turno; }
+  if (programmato) { s.seq = (s.seq||[]).map(a=>Object.assign({}, a, {u:uid(), p_ini:a.p_ini || a.inizio || null, p_fine:a.p_fine || a.fine || null, inizio:null, fine:null, fermo:0, fermoDa:null, eventi:[], stato:"prog"}));
+    s.chiuso = false; s.svuotato = false; ["attivita","cur","limiti","deadline","primaAssenza","assenza","aggiornato"].forEach(c=>delete s[c]); s.orig = s.seq.length ? clona(s.seq) : undefined; if (!s.orig) delete s.orig; }
+  return {s, p}; }
+function scriviG(k, d){ // d = {s, p}; d null = giorno (o 2° turno) vuoto
+  const s = d ? (d.s || vuoto(k)) : Object.assign(vuoto(k), {svuotato:true}), p = d ? d.p : null; s.aggiornato = new Date().toISOString();
+  try { localStorage.setItem(KEY(k), JSON.stringify(s)); if (p) localStorage.setItem(KEYP(k), JSON.stringify(p)); else localStorage.removeItem(KEYP(k)); } catch(e) {}
+  if (db && !db.locale) { db.collection("servizi").doc(k).set(clona(s)).catch(()=>{}); db.collection("turni").doc(k).set(p ? clona(p) : {}).catch(()=>{}); }
+  MD[k] = {s, p: p || undefined}; }
+function fotoG(ks){ const f = {rfr: clona(RFR), g: {}}; ks.forEach(k=>{ let ls = null, lp = null; try { ls = localStorage.getItem(KEY(k)); lp = localStorage.getItem(KEYP(k)); } catch(e) {} f.g[k] = {ls, lp, md: clona(MD[k] || null)}; }); return f; }
+function rimettiG(f){
+  for (const k in f.g) { const x = f.g[k];
+    try { x.ls == null ? localStorage.removeItem(KEY(k)) : localStorage.setItem(KEY(k), x.ls); x.lp == null ? localStorage.removeItem(KEYP(k)) : localStorage.setItem(KEYP(k), x.lp); } catch(e) {}
+    if (x.md) MD[k] = x.md; else delete MD[k];
+    if (db && !db.locale) { const s = x.md && x.md.s || (x.ls ? JSON.parse(x.ls) : vuoto(k)), p = x.md && x.md.p || (x.lp ? JSON.parse(x.lp) : {});
+      db.collection("servizi").doc(k).set(clona(s)).catch(()=>{}); db.collection("turni").doc(k).set(clona(p)).catch(()=>{}); } }
+  RFR = f.rfr; rfrSalva(); }
+// 1° e 2° turno di un giorno in ordine: se c'è solo il 2° diventa il 1°; se il 2° inizia prima del 1° si scambiano (stessa data, nessuno spostamento)
+function ordinaG(g, mappa){
+  const a = giornoInfo(g), b = giornoInfo(id2(g)), rin = (x, y) => { RFR = RFR.map(r=>r.map(z=>z===x ? y : z===y ? x : z)); Object.keys(mappa).forEach(c=>{ if (mappa[c]===x) mappa[c] = y; else if (mappa[c]===y) mappa[c] = x; }); };
+  if (!b || b.assenza) return;
+  if (!a) { scriviG(g, datiPer(datiDi(id2(g)), id2(g), g)); scriviG(id2(g), null); rin(g, id2(g)); return; }
+  if (!a.assenza && b.ini && a.ini && b.ini < a.ini) { const x = datiDi(g), y = datiDi(id2(g)); scriviG(g, datiPer(y, id2(g), g)); scriviG(id2(g), datiPer(x, g, id2(g))); rin(g, id2(g)); } }
+function rfrPuliti(ks){ RFR = RFR.filter(([a, b])=>{ if (!ks.includes(a) && !ks.includes(b)) return true; const A = bloccoDi(a), B = bloccoDi(b); return A && B && !A.ass && !B.ass && B.ini > A.fin; }); rfrSalva(); }
+// esegue un'operazione sui giorni ks, poi riordina, pulisce gli RFR, mostra il risultato con Annulla e apre il giorno di arrivo
+function operaG(ks, fn, testo, arrivo){
+  const tutti = [...new Set(ks.flatMap(k=>[dataDi(k), id2(k)]))], f = fotoG(tutti), mappa = {arrivo};
+  if (S && tutti.includes(S.data)) { if (modifica) { modifica = false; base = null; sporco = false; } S = null; PRG = null; } // si rilegge dall'archivio (carica qui sotto)
+  fn(); [...new Set(tutti.map(dataDi))].forEach(g=>ordinaG(g, mappa)); rfrPuliti(tutti);
+  mAnnulla = {f, sel: selMese}; $("mAnnT").textContent = testo; $("mAnn").hidden = false; clearTimeout(mAnnT); mAnnT = setTimeout(()=>{ $("mAnn").hidden = true; mAnnulla = null; }, 20000);
+  chiudiGio(); msg(""); selMese = mappa.arrivo; carica(mappa.arrivo);
+  // (17/12, Cesare) avviso subito se lo spostamento rompe un riposo o un limite tra più giorni (il giorno ha anche il bordo rosso)
+  try { const ar = mappa.arrivo, V = controlliDi(ar).filter(v=>v.k === ar || v.a === ar);
+    if (V.length) { const w = document.createElement("b"); w.className = "mAvv"; w.textContent = " Attenzione: " + (V[0].k === ar ? V[0].t : giornoIt(V[0].k) + ": " + V[0].t) + (V.length > 1 ? " (e altre " + (V.length - 1) + ")" : "") + "."; $("mAnnT").append(w); } } catch(e) {} }
+$("mAnnB").addEventListener("click", ()=>{ if (!mAnnulla) return; const a = mAnnulla; mAnnulla = null; clearTimeout(mAnnT); $("mAnn").hidden = true;
+  if (S && a.f.g[S.data] && modifica) { modifica = false; base = null; sporco = false; } rimettiG(a.f); selMese = a.sel; carica(a.sel || S.data); msg("Fatto: tutto com'era prima."); });
+function spostaTurno(da, a){ // a = chiave libera (giorno o 2° turno)
+  const et = etTurno(da); operaG([da, a], ()=>{ const d = datiDi(da); RFR = RFR.filter(r=>!r.includes(a)).map(r=>r.map(z=>z===da ? a : z)); scriviG(a, datiPer(d, da, a)); scriviG(da, null); },
+    "Spostato: " + et + " → " + giornoIt(a) + ".", a); }
+function scambiaTurni(x, y){
+  operaG([x, y], ()=>{ const dx = datiDi(x), dy = datiDi(y); RFR = RFR.map(r=>r.map(z=>z===x ? y : z===y ? x : z)); scriviG(y, datiPer(dx, x, y)); scriviG(x, datiPer(dy, y, x)); },
+    "Scambiati i turni di " + giornoIt(x) + " e " + giornoIt(y) + ".", y); }
+function sostituisciCon(da, a){ // il turno (o l'assenza) di a si perde
+  const et = etTurno(da); operaG([da, a], ()=>{ const d = datiDi(da); RFR = RFR.filter(r=>!r.includes(a)).map(r=>r.map(z=>z===da ? a : z)); scriviG(a, datiPer(d, da, a)); scriviG(da, null); },
+    "Spostato al posto del turno di " + giornoIt(a) + ": " + et + ".", a); }
+function copiaTurno(k){ const d = datiDi(k); APP = {k, et: etTurno(k), s: d.s, p: d.p}; try { localStorage.setItem("turno.appunti", JSON.stringify(APP)); } catch(e) {}
+  chiudiGio(); msg("Turno copiato: tieni premuto un altro giorno e scegli Incolla turno."); renderMese(); }
+function incolla(a){ if (!APP) return;
+  operaG([a], ()=>{ RFR = RFR.filter(r=>!r.includes(a)); scriviG(a, datiPer({s: clona(APP.s), p: clona(APP.p)}, APP.k, a, true)); }, "Incollato in " + giornoIt(a) + ": " + APP.et + ".", a); }
+$("mAppX").addEventListener("click", ()=>{ APP = null; try { localStorage.removeItem("turno.appunti"); } catch(e) {} renderMese(); });
+// rilasciato su un giorno: libero = si sposta subito; occupato = scelta nel menu del giorno
+function lasciaSu(src, g, metà){
+  if (g === dataDi(src)) return;
+  const i1 = giornoInfo(g), i2 = giornoInfo(id2(g)), tgt = metà || g, it = giornoInfo(tgt);
+  if (!i1 && !i2) return spostaTurno(src, g);
+  const L = $("dGioL"); L.textContent = ""; $("dGioT").textContent = "Sposta su " + giornoIt(g).replace(" (2° turno)", "");
+  $("dGioN").textContent = etTurno(src) + " → " + giornoIt(g).replace(" (2° turno)", "") + ", dove c'è già " + (i1 && i1.assenza ? nomeAss(i1.assenza).toLowerCase() : i2 ? "due turni" : "un turno") + ".";
+  const voce = (t, sub, fn, cl) => { const b = document.createElement("button"); b.type = "button"; if (cl) b.className = cl; b.textContent = t; const s = document.createElement("small"); s.textContent = sub; b.append(s); b.addEventListener("click", fn); L.append(b); };
+  if (i1 && !i1.assenza && !i2) voce("Metti come secondo turno", "I due turni restano nello stesso giorno (casella divisa)", ()=>spostaTurno(src, id2(g)));
+  if (it && !it.assenza) voce("Scambia i turni", "Il turno di " + giornoIt(tgt) + " va al posto di quello spostato", ()=>scambiaTurni(src, tgt));
+  voce("Sostituisci " + (it && it.assenza ? nomeAss(it.assenza).toLowerCase() : "il turno"), (it && it.assenza ? nomeAss(it.assenza) : "Il turno di " + giornoIt(tgt)) + " si perde (lo recuperi con Annulla subito dopo)", e=>{
+    const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.firstChild.textContent = "Tocca di nuovo per sostituire"; return; } sostituisciCon(src, tgt); }, "stop");
+  voce("Lascia stare", "Non sposta niente", chiudiGio);
+  const d = $("dGio"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+// pressione sulle caselle del Mese: come premiLungo, ma su un turno dopo la vibrazione si può trascinare
+function premiMese(el, chiave, lunga, tocco){
+  let tm = null, x0 = 0, y0 = 0, fatta = false, eGiu = null;
+  const fine = () => { window.removeEventListener("pointermove", muovi); window.removeEventListener("pointerup", su); window.removeEventListener("pointercancel", annulla);
+    if (mTr) { clearTimeout(mTr.tFr); if (mTr.gh) mTr.gh.remove(); document.querySelectorAll(".trDst,.trSrc,.trPr").forEach(x=>x.classList.remove("trDst", "trSrc", "trPr")); $("mTrHold").textContent = ""; }
+    mTr = null; mTrFine = Date.now(); };
+  const sotto = e => { const x = document.elementFromPoint(e.clientX, e.clientY); return x && x.closest ? x : null; };
+  function muovi(e){ if (!mTr || e.pointerId !== mTr.id) return;
+    if (!mTr.drag) { if (Math.hypot(e.clientX - x0, e.clientY - y0) < 12) return; mTr.drag = true;
+      const gh = document.createElement("div"); gh.className = "mGhost"; const b = bloccoDi(mTr.src); gh.textContent = b ? hm(b.pIni) + "-" + hm(b.pFin) : "Turno";
+      const s = document.createElement("small"); s.textContent = giornoIt(mTr.src); gh.append(s); document.body.append(gh); mTr.gh = gh; el.classList.remove("trPr"); el.classList.add("trSrc"); }
+    mTr.gh.style.left = e.clientX + "px"; mTr.gh.style.top = e.clientY + "px";
+    const x = sotto(e), c = x && x.closest(".mG:not(.fuori)"), fr = x && x.closest("#mPrev,#mNext");
+    document.querySelectorAll(".trDst").forEach(z=>{ if (z !== c && z !== fr) z.classList.remove("trDst"); });
+    mTr.dst = c ? c.dataset.k : null; mTr.met = c && x.closest(".hf") ? x.closest(".hf").dataset.k : null; if (c) c.classList.add("trDst");
+    if (fr) { fr.classList.add("trDst"); if (mTr.fr !== fr.id) { mTr.fr = fr.id; clearTimeout(mTr.tFr); const giro = () => { if (!mTr || mTr.fr !== fr.id) return; cambiaMese(fr.id === "mNext" ? 1 : -1); mTr.tFr = setTimeout(giro, 1000); }; mTr.tFr = setTimeout(giro, 650); } }
+    else if (mTr.fr) { mTr.fr = null; clearTimeout(mTr.tFr); } }
+  function su(e){ if (!mTr || e.pointerId !== mTr.id) return; const m = mTr; fatta = true; fine(); mTrMangia = true;
+    if (!m.drag) { lunga(eGiu); return; }
+    if (m.dst) lasciaSu(m.src, m.dst, m.met && dataDi(m.met) === m.dst ? m.met : null); }
+  function annulla(e){ if (mTr && e.pointerId === mTr.id) { fine(); renderMese(); } }
+  el.addEventListener("pointerdown", e=>{ fatta = false; x0 = e.clientX; y0 = e.clientY; eGiu = e; clearTimeout(tm); if (mTr) return;
+    tm = setTimeout(()=>{ fatta = true; try { navigator.vibrate && navigator.vibrate(30); } catch(_) {}
+      const k = chiave(eGiu), i = k ? giornoInfo(k) : null;
+      if (meseInd || rfrSel || !i || i.assenza) { // niente da trascinare: menu subito, come prima; il click del dito che si alza non deve premere una voce
+        const alza = () => { window.removeEventListener("pointerup", alza, true); mTrFine = Date.now(); mTrMangia = true; }; window.addEventListener("pointerup", alza, true); lunga(eGiu); return; }
+      mTr = {id: e.pointerId, src: k, el, armato: true, drag: false, dst: null}; el.classList.add("trPr");
+      window.addEventListener("pointermove", muovi); window.addEventListener("pointerup", su); window.addEventListener("pointercancel", annulla); }, 550); });
+  el.addEventListener("pointermove", e=>{ if (!mTr && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) clearTimeout(tm); });
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev, ()=>{ if (!mTr) clearTimeout(tm); }));
+
+  el.addEventListener("contextmenu", e=>e.preventDefault());
+  el.addEventListener("click", e=>{ if (fatta || Date.now() - mTrFine < 400) { e.preventDefault(); fatta = false; return; } if (tocco) tocco(e); });
+}
+// durante il trascinamento il dito non deve far scorrere la pagina
+document.addEventListener("touchmove", e=>{ if (mTr && mTr.armato) e.preventDefault(); }, {passive:false});
+// il menu (o la scelta) si apre quando si alza il dito: il click che segue non deve premere la voce che ci finisce sotto
+document.addEventListener("click", e=>{ if (mTrMangia && Date.now() - mTrFine < 350) { e.preventDefault(); e.stopPropagation(); } mTrMangia = false; }, true);
 document.querySelectorAll("#mChkL input").forEach(i=>i.addEventListener("change", ()=>{ i.checked ? RIP.add(i.dataset.r) : RIP.delete(i.dataset.r);
   try { localStorage.setItem("turno.riposi", [...RIP].join(",")); } catch(_) {} renderMese(); }));
 $("mBandX").addEventListener("click", ()=>{ rfrSel = rfrCand = null; renderMese(); });
@@ -2129,23 +2513,25 @@ window.indietroApp = () => { if (location.hash === "#mese" && rfrSel) { rfrSel =
   if (location.hash === "#mese" && meseInd) { meseInd = false; renderTutto(); return true; }
   if (location.hash === "#anno" && annoInd) { annoInd = false; renderTutto(); return true; }
   if (location.hash === "#anno") { location.replace(location.pathname + location.search + "#mese"); return true; } // (14/12) dall'Anno si torna al Mese
-  if (location.hash === "#settimana") { if (settV) meseV = settV.slice(0,7); location.replace(location.pathname + location.search + "#mese"); return true; } // (15/12 sera) dalla Settimana si torna al Mese
+  if (location.hash === "#settimana") { if (settV) meseV = settV.slice(0,7); location.replace(location.pathname + location.search + "#mese"); return true; } // (19/12) dalla Settimana si torna al Mese
   return false; };
 // scorrere col dito a destra/sinistra cambia mese
 (()=>{ let x0 = null, y0 = null; const gr = $("mGr");
   gr.addEventListener("touchstart", e=>{ const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive:true});
-  gr.addEventListener("touchend", e=>{ if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+  gr.addEventListener("touchend", e=>{ if (x0 == null || mTrFatto()) { x0 = null; return; } const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2*Math.abs(dy)) { cambiaMese(dx < 0 ? 1 : -1); anima($("vM"), dx < 0 ? 1 : -1); } }, {passive:true}); })();
-// (15/12 sera, Cesare) VISTA SETTIMANA: si apre toccando il numero della settimana a sinistra di una riga del Mese.
-// 7 colonne orarie 0-24 (lunedì-domenica): turni a blocchi all'ora esatta (anche due nello stesso giorno; il turno che passa la mezzanotte continua nella colonna dopo),
-// riposi RS/RG/RFR come fasce (solo quelli con la casella accesa nel Mese), sole/luna e croce della mutua come nel Mese.
-// In fondo i totali: ore lavorate e condotta dei turni che iniziano nella settimana, ore di RS dentro la settimana. Scorrere cambia settimana; Indietro torna al Mese.
-// I turni conclusi stanno con gli orari effettivi (come le fasce dei riposi), gli altri con i programmati.
+// (19/12, Cesare) VISTA SETTIMANA, solo col telefono in orizzontale: si apre toccando il numero della settimana a destra di una riga del Mese.
+// Calendario orario come un'agenda: 7 colonne 0-24 (lunedì-domenica) dove tutto sta alla sua ora esatta: turni (con le attività e le note dentro),
+// smonto notte (il pezzo dopo la mezzanotte), ferie, mutua, permesso e recupero festivo, riposi RS/RG/RFR (quelli con la casella accesa nel Mese).
+// Sotto, le statistiche come nel Mese ma solo di quella settimana. Scorrere cambia settimana; Indietro, o il telefono in verticale, torna al Mese.
+// I turni conclusi stanno con gli orari effettivi, gli altri con i programmati; ore e condotta contano i turni che iniziano nella settimana.
 var settV = null, ultimoToccoW = {k:null, t:0};
+var LARGO = window.matchMedia ? matchMedia("(orientation: landscape)") : {matches:true};
+const ORA_PX = 22; // altezza di un'ora nella Settimana
 function lunDi(k){ const d = d0Di(k); return kPiu(dataDi(k), -((d.getDay() + 6) % 7)); }
 function settIso(d){ const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - (d.getDay() + 6) % 7), g4 = new Date(t.getFullYear(), 0, 4);
   return 1 + Math.round(((t - g4)/864e5 - 3 + (g4.getDay() + 6) % 7)/7); }
-function apriSett(k){ settV = lunDi(k); if (location.hash !== "#settimana") location.hash = "settimana"; else renderSett(); }
+function apriSett(k){ settV = lunDi(k); window.scrollTo({top:0}); if (location.hash !== "#settimana") location.hash = "settimana"; else renderSett(); }
 function condottaDi(k){ // minuti di condotta (treno + accessorie sulla locomotiva): effettivi se il turno è concluso, altrimenti i programmati (dal kit quando c'è)
   const {s, p} = giornoDati(k), cond = g => g === "treno" || g === "loco";
   if (concT(s)) return s.seq.reduce((x, a)=>{ const i = D(a.inizio), f = D(a.fine); return x + (i && f && f > i && cond(gruppo(a.tipo)) ? (f - i)/M : 0); }, 0);
@@ -2153,43 +2539,56 @@ function condottaDi(k){ // minuti di condotta (treno + accessorie sulla locomoti
   const seq = s && s.seq && s.seq.length ? s.seq : !(s && s.svuotato) && p && p.attivita ? p.attivita.map(daProg) : [];
   return seq.reduce((x, a)=>x + (cond(gruppo(a.tipo)) ? (+a.dur || 0) : 0), 0);
 }
+function attivitaDi(k){ // attività del turno con i loro orari (effettivi se ci sono, altrimenti programmati)
+  const {s, p} = giornoDati(k), seq = s && s.seq && s.seq.length ? s.seq : !(s && s.svuotato) && p && p.attivita ? p.attivita.map(daProg) : [];
+  return seq.map(a=>{ const i = D(a.inizio) || D(a.p_ini), f = D(a.fine) || D(a.p_fine) || (i && a.dur ? new Date(i.getTime() + a.dur*M) : null); return {a, i, f}; }).filter(x=>x.i && x.f && x.f > x.i);
+}
+const NOME_BREVE = {treno:"Treno", loco:"Locomotiva", scorta:"Scorta", brief:"Briefing", attesa:"Attesa", pausa:"Pausa", auto:"Auto", vettura:"Vettura", aula:"Ufficio"};
 function renderSett(){
   if (!settV) settV = lunDi(selMese || (S && S.data) || oggi());
   const k0 = settV, k6 = kPiu(k0, 6), w0 = d0Di(k0), w1 = d0Di(kPiu(k0, 7)), td = oggi(), ora = new Date();
   [k0, k6, kPiu(k0, -10), kPiu(k6, 10)].forEach(k=>caricaMeseDb(k.slice(0,7)));
-  const a = d0Di(k0), z = d0Di(k6);
-  $("wTit").textContent = "Settimana " + settIso(a);
-  $("wSub").textContent = a.getDate() + (a.getMonth() !== z.getMonth() ? " " + MESI[a.getMonth()] : "") + (a.getFullYear() !== z.getFullYear() ? " " + a.getFullYear() : "") + " – " + z.getDate() + " " + MESI[z.getMonth()] + " " + z.getFullYear();
+  const a0 = d0Di(k0), z0 = d0Di(k6);
+  $("wTit").textContent = "Settimana " + settIso(a0) + " · " + a0.getDate() + (a0.getMonth() !== z0.getMonth() ? " " + MESI[a0.getMonth()] : "") + (a0.getFullYear() !== z0.getFullYear() ? " " + a0.getFullYear() : "") + " – " + z0.getDate() + " " + MESI[z0.getMonth()] + " " + z0.getFullYear();
   const BL = blocchi(kPiu(k0, -10), kPiu(k6, 10)), IVt = intervalli(BL), IV = IVt.filter(x=>RIP.has(tipoRip(x)));
-  const gr = $("wGr"); gr.textContent = ""; gr.append(document.createElement("div"));
+  const gr = $("wGr"); gr.textContent = ""; gr.style.setProperty("--wh", (24*ORA_PX) + "px"); gr.append(document.createElement("div"));
   const giorni = Array.from({length:7}, (_, i)=>kPiu(k0, i)), selK = selMese && giorni.includes(dataDi(selMese)) ? selMese : null;
-  // intestazioni: giorno, numero, icone
+  function tocca(kk){ const t = Date.now(), dop = ultimoToccoW.k === kk && t - ultimoToccoW.t < 450; ultimoToccoW = dop ? {k:null, t:0} : {k:kk, t};
+    if (dop) { vaiTurno(kk); return; } selMese = kk; if (!S || S.data !== kk) carica(kk); else renderSett(); }
+  // intestazioni: giorno, numero, icone come nel Mese
   giorni.forEach((k, i)=>{ const g0 = d0Di(k), g1 = d0Di(kPiu(k, 1)), fes = eFestivo(g0), ass = BL.find(b=>b.ass && b.k===k), tur = ass ? [] : BL.filter(b=>!b.ass && b.pIni >= g0 && b.pIni < g1);
     const h = document.createElement("button"); h.type = "button"; h.className = "wH" + (i===6 ? " dom" : "") + (fes ? " fes" : "") + (k===td ? " oggi" : "") + (selK && dataDi(selK)===k ? " sel" : "");
     h.innerHTML = `<span>${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"][i]}</span><span class="n">${g0.getDate()}</span><span class="ic">${ass && ass.ass === "mutua" ? ICO_MUTUA : ""}${tur.map(t=>notturno(t) ? ICO_LUNA : ICO_SOLE).join("")}${fes ? ICO_FESTA.replace('class="fe"', 'class="mu" style="color:#ffd24d"') : ""}</span>`;
     h.setAttribute("aria-label", giornoIt(k) + (fes ? ", festivo" : "")); h.addEventListener("click", ()=>tocca(k)); gr.append(h); });
   // asse delle ore
-  const ax = document.createElement("div"); ax.className = "wAx"; [0, 6, 12, 18, 24].forEach(o=>{ const s = document.createElement("span"); s.textContent = o; s.style.top = Math.min(97, Math.max(3, o/24*100)) + "%"; ax.append(s); }); gr.append(ax);
+  const ax = document.createElement("div"); ax.className = "wAx"; for (let o = 0; o <= 24; o += 3) { const s = document.createElement("span"); s.textContent = pad(o); s.style.top = Math.min(98.5, Math.max(1.5, o/24*100)) + "%"; ax.append(s); } gr.append(ax);
   const pc = (t, g0) => ((t - g0)/864e5*100);
   const gLab = x => { if (x._wl != null) return x._wl; let best = 0; x._wl = -1; // etichetta del riposo nel giorno della settimana dove il tratto è più alto
     giorni.forEach(k=>{ const g0 = d0Di(k), g1 = d0Di(kPiu(k, 1)), w = Math.min(x.a, g1) - Math.max(x.da, g0); if (w > best) { best = w; x._wl = g0.getTime(); } }); return x._wl; };
-  function tocca(kk){ const t = Date.now(), dop = ultimoToccoW.k === kk && t - ultimoToccoW.t < 450; ultimoToccoW = dop ? {k:null, t:0} : {k:kk, t};
-    if (dop) { vaiTurno(kk); return; } selMese = kk; if (!S || S.data !== kk) carica(kk); else renderSett(); }
+  const nomeRip = x => x.rfr ? "RFR" : x.rs ? "RS" : "RG";
   giorni.forEach(k=>{ const g0 = d0Di(k), g1 = d0Di(kPiu(k, 1)), c = document.createElement("div"); c.className = "wC" + (selK && dataDi(selK)===k ? " sel" : ""); c.setAttribute("role", "img");
     let et = giornoIt(k); const ass = BL.find(b=>b.ass && b.k===k);
-    if (ass) { const b = document.createElement("div"); b.className = "wB ass " + ass.ass; b.textContent = nomeAss(ass.ass); c.append(b); et += ": " + nomeAss(ass.ass); }
-    // riposi (fasce chiare dietro, etichetta dove il tratto è più alto)
+    if (ass) { const b = document.createElement("div"); b.className = "wB ass " + ass.ass; b.innerHTML = (ass.ass === "mutua" ? ICO_MUTUA : "") + "<b></b>" + (oreAss(ass.ass) ? "<small></small>" : "");
+      b.querySelector("b").textContent = nomeAss(ass.ass); if (b.querySelector("small")) b.querySelector("small").textContent = oreMin(Math.round(oreAss(ass.ass)*60)) + " h"; c.append(b); et += ": " + nomeAss(ass.ass); }
+    // riposi: fasce chiare dietro, con nome e ore dove il tratto è più alto
     IV.forEach(x=>{ const i = Math.max(x.da, g0), f = Math.min(x.a, g1); if (f <= i) return; const r = document.createElement("div"); r.className = "wR " + tipoRip(x);
       r.style.top = pc(i, g0) + "%"; r.style.height = pc(f, i) + "%";
-      if (gLab(x) === g0.getTime() && f - i >= 3*3600000) r.innerHTML = `<span>${tipoRip(x).toUpperCase()}</span><span>${Math.round(x.ore)}h</span>`;
-      c.append(r); if (gLab(x) === g0.getTime()) et += ", " + tipoRip(x).toUpperCase() + " " + Math.round(x.ore) + " h"; });
-    // turni (anche il pezzo dopo la mezzanotte di quello del giorno prima)
-    BL.filter(b=>!b.ass && b.ini < g1 && b.fin > g0).forEach(t=>{ const i = new Date(Math.max(t.ini, g0)), f = new Date(Math.min(t.fin, g1)), su = t.ini < g0, giu = t.fin > g1;
-      const b = document.createElement("div"); b.className = "wB" + (notturno(t) ? " not" : "") + (su ? " su" : "") + (giu ? " giu" : "") + (selMese === t.k ? " sel" : ""); b.dataset.k = t.k;
-      b.style.top = pc(i, g0) + "%"; b.style.height = Math.max(1.2, pc(f, i)) + "%"; const hp = (f - i)/864e5*408;
-      if (!su && hp >= 14) { const s = document.createElement("span"); s.textContent = hm(t.ini); b.append(s); }
-      if (!giu && hp >= 30) { const s = document.createElement("span"); s.textContent = hm(t.fin); b.append(s); }
-      c.append(b); et += su ? ", fine del turno del giorno prima alle " + hm(t.fin) : ", turno " + hm(t.ini) + "-" + hm(t.fin) + (giu ? " (finisce il giorno dopo)" : ""); });
+      if (gLab(x) === g0.getTime() && (f - i)/3600000*ORA_PX >= 16) { r.innerHTML = `<b>${nomeRip(x)}</b><span>${oreIt(x.ore)}</span>`; r.title = nomeRip(x) + " " + hm(x.da) + " → " + hm(x.a); }
+      c.append(r); if (gLab(x) === g0.getTime()) et += ", " + nomeRip(x) + " " + Math.round(x.ore) + " h"; });
+    // turni: il pezzo del giorno (e lo smonto dopo la mezzanotte), con dentro le attività alla loro ora e le note
+    BL.filter(b=>!b.ass && b.ini < g1 && b.fin > g0).forEach(t=>{ const i = new Date(Math.max(t.ini, g0)), f = new Date(Math.min(t.fin, g1)), su = t.ini < g0, giu = t.fin > g1, hPx = (f - i)/3600000*ORA_PX;
+      const b = document.createElement("div"); b.className = "wB" + (notturno(t) ? " not" : "") + (su ? " su smo" : "") + (giu ? " giu" : "") + (selMese === t.k ? " sel" : ""); b.dataset.k = t.k;
+      b.style.top = pc(i, g0) + "%"; b.style.height = Math.max(0.8, pc(f, i)) + "%"; if (t.codice) b.title = t.codice;
+      // attività: tacca colorata a sinistra per tutta la loro durata, testo dove c'è posto
+      let giuT = 0; const tes = document.createElement("div"); tes.className = "wT";
+      if (su) { tes.innerHTML = "<b>SM</b> fino " + hm(t.fin); giuT = 15; }
+      else { tes.innerHTML = `<b>${hm(t.ini)}–${hm(t.fin)}</b>`; giuT = 15; if (t.codice && hPx >= 34) { const cd = document.createElement("span"); cd.className = "cd"; cd.textContent = t.codice.split(" - ")[0]; tes.append(cd); giuT = 28; } }
+      if (hPx >= 13) b.append(tes);
+      attivitaDi(t.k).forEach(({a, i: ai, f: af})=>{ const x0 = Math.max(ai, i), x1 = Math.min(af, f); if (x1 <= x0) return; const g = gruppo(a.tipo);
+        const y = (x0 - i)/3600000*ORA_PX, h = (x1 - x0)/3600000*ORA_PX, tc = document.createElement("i"); tc.className = "wA"; tc.style.top = y + "px"; tc.style.height = h + "px"; tc.style.background = `var(${(GR[g]||GR.attesa)[1]})`; b.append(tc);
+        const txt = [NOME_BREVE[g] || a.tipo, a.treno].filter(Boolean).join(" ") + (a.note ? " · " + a.note : "");
+        if (y >= giuT && y + 12 <= hPx && (h >= 10 || a.note)) { const l = document.createElement("span"); l.className = "wL" + (a.note ? " nota" : ""); l.style.top = y + "px"; l.textContent = txt; b.append(l); giuT = y + 12; } });
+      c.append(b); et += su ? ", smonto notte fino alle " + hm(t.fin) : ", turno " + hm(t.ini) + "-" + hm(t.fin) + (giu ? " (finisce il giorno dopo)" : ""); });
     if (ora >= g0 && ora < g1) { const l = document.createElement("div"); l.className = "wOra"; l.style.top = pc(ora, g0) + "%"; c.append(l); }
     c.setAttribute("aria-label", et);
     premiLungo(c, e=>{ const b = e && e.target && e.target.closest && e.target.closest(".wB[data-k]"); apriGiorno(b ? b.dataset.k : k); },
@@ -2197,22 +2596,33 @@ function renderSett(){
     gr.append(c); });
   // giorno scelto
   $("wSel").innerHTML = ""; if (selK) { const iS = giornoInfo(selK), sS = !iS ? smontoDi(dataDi(selK)) : null, b = document.createElement("b"); b.textContent = giornoIt(selK);
-    $("wSel").append(b, document.createTextNode(": " + (iS && iS.assenza ? nomeAss(iS.assenza) : iS ? "turno " + (iS.ini ? hm(iS.ini) + "-" + hm(iS.fin) : "") + (iS.codice ? " · " + iS.codice : "") + ". Il tasto Turno lo apre." : sS ? "smonto notte fino alle " + hm(sS.fin) : "nessun turno"))); }
-  // totali della settimana
+    $("wSel").append(b, document.createTextNode(": " + (iS && iS.assenza ? nomeAss(iS.assenza) : iS ? "turno " + (iS.ini ? hm(iS.ini) + "-" + hm(iS.fin) : "") + (iS.codice ? " · " + iS.codice : "") + ". Due tocchi lo aprono." : sS ? "smonto notte fino alle " + hm(sS.fin) : "nessun turno"))); }
+  // statistiche della settimana (come il Mese)
   const tw = BL.filter(b=>!b.ass && b.pIni >= w0 && b.pIni < w1), minLav = tw.reduce((x, b)=>x + (b.fin - b.ini)/M, 0), minCond = tw.reduce((x, b)=>x + condottaDi(b.k), 0);
-  const rs = IVt.filter(x=>x.rs && x.a > w0 && x.da < w1), oreRs = rs.reduce((x, r)=>x + (Math.min(r.a, w1) - Math.max(r.da, w0))/3600000, 0);
-  const prog = tw.some(b=>!b.conc);
-  $("wTot").innerHTML = `<div>Ore lavorate<b>${oreMin(Math.round(minLav))}</b>${tw.length} ${tw.length===1 ? "turno" : "turni"}</div>` +
-    `<div>Condotta<b>${oreMin(Math.round(minCond))}</b>treno e locomotiva</div>` +
-    `<div>Ore RS<b>${oreIt(oreRs).replace(" h", "")}</b>${rs.length ? rs.length + " RS" : "nessun RS"}</div>`;
+  const rs = IVt.filter(x=>x.rs && x.a > w0 && x.da < w1), oreRs = rs.reduce((x, r)=>x + (Math.min(r.a, w1) - Math.max(r.da, w0))/3600000, 0), nNot = tw.filter(notturno).length;
   const nA = {}; giorni.forEach(k=>{ const b = BL.find(x=>x.ass && x.k===k); if (b) nA[b.ass] = (nA[b.ass]||0) + 1; });
-  $("wNota").textContent = (prog ? "Turni non ancora conclusi con gli orari programmati. " : "") + Object.entries(nA).map(([t, n])=>nomeAss(t) + " " + n + (n===1 ? " giorno" : " giorni")).join(", ") + (Object.keys(nA).length ? "." : "");
-  $("wHint").textContent = "Tocca un giorno per sceglierlo (due tocchi aprono il turno), tienilo premuto per il menu del giorno. Scorri per cambiare settimana; Indietro torna al Mese. Le fasce dei riposi seguono le caselle RS, RG e RFR del Mese.";
+  $("wRiep").innerHTML = (tw.length ? `<b>${tw.length}</b> ${tw.length===1 ? "turno" : "turni"}` + (nNot ? ` (<b>${nNot}</b> ${nNot===1 ? "notturno" : "notturni"})` : "") : "Nessun turno in questa settimana") +
+    Object.entries(nA).map(([t, n])=>` · <b>${n}</b> ${nomeAss(t).toLowerCase()}`).join("") + (rs.length ? ` · <b>${rs.length}</b> RS` : "") + (tw.some(b=>!b.conc) ? ' <span class="wPr">(turni non conclusi: orari programmati)</span>' : "");
+  $("wTot").innerHTML = `<div>Ore lavorate<b>${oreMin(Math.round(minLav))}</b></div><div>Condotta<b>${oreMin(Math.round(minCond))}</b></div><div>Ore di RS<b>${oreIt(oreRs)}</b></div>`;
+  torta($("wTorta"), giorni, "in questa settimana");
+  $("wHint").textContent = "Tocca un giorno per sceglierlo (due tocchi aprono il turno), tienilo premuto per il menu del giorno. Scorri per cambiare settimana; Indietro, o il telefono in verticale, torna al Mese.";
 }
 const cambiaSett = d => { settV = kPiu(settV || lunDi(oggi()), 7*d); renderSett(); };
 $("wPrev").addEventListener("click", ()=>cambiaSett(-1)); $("wNext").addEventListener("click", ()=>cambiaSett(1));
 $("wOggi").addEventListener("click", ()=>{ settV = lunDi(oggi()); renderSett(); });
-swipe($("vW"), d=>cambiaSett(d));
+swipe($("vW"), d=>cambiaSett(d), e=>!!e.target.closest(".torta"));
+tortaTocchi($("wTorta"));
+// girando il telefono: in verticale la Settimana torna al Mese; Mese e Settimana si ridisegnano per riempire lo schermo
+if (LARGO.addEventListener) LARGO.addEventListener("change", ()=>{ if (!LARGO.matches && location.hash === "#settimana") { if (settV) meseV = settV.slice(0,7); location.replace(location.pathname + location.search + "#mese"); } });
+{ let tmR = null; addEventListener("resize", ()=>{ clearTimeout(tmR); tmR = setTimeout(()=>{ if (location.hash === "#mese" || location.hash === "#settimana") renderTutto(); }, 150); }); }
+// (19/12, Cesare) Mese a tutto schermo: le caselle si allungano fino alla barra in basso (in orizzontale restano almeno alte come prima e si scorre)
+function riempiMese(gr, righe){
+  const celle = [...gr.querySelectorAll(".mG")]; celle.forEach(c=>{ c.style.minHeight = ""; }); if (!celle.length || !righe) return;
+  const top = gr.getBoundingClientRect().top + scrollY, wd = gr.querySelector(".wd"), tabs = document.querySelector(".tabs"), gap = parseFloat(getComputedStyle(gr).rowGap) || 4;
+  const disp = innerHeight - top - (wd ? wd.offsetHeight + gap : 0) - (tabs ? tabs.offsetHeight : 0) - 10, per = Math.floor((disp - gap*(righe - 1))/righe);
+  const min = parseFloat(getComputedStyle(celle.find(c=>!c.classList.contains("fuori")) || celle[0]).minHeight) || 0;
+  if (per > min) celle.forEach(c=>{ c.style.minHeight = per + "px"; });
+}
 // (14/12, Cesare) SCHEDA ANNO (tasto a sinistra di Mese). Tocco: 12 mesi con le ore lavorate, torta delle attività dell'anno, servizi notturni cumulati
 // con proiezione e limite (rosso), ore di riposo settimanale cumulate con proiezione e obiettivo (verde), contatore RS. Pressione lunga: "Indennità anno".
 // Sempre anno solare (1/1-31/12). Fatti = turni conclusi o già passati; programmati = quelli futuri già caricati; proiezione = stesso ritmo dal primo dato dell'anno.
@@ -2282,8 +2692,11 @@ function renderAnno(){
   BL.forEach(b=>{ if (!b.k.startsWith(annoV)) return; const q = oreM[+b.k.slice(5,7) - 1]; if (b.ass) { q.ass++; return; } q.n++;
     const h = (b.fin - b.ini)/3600000; if (b.conc || b.fin <= ora) q.f += h; else q.p += h; });
   const maxH = Math.max(1, ...oreM.map(q=>q.f + q.p)); let totF = 0, totP = 0, totN = 0;
+  // (17/12) giorni fuori regola (controlli su più giorni) e servizi notturni di ogni mese
+  const VY = controlli(blocchiCtl(kPiu(kP, -21), kPiu(kU, 21))), vM = Array.from({length:12}, (_, i)=>new Set(VY.filter(v=>v.g.startsWith(y + "-" + pad(i+1))).map(v=>v.g)).size);
   oreM.forEach((q, i)=>{ totF += q.f; totP += q.p; totN += q.n; const b = document.createElement("button"); b.type = "button"; b.className = "yM" + (y + "-" + pad(i+1) === curM ? " cur" : "");
-    b.innerHTML = `<span class="ym">${MESI[i].slice(0,3)}</span><span class="yh">${q.f || q.p ? oreMin(Math.round((q.f + q.p)*60)) : "—"}</span><span class="yp">${q.p && q.f ? oreMin(Math.round(q.f*60)) + " fatte" : q.p ? "programmate" : q.n ? q.n + (q.n===1 ? " turno" : " turni") : ""}${q.ass ? " · " + q.ass + " ass." : ""}</span><span class="yb"><i style="width:${q.f/maxH*100}%;background:#2E6FB7"></i><i style="width:${q.p/maxH*100}%;background:#8FB8E0;opacity:.6"></i></span>`;
+    if (vM[i]) b.classList.add("vio");
+    b.innerHTML = `<span class="ym">${MESI[i].slice(0,3)}</span><span class="yh">${q.f || q.p ? oreMin(Math.round((q.f + q.p)*60)) : "—"}</span><span class="yp">${q.p && q.f ? oreMin(Math.round(q.f*60)) + " fatte" : q.p ? "programmate" : q.n ? q.n + (q.n===1 ? " turno" : " turni") : ""}${q.ass ? " · " + q.ass + " ass." : ""}${vM[i] ? ` · <span class="yv">${vM[i]} fuori regola</span>` : ""}</span><span class="yb"><i style="width:${q.f/maxH*100}%;background:#2E6FB7"></i><i style="width:${q.p/maxH*100}%;background:#8FB8E0;opacity:.6"></i></span>`;
     b.setAttribute("aria-label", MESI[i] + ": " + oreMin(Math.round(q.f*60)) + " ore fatte, " + oreMin(Math.round(q.p*60)) + " programmate");
     b.addEventListener("click", ()=>{ meseV = y + "-" + pad(i+1); meseInd = false; location.hash = "mese"; }); gr.append(b); });
   $("yRiep").innerHTML = totN ? `<b>${totN}</b> turni · <b>${oreMin(Math.round(totF*60))}</b> h lavorate` + (totP ? ` · <b>${oreMin(Math.round(totP*60))}</b> h programmate` : "") : "Nessun turno in quest'anno.";
@@ -2297,6 +2710,10 @@ function renderAnno(){
   pN.innerHTML = `<b>${cn}</b> su ${IMP.nottiAnno}` + (cn - nf ? ` (${cn - nf} programmati)` : "") + (rn.proj != null ? ` · al 31/12 circa <b>${Math.round(rn.proj)}</b>.` : ".") +
     (rn.quando ? ` <span class="bad">${rn.come === "fatto" ? "Limite superato il " : rn.come === "prog" ? "Limite superato dal programmato il " : "Lo supereresti verso il "}${dataBreve(rn.quando)}.</span>` : cn && rn.anno == null ? ' <span class="good">Entro il limite.</span>' : "") + suAnno(rn, v=>Math.round(v), IMP.nottiAnno, false);
   $("yNotti").append(pN);
+  { const nM = IMP.giorni && IMP.giorni.nMese, row = document.createElement("div"); row.className = "yNM"; row.setAttribute("aria-label", "Servizi notturni per mese" + (nM ? ", massimo " + nM : ""));
+    for (let i = 0; i < 12; i++) { const c = BL.filter(b=>!b.ass && b.k.startsWith(y + "-" + pad(i+1)) && notturno(b)).length, sp = document.createElement("span");
+      if (nM && c > nM) sp.className = "sup"; sp.innerHTML = `<b>${c || "·"}</b>${MESI[i].slice(0,1).toUpperCase()}`; sp.title = MESI[i] + ": " + c + (nM ? " su " + nM : ""); row.append(sp); }
+    const pm = document.createElement("p"); pm.innerHTML = "Per mese" + (nM ? ": massimo <b>" + nM + "</b>" : "") + " (Normativa › Riposi e notti tra più giorni)."; $("yNotti").append(row, pm); }
   // riposi settimanali: ore cumulate (ogni RS conta quando finisce; si tiene solo la parte dentro l'anno)
   const rs = intervalli(BL).filter(x=>x.rs && x.a > x0 && x.da < x1); let cr = 0;
   const pr = rs.map(x=>{ const h = (Math.min(x.a, x1) - Math.max(x.da, x0))/3600000; cr += h; return {t: x.a < x1 ? x.a : new Date(x1 - 1), v:cr, fatto: x.a <= ora}; });
@@ -2340,10 +2757,10 @@ function cambiaGiorno(d){ if (!S || !S.data) return; // (14/12) con due turni ne
 const noSwipe = e => modifica || drag || calDrag || regolando || !!e.target.closest(".blk,.bm,.ins,.man,input,select,textarea,.slitta,details[open]");
 swipe($("vT"), cambiaGiorno, noSwipe); swipe($("vI"), cambiaGiorno, e=>!!e.target.closest("select,input"));
 carica($("dd").value);
-setInterval(()=>{ if (premuto || drag || regolando || calDrag) return; if (!$("vA").contains(document.activeElement) || document.activeElement.tagName==="BUTTON") renderTutto(); }, 30000);
+setInterval(()=>{ if (premuto || drag || regolando || calDrag || (mTr && mTr.armato)) return; if (!$("vA").contains(document.activeElement) || document.activeElement.tagName==="BUTTON") renderTutto(); }, 30000);
 const to = setTimeout(()=>{ if (!db) $("save").textContent = "Salvataggio: solo su questo telefono (archivio non raggiungibile)."; }, 10000);
-if (!IN_CLAUDE) { clearTimeout(to); db = LOCALE; $("save").textContent = "Archivio sul telefono."; carica($("dd").value); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {} }
-// (10/12) Importa: file dei turni preparato da Claude ({"turni":[...]}, uno o più giorni) o un file esportato da qui (backup)
+if (!IN_ART) { clearTimeout(to); db = LOCALE; $("save").textContent = "Archivio sul telefono."; carica($("dd").value); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {} }
+// (10/12) Importa: file dei turni ({"turni":[...]}, uno o più giorni) o un file esportato da qui (backup)
 $("bImp").addEventListener("click", ()=>$("fImp").click());
 $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp").value = ""; if (!f) return;
   f.text().then(t=>{ const j = JSON.parse(t), dest = db || LOCALE, ops = []; let nt = 0, ns = 0, saltati = 0;
@@ -2353,7 +2770,7 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
       let ni = null; const jn = j.normativa;
       if (jn && typeof jn === "object") { // (14/12) normativa dell'accordo: il ruolo resta il mio; i moduli si prendono solo se l'accordo è dello stesso ruolo
         const sez = SEZ[jn.sezione] ? jn.sezione : IMP.sezione, ruolo = ruoliDi(sez).includes(IMP.ruolo) ? IMP.ruolo : "PDM", stessi = jn.ruolo === ruolo && Array.isArray(jn.equipaggi);
-        ni = impNorm(Object.assign({}, IMP, {sezione:sez, ruolo, impresa: jn.impresa || IMP.impresa, rsOre:jn.rsOre, rsAnno:jn.rsAnno, nottiAnno:jn.nottiAnno},
+        ni = impNorm(Object.assign({}, IMP, {sezione:sez, ruolo, impresa: jn.impresa || IMP.impresa, rsOre:jn.rsOre, rsAnno:jn.rsAnno, nottiAnno:jn.nottiAnno, giorni: jn.giorni || (sez !== IMP.sezione ? giorniSez(sez, ruolo) : IMP.giorni)},
           stessi ? {equipaggi:jn.equipaggi, predefinito:jn.predefinito} : sez !== IMP.sezione || ruolo !== IMP.ruolo ? {equipaggi:moduliSez(sez, ruolo), predefinito:null} : {})); }
       indsSalva(n); if (ni) impSalva(ni);
       if ($("dSet").open) { bozzaImp = JSON.parse(JSON.stringify(IMP)); bozzaInd = JSON.parse(JSON.stringify(INDS)); setInfo = "Accordo \"" + n.accordo + "\" caricato e salvato" + (ni ? ": normativa e retributiva." : ": retributiva."); disegnaSet(); }
@@ -2374,7 +2791,7 @@ $("fImp").addEventListener("change", ()=>{ const f = $("fImp").files[0]; $("fImp
     rfrSalva();
     if (!nt && !ns && !ni && !saltati) throw new Error("vuoto");
     return Promise.all(ops).then(()=>{ msg("Importati: " + nt + " turni programmati, " + ns + " giorni effettivi" + (ni ? ", impostazioni" : "") + (saltati ? " (" + saltati + " lasciati com'erano perché più recenti qui)" : "") + "."); meseCache.mese = null; carica($("dd").value); });
-  }).catch(()=>msg("File non valido: serve il file dei turni preparato da Claude o un file esportato da qui."));
+  }).catch(()=>msg("File non valido: serve un file dei turni o un file esportato da qui."));
 });
 // (13/12, Cesare) ESPORTA: il tasto chiede cosa esportare. Del turno del giorno scelto: PDF, Excel o JSON; oppure tutti i dati (come prima).
 // PDF ed Excel si generano qui sul telefono, senza librerie esterne e senza rete.
@@ -2569,7 +2986,7 @@ $("bEsp").addEventListener("click", ()=>{ $("espN").textContent = "Turno del " +
   if ($("dEsp").showModal) $("dEsp").showModal(); else $("dEsp").setAttribute("open", ""); });
 $("bEspX").addEventListener("click", ()=>{ $("dEsp").close ? $("dEsp").close() : $("dEsp").removeAttribute("open"); });
 $("dEsp").querySelectorAll("button[data-f]").forEach(b=>b.addEventListener("click", ()=>esporta(b.dataset.f)));
-if (IN_CLAUDE) claude.use("db").then(d=>{ clearTimeout(to); db = d; if (db) { $("save").textContent = "Archivio collegato."; carica($("dd").value); } }).catch(()=>{});
+if (IN_ART) claude.use("db").then(d=>{ clearTimeout(to); db = d; if (db) { $("save").textContent = "Archivio collegato."; carica($("dd").value); } }).catch(()=>{});
 }
 </script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
