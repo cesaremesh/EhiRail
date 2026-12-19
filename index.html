@@ -274,7 +274,7 @@ dialog.imp::backdrop{background:rgba(0,0,0,.6)}
 .mG.sel{outline:3px solid #fff;outline-offset:-1px}
 .mG.fuori{visibility:hidden}
 /* (17/12) giorno che non rispetta una regola CCNL tra più giorni: bordo rosso (sopra i colori del turno) */
-.mG.vio,[data-skin=banco] .mG.vio{box-shadow:inset 0 0 0 2px #ff4f45;border-color:#ff4f45}
+/* (19/12, Cesare) niente più bordo rosso: i giorni fuori regola sono elencati sotto il Mese e spiegati toccandoli */
 .mRiep b.bad{color:#ff7b72}.mAvv{display:block;color:#ff9d95;margin-top:3px}.mVio{margin:6px 0 2px}.mVio div{font-weight:600}.mVio div+div{margin-top:6px}.mVio small{display:block;font-weight:500;opacity:.9}
 .gGio{margin:0 0 10px}.gGio:empty{display:none}
 .yM .yv{color:#ff7b72;font-weight:700}
@@ -401,6 +401,7 @@ body.largo .wrap{max-width:none}
   [data-skin=banco] .mW{background:transparent;border:1px solid #222a26;box-shadow:none}
   .mW.cur{color:var(--yel);border-color:var(--yel)}.mW:active,.mW:focus-visible{background:var(--line);color:var(--ink)}}
 #vW .mNav h2{font-size:21px}
+@media (orientation:landscape) and (max-height:600px){#vW .mNav{margin-top:0}#vW .mNav button{min-height:34px;padding:0 10px}#vW .mNav h2{font-size:19px}#vW .wGr{margin-top:4px}.wH{padding:0 0 3px}}
 .wGr{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr));column-gap:4px;margin-top:8px;--wh:528px}
 .wH{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:2px 0 6px;min-height:0;border:0;background:transparent;box-shadow:none;color:var(--mut);font:600 13px/1.1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.04em;touch-action:manipulation}
 [data-skin=banco] .wH{background:transparent;border:0;box-shadow:none}
@@ -1833,7 +1834,7 @@ function giorniEt(sez){ const X = (SEZ[sez] || SEZ.SM).rif, sm = sez === "SM", c
     nMese:["Servizi notturni al mese", X + ".5 b): " + (sm ? "12" : "11")]}; }
 function setGiorni(C){
   const sez = bozzaImp.sezione, et = giorniEt(sez), g = bozzaImp.giorni = bozzaImp.giorni || giorniSez(sez, bozzaImp.ruolo);
-  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Controlli tra un turno e l'altro (" + (SEZ[sez] || SEZ.SM).nome + "). Valgono i turni salvati nel telefono: orari effettivi per quelli conclusi, programmati per gli altri. Un giorno che non li rispetta ha il bordo rosso nel Mese. 0 = controllo spento."; C.append(n);
+  const n = document.createElement("p"); n.className = "iNota"; n.textContent = "Controlli tra un turno e l'altro (" + (SEZ[sez] || SEZ.SM).nome + "). Valgono i turni salvati nel telefono: orari effettivi per quelli conclusi, programmati per gli altri. I giorni che non li rispettano sono elencati sotto il Mese. 0 = controllo spento."; C.append(n);
   const box = document.createElement("div"); box.className = "sI";
   GIORNI_VOCI.forEach(([k, u])=>{ if (sez !== "SM" && (k === "rg2N" || k === "rg2NR") && !g[k] && bozzaImp["_g_" + k] == null) return;
     const r = document.createElement("div"), id = "sG_" + k; r.className = "r";
@@ -1993,7 +1994,7 @@ function esempioCancella(){
 $("mEsX").addEventListener("click", e=>{ const b = e.currentTarget; if (!doppio(b, "Tocca ancora per cancellare")) return; esempioCancella(); });
 // SUGGERIMENTI: uno alla volta, nella scheda dove servono, una volta sola (solo dopo il benvenuto: chi usa già l'app non li vede)
 const SUGG = [["mese", "M", "Tieni premuto un giorno per inserire, copiare, incollare o eliminare un turno. Tienilo premuto e trascinalo per spostarlo su un altro giorno."],
-  ["meseRosso", "M", "Un giorno col bordo rosso non rispetta una regola del CCNL tra più giorni (riposi, RFR, notti): toccalo per leggere quale. I colori sono spiegati nella Legenda qui sotto."],
+  ["meseRosso", "M", "Sotto il Mese trovi i giorni che non rispettano una regola del CCNL tra più giorni (riposi, RFR, notti): tocca il giorno per leggere quale. I colori sono spiegati nella Legenda."],
   ["turno", "T", "Modifica turno apre il calendario del giorno: aggiungi le attività e trascinale per cambiare gli orari. Doppio tocco su un giorno del Mese apre il suo turno."],
   ["guida", "G", "In servizio usa il tasto grande in basso: Inizia, poi Avanti chiude l'attività in corso e fa partire la prossima. Fuori programma serve per quelle non previste."],
   ["anno", "Y", "Qui vedi ore, notti e riposi settimanali dell'anno. Tocca un mese per aprirlo; tieni premuto il tasto Anno per le indennità."]];
@@ -2296,9 +2297,9 @@ function renderMese(){
     $("mRiep").innerHTML = (nLav ? `<b>${nLav}</b> ${nLav===1 ? "turno" : "turni"} · <b>${oreMin(Math.round(minTot))}</b> h programmate` : "Nessun turno in questo mese: caricali con Importa file.") +
       (nFe ? ` · <b>${nFe}</b> ferie` : "") + (nMu ? ` · <b>${nMu}</b> mutua` : "") + (nPe ? ` · <b>${nPe}</b> ${nPe===1 ? "permesso" : "permessi"}` : "") + (nFs ? ` · <b>${nFs}</b> ${nFs===1 ? "recupero festivo" : "recuperi festivi"}` : "") + (nRs ? ` · <b>${nRs}</b> RS` : "");
     // (17/12) notti del mese col limite e giorni fuori regola
-    const nNo = BLc.filter(x=>!x.ass && meseDi(x) === meseV && notturno(x)).length, G = IMP.giorni || {}, gV = new Set(VIO.filter(v=>v.g.startsWith(meseV)).map(v=>v.g)).size;
+    const nNo = BLc.filter(x=>!x.ass && meseDi(x) === meseV && notturno(x)).length, G = IMP.giorni || {}, gVs = [...new Set(VIO.filter(v=>v.g.startsWith(meseV)).map(v=>v.g))].sort(), gV = gVs.length;
     if (nNo) $("mRiep").insertAdjacentHTML("beforeend", ` · <b${G.nMese && nNo > G.nMese ? ' class="bad"' : ""}>${nNo}</b> ${nNo === 1 ? "notte" : "notti"}` + (G.nMese ? " su " + G.nMese : ""));
-    if (gV) $("mRiep").insertAdjacentHTML("beforeend", ` · <b class="bad">${gV}</b> ${gV === 1 ? "giorno" : "giorni"} col bordo rosso: toccalo per sapere quale regola`);
+    if (gV) $("mRiep").insertAdjacentHTML("beforeend", ` · <b class="bad">${gV}</b> ${gV === 1 ? "giorno fuori regola" : "giorni fuori regola"} (${gVs.map(k=>+k.slice(8, 10)).join(", ")}): tocca il giorno per sapere quale regola`);
     $("mLeg").innerHTML = '<span><i style="background:#1c5f8c"></i>turno</span><span><i style="background:#2e2a7c"></i>turno notturno</span><span><i style="background:#4a5466"></i>SM smonto notte</span><span><i style="background:#1d6b3b"></i>ferie</span><span>' + ICO_MUTUA.replace(' class="mu"', '') + 'mutua</span><span>' + ICO_SOLE.replace(' class="mu"', '') + 'turno diurno</span><span>' + ICO_LUNA.replace(' class="mu"', '') + 'turno notturno</span><span><i style="background:#7a5712"></i>permesso</span><span><i style="background:#6e2f5c"></i>recupero festivo</span>' +
       (RIP.has("rs") ? '<span><i style="background:#2f8f4e"></i>RS riposo settimanale (≥ ' + numIt(IMP.rsOre) + ' h, mai nei festivi)</span>' : '') + (RIP.has("rg") ? '<span><i style="background:#8fd6a3"></i>RG riposo giornaliero</span>' : '') + (RIP.has("rfr") ? '<span><i style="background:#8e44d6"></i>RFR</span>' : '') + '<span>' + ICO_FESTA.replace(' class="fe"', '') + 'festivo</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px #ff4f45"></i>regola CCNL tra più giorni non rispettata (riposo, RFR, notti)</span>';
     torta($("mTorta"), Array.from({length:n}, (_, i)=>meseV + "-" + pad(i+1)), "in " + MESI[m-1]);
@@ -2428,7 +2429,7 @@ function operaG(ks, fn, testo, arrivo){
   fn(); [...new Set(tutti.map(dataDi))].forEach(g=>ordinaG(g, mappa)); rfrPuliti(tutti);
   mAnnulla = {f, sel: selMese}; $("mAnnT").textContent = testo; $("mAnn").hidden = false; clearTimeout(mAnnT); mAnnT = setTimeout(()=>{ $("mAnn").hidden = true; mAnnulla = null; }, 20000);
   chiudiGio(); msg(""); selMese = mappa.arrivo; carica(mappa.arrivo);
-  // (17/12, Cesare) avviso subito se lo spostamento rompe un riposo o un limite tra più giorni (il giorno ha anche il bordo rosso)
+  // (17/12, Cesare) avviso subito se lo spostamento rompe un riposo o un limite tra più giorni (il giorno compare anche tra quelli fuori regola sotto il Mese)
   try { const ar = mappa.arrivo, V = controlliDi(ar).filter(v=>v.k === ar || v.a === ar);
     if (V.length) { const w = document.createElement("b"); w.className = "mAvv"; w.textContent = " Attenzione: " + (V[0].k === ar ? V[0].t : giornoIt(V[0].k) + ": " + V[0].t) + (V.length > 1 ? " (e altre " + (V.length - 1) + ")" : "") + "."; $("mAnnT").append(w); } } catch(e) {} }
 $("mAnnB").addEventListener("click", ()=>{ if (!mAnnulla) return; const a = mAnnulla; mAnnulla = null; clearTimeout(mAnnT); $("mAnn").hidden = true;
@@ -2527,7 +2528,7 @@ window.indietroApp = () => { if (location.hash === "#mese" && rfrSel) { rfrSel =
 // I turni conclusi stanno con gli orari effettivi, gli altri con i programmati; ore e condotta contano i turni che iniziano nella settimana.
 var settV = null, ultimoToccoW = {k:null, t:0};
 var LARGO = window.matchMedia ? matchMedia("(orientation: landscape)") : {matches:true};
-const ORA_PX = 22; // altezza di un'ora nella Settimana
+var ORA_PX = 22; // altezza di un'ora nella Settimana: (19/12, Cesare) calcolata perché 00-24 stia tutto nello schermo
 function lunDi(k){ const d = d0Di(k); return kPiu(dataDi(k), -((d.getDay() + 6) % 7)); }
 function settIso(d){ const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - (d.getDay() + 6) % 7), g4 = new Date(t.getFullYear(), 0, 4);
   return 1 + Math.round(((t - g4)/864e5 - 3 + (g4.getDay() + 6) % 7)/7); }
@@ -2551,7 +2552,7 @@ function renderSett(){
   const a0 = d0Di(k0), z0 = d0Di(k6);
   $("wTit").textContent = "Settimana " + settIso(a0) + " · " + a0.getDate() + (a0.getMonth() !== z0.getMonth() ? " " + MESI[a0.getMonth()] : "") + (a0.getFullYear() !== z0.getFullYear() ? " " + a0.getFullYear() : "") + " – " + z0.getDate() + " " + MESI[z0.getMonth()] + " " + z0.getFullYear();
   const BL = blocchi(kPiu(k0, -10), kPiu(k6, 10)), IVt = intervalli(BL), IV = IVt.filter(x=>RIP.has(tipoRip(x)));
-  const gr = $("wGr"); gr.textContent = ""; gr.style.setProperty("--wh", (24*ORA_PX) + "px"); gr.append(document.createElement("div"));
+  const gr = $("wGr"); gr.textContent = ""; gr.append(document.createElement("div"));
   const giorni = Array.from({length:7}, (_, i)=>kPiu(k0, i)), selK = selMese && giorni.includes(dataDi(selMese)) ? selMese : null;
   function tocca(kk){ const t = Date.now(), dop = ultimoToccoW.k === kk && t - ultimoToccoW.t < 450; ultimoToccoW = dop ? {k:null, t:0} : {k:kk, t};
     if (dop) { vaiTurno(kk); return; } selMese = kk; if (!S || S.data !== kk) carica(kk); else renderSett(); }
@@ -2560,6 +2561,8 @@ function renderSett(){
     const h = document.createElement("button"); h.type = "button"; h.className = "wH" + (i===6 ? " dom" : "") + (fes ? " fes" : "") + (k===td ? " oggi" : "") + (selK && dataDi(selK)===k ? " sel" : "");
     h.innerHTML = `<span>${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"][i]}</span><span class="n">${g0.getDate()}</span><span class="ic">${ass && ass.ass === "mutua" ? ICO_MUTUA : ""}${tur.map(t=>notturno(t) ? ICO_LUNA : ICO_SOLE).join("")}${fes ? ICO_FESTA.replace('class="fe"', 'class="mu" style="color:#ffd24d"') : ""}</span>`;
     h.setAttribute("aria-label", giornoIt(k) + (fes ? ", festivo" : "")); h.addEventListener("click", ()=>tocca(k)); gr.append(h); });
+  { const h0 = gr.querySelector(".wH"), top = gr.getBoundingClientRect().top + scrollY + (h0 ? h0.offsetHeight : 26), tabs = document.querySelector(".tabs");
+    ORA_PX = Math.max(8, Math.min(28, (innerHeight - top - (tabs ? tabs.offsetHeight : 0) - 8)/24)); gr.style.setProperty("--wh", (24*ORA_PX) + "px"); }
   // asse delle ore
   const ax = document.createElement("div"); ax.className = "wAx"; for (let o = 0; o <= 24; o += 3) { const s = document.createElement("span"); s.textContent = pad(o); s.style.top = Math.min(98.5, Math.max(1.5, o/24*100)) + "%"; ax.append(s); } gr.append(ax);
   const pc = (t, g0) => ((t - g0)/864e5*100);
